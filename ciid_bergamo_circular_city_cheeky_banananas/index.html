@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to B.C.E.S.</title>
+<meta name="claude:search" content="A scroll-driven story page on a dark grey background. It opens with Hello, citizen!, two lines on Bergamo recycling rate and the 2030 climate neutrality goal, and the title Welcome to Bergamo Circular Economy Strategy, then message cards about the EcoCard, apps and recycling rules pop up one at a time and pile into a scattered cloud. Below the cloud a dotted line leads to a confused stick figure with question marks, followed by short quotes, closing questions one at a time, a section explaining the project hunch, and an orange section titled Data as Design Material with bubble charts comparing sources that say what the initiatives are versus how to access them, and a stacked bar mapping 74 facts across all sources. Scrollytelling, information overload illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: wry, a little overwhelmed — the city talks too much, the citizen just stands there.
+   IDEA: a pile of notices that keeps growing as you scroll.
+   PICTURE: solid notice cards that pop up big, then fly into a scattered cloud; a stickman below.
+   COLOUR and TYPE: dark grey ground, orange accent, cream and green cards; Space Grotesk.
+   LAYOUT: full-screen title, a pinned stage for the cloud, then one centred column on a dotted line. */
+:root{color-scheme:dark;--bg:#272727;--acc:#EF6F6C;--cream:#DDE2D6;--green:#60A573;--ink:#272727}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
+<style>
+:root{color-scheme:dark;--bg:#272727;--acc:#EF6F6C;--cream:#DDE2D6;--green:#60A573;--ink:#272727;
+  --purple:#9D86D6;--yellow:#E8C35A;--coral:#F08A6C;--grey:#8C8F88;--soft:rgba(221,226,214,.68);--line:rgba(221,226,214,.22);
+  --serif:'Instrument Serif',Georgia,serif}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wk{display:inline-block;margin:0 0 22px;padding:5px 13px 4px;border:1.5px solid currentColor;border-radius:99px;color:var(--acc);font-size:13px;font-weight:600;letter-spacing:.2em;line-height:1}
+.ref{font-size:max(11px,.42em);vertical-align:super;line-height:0;margin-left:.15em;font-weight:500;text-decoration:none;opacity:.8;white-space:nowrap}
+.ref:hover,.ref:focus-visible{opacity:1;text-decoration:underline}
+.tbc{display:inline-flex;align-items:center;gap:.45em;padding:.08em .45em;border:1.5px dashed var(--grey);border-radius:5px;color:#A4A79F;font-weight:500;font-style:normal;font-size:.9em;line-height:1.35}
+.tbc::after{content:"TBC";padding:1px 5px;border-radius:3px;background:var(--grey);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.08em}
+.wrap{max-width:860px;margin:0 auto;padding:0 6vw}
+.hook{margin:0;color:var(--acc);font-weight:600;font-size:clamp(28px,4.2vw,52px);line-height:1.1;text-wrap:balance}
+.lede{margin:0;color:var(--cream);font-weight:500;font-size:clamp(20px,2.3vw,27px);line-height:1.4;text-wrap:pretty}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+.static .rv{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+<style>
+/* Team: a pill in the top right opens the team as a modal over the story (same content as team.html).
+   Pills share one style: dark fill, light outline, orange on hover. */
+.toplink,.tm-close{padding:.5em 1.1em;border:1.5px solid rgba(221,226,214,.6);border-radius:999px;background:var(--bg);color:var(--cream);font:600 15px/1.5 'Space Grotesk',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .3s,color .3s}
+.toplink:hover,.toplink:focus-visible,.tm-close:hover,.tm-close:focus-visible{border-color:var(--acc);color:var(--acc)}
+.toplink{position:fixed;top:clamp(14px,2.4svh,24px);right:clamp(14px,2.4vw,28px);z-index:100}
+html:has(.tm[open]){overflow:hidden}
+.tm{width:min(1100px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);margin:auto;padding:0;border:1.5px solid rgba(221,226,214,.22);border-radius:20px;background:var(--bg);color:var(--cream);overflow:auto;overscroll-behavior:contain}
+.tm::backdrop{background:rgba(15,15,15,.72);backdrop-filter:blur(6px)}
+.tm[open]{animation:tm-in .45s cubic-bezier(.2,.9,.3,1)}
+.tm[open]::backdrop{animation:tm-fade .45s}
+@keyframes tm-in{from{opacity:0;transform:translateY(40px) scale(.98)}}
+@keyframes tm-fade{from{opacity:0}}
+.tm-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:clamp(14px,2.4svh,22px) clamp(14px,2.4vw,26px) 0;pointer-events:none}
+.tm-close{pointer-events:auto}
+.tm-body{padding:0 clamp(20px,5vw,72px) clamp(40px,8svh,80px);margin-top:-12px}
+.tm-school{display:inline-block;margin-bottom:clamp(22px,4svh,40px);opacity:.9;transition:opacity .3s}
+.tm-school:hover,.tm-school:focus-visible{opacity:1}
+.tm-school img{display:block;height:clamp(28px,3.4vw,40px);width:auto}
+.tm h2{margin:0;color:var(--acc);font-weight:600;font-size:clamp(36px,6vw,84px);line-height:1.02}
+.tm-intro{margin:clamp(14px,2.4svh,22px) 0 0;font-weight:500;font-size:clamp(19px,2vw,28px);line-height:1.3}
+.tm-intro em{font-style:normal;color:var(--acc)}
+.tm-lenses{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(16px,2.6svh,24px) 0 0;padding:0;list-style:none}
+.tm-lenses li{display:flex;align-items:center;gap:12px;padding:.5em 1.2em .5em .8em;border:1.5px solid rgba(221,226,214,.5);border-radius:999px;font-weight:600;font-size:clamp(15px,1.3vw,19px)}
+.tm-lenses li::before{content:'';flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--acc)}
+.tm-meta{margin:clamp(20px,3.5svh,32px) 0 0;opacity:.7;font-weight:500;font-size:clamp(15px,1.3vw,18px)}
+.tm h3.tm-team{margin:clamp(48px,9svh,96px) 0 0;color:var(--acc);font-weight:600;font-size:clamp(30px,4vw,54px);line-height:1.05}
+.tm figure{max-width:760px;margin:clamp(24px,4svh,40px) auto 0}
+.tm-photo{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 56%;border-radius:16px}
+.tm-people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin:clamp(18px,3svh,28px) 0 0;padding:0;list-style:none}
+.tm-people li{padding-top:18px;border-top:2px solid var(--acc);opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.tm-people.in li{opacity:1;transform:none}
+.tm-people li:nth-child(1){transition-delay:.2s}.tm-people li:nth-child(2){transition-delay:.32s}.tm-people li:nth-child(3){transition-delay:.44s}
+.tm-people h4{margin:0;font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.15}
+.tm-people p{margin:6px 0 0;color:var(--acc);font-weight:500;font-size:clamp(15px,1.3vw,18px)}
+.tm-people a{display:inline-block;margin-top:14px;padding:.35em .95em;border:1.5px solid rgba(221,226,214,.5);border-radius:999px;color:var(--cream);font-weight:500;font-size:14px;text-decoration:none;transition:border-color .3s,color .3s}
+.tm-people a:hover,.tm-people a:focus-visible{border-color:var(--acc);color:var(--acc)}
+@media (max-width:640px){.tm-people{grid-template-columns:1fr}}
+</style>
+<button class="toplink" type="button" id="teamOpen" aria-haspopup="dialog" aria-controls="team">The team →</button>
+<dialog class="tm" id="team" aria-labelledby="tm-title">
+  <div class="tm-bar"><button class="tm-close" type="button" id="teamClose" autofocus>× Close</button></div>
+  <div class="tm-body">
+    <a class="tm-school" href="https://www.ciid.dk" target="_blank" rel="noopener"><img src="assets/images/ciid-logo.png" alt="CIID, Copenhagen Institute of Interaction Design"></a>
+    <h2 id="tm-title">Life Centred Design</h2>
+    <p class="tm-intro">A research project on the <em>Bergamo Circular Economy Strategy</em>,<br>through the lens of:</p>
+    <ul class="tm-lenses">
+      <li>Data as Design Material</li>
+      <li>Nature Inspired Design</li>
+      <li>People Centred Design</li>
+    </ul>
+    <p class="tm-meta">16 November – 11 December 2026</p>
+    <h3 class="tm-team">The team</h3>
+    <figure>
+      <img class="tm-photo" src="assets/images/team.jpg" alt="Guglielmo Padovan, Sidhant Tibrewal and Fabian Chaves, left to right, in a sunny street in Bergamo" loading="lazy">
+      <figcaption>
+        <ul class="tm-people" id="teamPeople">
+          <li><h4>Guglielmo Padovan</h4><p>Industrial Designer</p><a href="https://www.ciid.dk/community/guglielmo-padovan" target="_blank" rel="noopener">CIID profile ↗</a></li>
+          <li><h4>Sidhant Tibrewal</h4><p>Developer and Designer</p><a href="https://www.ciid.dk/community/sidhant-tibrewal" target="_blank" rel="noopener">CIID profile ↗</a></li>
+          <li><h4>Fabian Chaves</h4><p>Graphic Designer</p><a href="https://www.ciid.dk/community/fabian-chaves" target="_blank" rel="noopener">CIID profile ↗</a></li>
+        </ul>
+      </figcaption>
+    </figure>
+  </div>
+</dialog>
+<script>
+{
+  // Team modal: opens from the pill (or a #team link), closes with the button, Esc, or a click on the dimmed backdrop.
+  const dlg = document.getElementById('team'), people = document.getElementById('teamPeople');
+  const open = () => { if (dlg.open) return; dlg.scrollTop = 0; dlg.showModal(); dlg.scrollTop = 0; requestAnimationFrame(() => { dlg.scrollTop = 0; people.classList.add('in'); }); };
+  const close = () => dlg.close();
+  document.getElementById('teamOpen').addEventListener('click', open);
+  document.getElementById('teamClose').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
+  dlg.addEventListener('close', () => { people.classList.remove('in'); if (location.hash === '#team') history.replaceState(null, '', location.pathname + location.search); });
+  if (location.hash === '#team') open();
+  addEventListener('hashchange', () => { if (location.hash === '#team') open(); });
+}
+</script>
+
+<style>
+.hero{height:100svh;display:grid;place-items:center;padding:0 6vw}
+.hero h1,.hero .hello,.hero .line{margin:0;color:var(--acc);font-weight:600;font-size:clamp(40px,8.5vw,128px);line-height:1;text-align:center;letter-spacing:.02em;transform:rotate(-2deg);text-wrap:balance}
+.hero h1{max-width:14ch;font-size:clamp(36px,6.4vw,96px);line-height:1.05;letter-spacing:0;transform:rotate(-7deg)}
+.hero .hello{font-size:clamp(34px,6.5vw,96px);transform:none}
+.hero .line{max-width:18ch;color:var(--cream);font-size:clamp(30px,5vw,70px);line-height:1.1;letter-spacing:0;transform:none}
+.hero .line em{font-style:normal;color:var(--acc)}
+</style>
+<div class="hero"><p class="hello">Hello, citizen!</p></div>
+<div class="hero"><p class="line">In 2025, Bergamo’s <em>waste separation rate</em> reached <em>79.2%.</em><a class="ref" href="#src-h">[10]</a></p></div>
+<div class="hero"><p class="line">Now we need<br><em>your help</em><br>to become fully climate neutral by the year 2030.<a class="ref" href="#src-h">[11]</a></p></div>
+<header class="hero"><h1>Welcome to Bergamo Circular Economy Strategy!!</h1></header>
+
+<style>
+.cloud{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:absolute;left:50%;top:50%;width:var(--w);min-height:calc(var(--w)*.62);margin:calc(var(--w)*-.31) 0 0 calc(var(--w)*-.5);padding:26px 30px;border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);font-weight:500;font-size:clamp(19px,2.4vw,25px);line-height:1.25;text-wrap:balance;opacity:0;visibility:hidden;will-change:transform,opacity}
+.card.cream{background:var(--cream)}.card.acc{background:var(--acc)}.card.green{background:var(--green)}
+</style>
+<section class="cloud" id="cloud" aria-label="Messages about the EcoCard">
+  <div class="stage" id="stage">
+  </div>
+</section>
+
+<style>
+.after{display:flex;flex-direction:column;align-items:center;padding:0 6vw}
+.dots{display:flex;flex-direction:column;align-items:center;gap:20px;padding:22px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--cream);opacity:0;transform:scale(.3);transition:opacity .4s,transform .4s}
+.in .dots i,.dots.in i{opacity:.9;transform:none}
+.man{position:relative;width:min(224px,49vw);opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.man.in{opacity:1;transform:none}
+.man svg{display:block;width:100%;height:auto}
+.q{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.man g g:nth-child(2) .q{animation-delay:-.7s}.man g g:nth-child(3) .q{animation-delay:-1.4s}.man g g:nth-child(4) .q{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.quote{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:640px;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.quote.in{opacity:1;transform:none}
+.quote p{margin:0;color:var(--acc);font-weight:600;font-size:clamp(24px,3.4vw,36px);line-height:1.2;text-align:center;text-wrap:balance}
+</style>
+<section class="after" id="after" aria-label="How citizens feel">
+  <div class="dots" data-n="9"></div>
+  <figure class="man" style="margin:0" aria-label="A confused figure knocked flat, with question marks floating around its head">
+    <svg viewBox="270 -240 880 1420" aria-hidden="true" id="manSvg">
+      <g transform="rotate(-90 700 540)">
+      <g fill="none" stroke="#DDE2D6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M735 615C560 598 330 590 92 548L80 632" stroke-width="78"/>
+        <path d="M735 650C560 690 330 760 112 815L102 930" stroke-width="78"/>
+        <path d="M705 605C694 512 646 430 565 382C515 352 492 336 464 278" stroke-width="26"/>
+        <path d="M455 268l22 52" stroke-width="40"/>
+        <path d="M700 690C735 780 785 868 842 930C872 952 902 958 925 962" stroke-width="26"/>
+      </g>
+      <g fill="#DDE2D6">
+        <circle cx="880" cy="565" r="92"/><circle cx="800" cy="605" r="66"/><circle cx="905" cy="688" r="70"/><circle cx="968" cy="640" r="58"/><circle cx="840" cy="672" r="62"/>
+      </g>
+      <g fill="#EF6F6C" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="250">
+        <g transform="rotate(80 950 290)"><text class="q" x="950" y="290" text-anchor="middle">?</text></g>
+        <g transform="rotate(98 1080 370)"><text class="q" x="1080" y="370" text-anchor="middle">?</text></g>
+        <g transform="rotate(86 1250 600)"><text class="q" x="1250" y="600" text-anchor="middle">?</text></g>
+        <g transform="rotate(104 1080 840)"><text class="q" x="1080" y="840" text-anchor="middle">?</text></g>
+      </g>
+      </g>
+    </svg>
+  </figure>
+  <div class="dots" data-n="9"></div>
+</section>
+
+<style>
+.says{position:relative}
+.says-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:0 6vw}
+.say{grid-area:1/1;margin:0;color:var(--acc);font-weight:600;font-size:clamp(34px,6vw,76px);line-height:1.1;text-align:center;text-wrap:balance;opacity:0}
+.quote figcaption{color:var(--cream);font-size:16px;font-weight:500;opacity:.8}
+/* Rewind icon: two triangles that keep nudging left, like a tape rewinding. */
+.rew{display:block;width:clamp(72px,9vw,120px);height:auto;margin:0 auto .45em;fill:var(--acc);overflow:visible}
+.rew path{stroke:var(--acc);stroke-width:6;stroke-linejoin:round;animation:rew 1.1s cubic-bezier(.5,0,.3,1) infinite}
+.rew .rw2{animation-delay:.12s}
+@keyframes rew{0%{transform:none;opacity:1}45%{transform:translateX(-14px);opacity:.55}100%{transform:none;opacity:1}}
+</style>
+<section class="says" aria-label="Feel confused?">
+  <div class="says-stage">
+    <p class="say">Feel confused?</p>
+    <p class="say">You’re not the only one.</p>
+  </div>
+</section>
+
+<section class="after" aria-label="Quotes from residents">
+  <div class="dots" data-n="9"></div>
+  <div id="quotes" style="display:contents"></div>
+  <div class="dots" data-n="9"></div>
+</section>
+
+<section class="says" aria-label="But let’s start from the beginning...">
+  <div class="says-stage">
+    <p class="say"><svg class="rew" viewBox="0 0 120 64" aria-hidden="true"><path class="rw1" d="M56 6 6 32l50 26z"/><path class="rw2" d="M112 6 62 32l50 26z"/></svg>But let’s start from the beginning...</p>
+  </div>
+</section>
+
+<style>
+.hunch{max-width:1040px;min-height:150svh;margin:0 auto;padding:20vh 6vw;display:flex;flex-direction:column;justify-content:center}
+.hunch h2{margin:0 0 clamp(24px,4svh,40px);color:var(--acc);font-weight:600;font-size:clamp(44px,6.4vw,92px);line-height:1.02}
+.hunch p{margin:0;color:var(--cream);font-weight:500;font-size:clamp(26px,3.3vw,46px);line-height:1.3;text-wrap:pretty}
+.hunch>*{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.hunch>.in{opacity:1;transform:none}
+</style>
+<section class="hunch" aria-labelledby="hunch-title">
+  <h2 id="hunch-title">We had a hunch...</h2>
+  <p>In a scattered sea of information, residents might feel confused, overwhelmed and disconnected from the city’s goals, and might start to lose trust in the comune.</p>
+</section>
+
+<style>
+.data{background:var(--acc);color:var(--ink)}
+.data-intro{height:190svh}
+#dataIntro{height:240svh}
+/* Source chips: scattered and tilted at first, they sort themselves into a tidy row under the title as you scroll. */
+.src{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:min(900px,88vw);margin-top:clamp(24px,5svh,48px)}
+.src span{padding:.45em 1.05em;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:500;font-size:clamp(14px,1.3vw,19px);white-space:nowrap;will-change:transform}
+.data-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:0 6vw}
+.data-stage h2{margin:0;color:var(--ink);font-weight:600;font-size:clamp(38px,6.6vw,100px);line-height:1;text-align:center;text-wrap:balance}
+.data-more{min-height:80svh;padding:0 max(5vw,16px) 20vh}
+/* Bubbles, pinned: one centred cluster of sources that say WHAT the services are; on scroll it shrinks
+   and rearranges into the smaller cluster of sources that say HOW to use them. A ghost ring keeps the old size. */
+.bubpin{position:relative;height:320svh}
+.bubpin-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4svh,26px);padding:3svh 0}
+.bub-heads{display:grid;justify-items:center;text-align:center}
+.bub-heads>*{grid-area:1/1}
+.bub-h{max-width:24ch;margin:0;color:var(--ink);font-weight:600;font-size:clamp(26px,min(3.6vw,5.4svh),46px);line-height:1.1;text-wrap:balance}
+.bub svg{display:block;width:min(88vw,calc(100svh - 250px));height:auto;overflow:visible}
+.bub .b{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+.bub.in .b{transform:none}
+.bub .ring{opacity:0;transform:scale(.7) rotate(-40deg);transform-box:fill-box;transform-origin:center;transition:opacity .8s,transform 1.1s cubic-bezier(.2,.9,.3,1)}
+.bub.in .ring{opacity:.7;transform:none}
+.lead{max-width:26ch;margin:0;color:var(--ink);font-weight:600;font-size:clamp(26px,min(3.6vw,5.4svh),46px);line-height:1.1;text-wrap:balance;opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.lead.in{opacity:1;transform:none}
+.data .lead{margin-left:auto;margin-right:auto;text-align:center}
+.block{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:5svh 0}
+.block .lead{margin-bottom:clamp(20px,4svh,48px)}
+/* Facts chart: one row per answer type on a dark panel, ordered from sources that agree (cream) to sources that conflict (orange). */
+.bars-sub{max-width:54ch;margin:0 auto;font-weight:500;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:var(--ink);text-align:center;text-wrap:balance}
+.facts-panel{max-width:1100px;margin:0 auto;padding:clamp(22px,3.6vw,52px);border-radius:16px;background:var(--bg);color:var(--cream)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,2.2svh,22px)}
+.facts li{display:grid;grid-template-columns:2.4ch minmax(0,1fr) minmax(200px,32%);align-items:center;gap:clamp(14px,2vw,30px)}
+.facts b{font-weight:600;font-size:clamp(26px,2.8vw,40px);line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.facts .fill{display:block;height:clamp(26px,4.4svh,42px);width:calc(var(--n) / 24 * 100%);border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bars.in .facts .fill{transform:none}
+.facts span{font-weight:500;font-size:clamp(16px,1.45vw,20px);line-height:1.3}
+.factpin{position:relative;height:270svh}
+.factpin-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(32px,6svh,72px)}
+.fp-head{text-align:center;will-change:transform}
+.fp-h{margin:0 auto clamp(12px,2.4svh,22px);color:var(--ink);font-weight:600;font-size:clamp(34px,min(5vw,8svh),72px);line-height:1.05;text-wrap:balance}
+#factFig{width:100%;opacity:0;will-change:transform,opacity}
+.facts .fill{transition-duration:1.3s}
+@media (max-width:700px){.facts li{grid-template-columns:2.2ch minmax(0,1fr);row-gap:6px}.facts span{grid-column:2;grid-row:1}.facts .fill{grid-column:2}.facts b{grid-row:1 / 3}}
+.surp-wrap{padding:14svh 0 18svh}
+.surp-wrap .lead{margin-bottom:clamp(22px,4svh,40px)}
+.surp-deck{max-width:760px;margin:0 auto}
+.surp{display:grid;margin:0;padding:0;list-style:none}
+.surp li{grid-area:1/1;display:flex;align-items:center;gap:clamp(20px,3vw,40px);min-height:clamp(150px,24svh,230px);padding:clamp(24px,3.4vw,48px);border-radius:12px;background:var(--cream);color:var(--ink);opacity:0;visibility:hidden;transform:translateX(60px) rotate(1.5deg);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.3,1),visibility 0s .7s}
+.surp li.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.3,1),visibility 0s}
+.surp li.was{transform:translateX(-60px) rotate(-1.5deg)}
+.surp .num{flex:none;font-weight:600;font-size:clamp(56px,6vw,96px);line-height:1}
+.surp p{margin:0;font-weight:600;font-size:clamp(22px,2.3vw,34px);line-height:1.2;text-wrap:pretty}
+.surp-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-weight:600;font-size:15px}
+.surp-arrows{display:flex;gap:10px}
+.surp-arrows button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);font:600 22px/1 'Space Grotesk',sans-serif;cursor:pointer;transition:background-color .25s,color .25s,opacity .25s}
+.surp-arrows button:hover:not(:disabled),.surp-arrows button:focus-visible{background:var(--ink);color:var(--cream)}
+.surp-arrows button:disabled{opacity:.3;cursor:default}
+/* Survey findings sit on the orange here: dark ink instead of orange. */
+.data .finds-stage{padding-left:0;padding-right:0}
+.data .find h3,.data .row-l,.data .row-l b,.data .row-l b small,.data .rows .who,.data .finds-foot{color:var(--ink)}
+.data .drow i{box-shadow:inset 0 0 0 1.5px rgba(39,39,39,.45)}
+.data .drow i.f{background:var(--ink);box-shadow:none}
+.data .pips i{background:var(--ink)}
+.data .pips i.on{background:var(--cream);opacity:1}
+</style>
+<section class="data" id="data" aria-labelledby="data-title">
+  <div class="data-intro" id="dataIntro">
+    <div class="data-stage" id="dataStage"><div id="dataHead" style="display:flex;flex-direction:column;align-items:center"><div class="dh-row"><h2 id="data-title">We analyzed different sources of information</h2><img class="dh-photo" src="assets/images/process/15-web.jpg" alt="Team members going through printed material with staff in a second-hand clothing shop" loading="lazy"></div><div class="src" id="srcChips" aria-hidden="true"></div></div></div>
+  </div>
+  <div class="data-more" id="data-content">
+    <div class="bubpin" id="bubPin">
+      <div class="bubpin-stage">
+        <div class="bub-heads">
+          <h3 class="bub-h" id="bubH1">Every source says the service exists.<a class="ref" href="#src-h">[2]</a></h3>
+          <h3 class="bub-h" id="bubH2" style="opacity:0">But most of them don’t tell citizens how to use it.</h3>
+        </div>
+        <figure class="bub" id="bubFig" style="margin:0">
+          <svg viewBox="-280 -280 560 560" role="img" aria-label="A large cluster of sources that say what the initiatives are (web pages and leaflets largest, then news and articles, papers, plans and policy, videos and apps) shrinks into a much smaller cluster of sources that say how to access them (web pages, leaflets, news articles, letters, apps, videos, plans and policy)."></svg>
+        </figure>
+      </div>
+    </div>
+    <div class="factpin" id="factPin">
+      <div class="factpin-stage">
+        <div class="fp-head" id="fpHead">
+          <h3 class="fp-h">The sources don’t line up.</h3>
+          <p class="bars-sub">We picked out 74 practical facts, like “Which app can I use with the EcoCard?”, and compared how every source answers each one.<a class="ref" href="#src-h">[1]</a></p>
+        </div>
+        <figure class="bars" id="factFig" style="margin:0">
+          <div class="facts-panel">
+            <ol class="facts" id="facts" aria-label="Of 74 facts: 13 get the same answer from every source, 20 differ in minor detail, 5 are answered by only one source, 12 changed over time with old answers still online, 24 get different answers at the same time"></ol>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <section class="finds" id="finds" aria-label="What the sticker survey found">
+      <div class="finds-stage">
+        <div class="finds-panels" id="findPanels"></div>
+        <div class="finds-foot">
+          <p>Sticker survey · 25 people in three age groups: 9 under 30, 11 aged 30–60, 5 over 60<a class="ref" href="#src-h">[8]</a></p>
+          <div class="pips" id="findPips" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <div class="surp-wrap">
+    <h3 class="lead">Contradictions &amp; surprises</h3>
+    <div class="surp-deck" id="surpDeck" aria-roledescription="carousel" aria-label="Contradictions and surprises">
+      <ol class="surp" id="surp"></ol>
+      <div class="surp-nav"><span class="surp-count" aria-live="polite"></span><div class="surp-arrows"><button type="button" class="prev" aria-label="Previous card">←</button><button type="button" class="next" aria-label="Next card">→</button></div></div>
+    </div>
+    </div>
+  </div>
+  <section class="says" style="background:var(--bg)" aria-label="We now know that there is a gap in information, but let’s dive deeper...">
+    <div class="says-stage">
+      <p class="say" style="max-width:24ch;font-size:clamp(28px,min(4.4vw,7svh),60px);color:var(--cream)">We now know that there is a <span style="color:var(--acc)">gap in information</span>, but let’s dive deeper...</p>
+    </div>
+  </section>
+</section>
+
+<style>
+#data-title{max-width:15ch}
+.dh-row{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px)}
+.dh-row #data-title{text-align:left}
+.dh-photo{display:block;flex:none;width:clamp(240px,30vw,480px);aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+@media (max-width:759px){.dh-row{flex-direction:column;gap:20px}.dh-row #data-title{text-align:center}.dh-photo{width:min(100%,340px)}}
+.pcd .data-stage h2{color:var(--acc)}
+#pcdIntro{height:240svh}
+/* "Understanding the gap": the title splits open at "gap", a dotted bridge draws across,
+   and the two sides are named: the comune and citizens. Driven by --s (split), --t (bridge), --l (labels). */
+.ug{position:relative;white-space:nowrap;font-size:clamp(22px,5.6vw,96px)!important;--s:0;--t:0;--l:0;--g:min(18vw,260px)}
+.ug-a,.ug-b{position:relative;display:inline-block}
+.ug-a{transform:translateX(calc(var(--g) * var(--s) * -.5))}
+.ug-b{transform:translateX(calc(var(--g) * var(--s) * .5))}
+.ug-bridge{position:absolute;top:58%;left:var(--bx,50%);width:calc(var(--g) * var(--s) - .5em);height:8px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--cream) 3px,transparent 3.5px) 0 50%/22px 8px repeat-x;clip-path:inset(0 calc((1 - var(--t)) * 100%) 0 0)}
+.pcd-body{max-width:1240px;margin:0 auto;padding:16svh max(6vw,16px) 22svh}
+.pcd-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center}
+.pcd-photo{display:block;width:clamp(220px,28vw,400px);aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+@media (max-width:759px){.pcd-row{grid-template-columns:1fr}.pcd-photo{width:min(100%,360px)}}
+.pcd-big{max-width:17ch;margin:0;color:var(--acc);font-weight:600;font-size:clamp(36px,6vw,88px);line-height:1.08}
+.pcd-big .w{opacity:.14;transition:opacity .25s}
+.methods{display:flex;flex-wrap:wrap;align-items:center;gap:14px 0;margin:clamp(32px,6svh,64px) 0 0;padding:0;list-style:none;font-weight:500;font-size:clamp(18px,1.8vw,26px);color:var(--cream)}
+.methods li{display:flex;align-items:center;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.methods li:not(:last-child)::after{content:'';width:7px;height:7px;margin:0 clamp(16px,1.8vw,28px);border-radius:50%;background:var(--acc)}
+.methods.in li{opacity:1;transform:none}
+.hexwrap{position:relative}
+.hex-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.hex{position:relative;width:min(94vw,1120px,calc((100svh - 32px) * 1.389));aspect-ratio:1000/720;container-type:inline-size}
+.hex svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hex line{stroke:#DDE2D6;stroke-opacity:.4;stroke-width:1.5}
+.hq{position:absolute;width:28cqw;padding:2.2cqw 2.4cqw;border:1.5px solid rgba(221,226,214,.85);border-radius:1.6cqw;background:var(--bg);color:var(--cream);font-weight:500;font-size:1.85cqw;line-height:1.3;opacity:0;transition:border-color .4s,box-shadow .4s}
+.hq b{display:grid;place-items:center;width:2.3em;height:2.3em;margin-bottom:.9em;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:600;font-size:.95em}
+.hq p{margin:0}
+.hq.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 1.5cqw 4cqw rgba(0,0,0,.5)}
+/* "broken": two copies of the word, cut along a jagged crack, that drift apart as the line comes in (--k from 0 to 1). */
+.brk{position:relative;display:inline-block;--k:0}
+.brk-t{color:transparent}
+.brk-p{position:absolute;left:0;top:0;transition:none}
+.brk-p.a{clip-path:polygon(0 0,100% 0,100% 53%,88% 63%,74% 49%,61% 66%,47% 50%,33% 70%,20% 52%,9% 68%,0 60%);transform:translate(calc(var(--k) * -.05em),calc(var(--k) * -.07em)) rotate(calc(var(--k) * -2deg))}
+.brk-p.b{clip-path:polygon(0 60%,9% 68%,20% 52%,33% 70%,47% 50%,61% 66%,74% 49%,88% 63%,100% 53%,100% 100%,0 100%);transform:translate(calc(var(--k) * .06em),calc(var(--k) * .09em)) rotate(calc(var(--k) * 1.5deg))}
+.rel{position:relative}
+.rel-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;padding:0 max(6vw,16px)}
+.rel-k{max-width:36ch;margin:0 0 clamp(24px,5svh,52px);color:var(--cream);opacity:.75;font-weight:500;font-size:clamp(18px,1.8vw,26px);line-height:1.35}
+.rel-big{max-width:19ch;margin:0;color:var(--cream);font-weight:600;font-size:clamp(34px,min(5.6vw,9svh),84px);line-height:1.1}
+.rel-a,.rel-b{display:block}
+.rel-b{margin-top:.25em}
+.rel-big em{font-style:normal;color:var(--acc)}
+.rel-b .brk{color:var(--acc)}
+/* What people told us, pinned: the heading stays, the themes take turns underneath as you scroll. */
+.told{position:relative}
+.told-stage{position:sticky;top:0;height:100svh;max-width:1240px;margin:0 auto;padding:14svh max(6vw,16px) 8svh;display:grid;grid-template-rows:auto 1fr auto}
+.tgrid{display:grid;align-items:center}
+.tc{grid-area:1/1;transform-origin:50% 0;display:grid;grid-template-columns:minmax(150px,26%) 1fr;gap:clamp(16px,4vw,64px);align-items:start;opacity:0;will-change:transform,opacity}
+.tc .tag{margin:0;padding:.55em 0 0;background:none;border-radius:0;opacity:1;color:var(--cream);font-weight:600;font-size:clamp(14px,1.1vw,17px);letter-spacing:.14em;white-space:normal}
+.tc ul{display:grid;gap:clamp(14px,2.6svh,28px);margin:0;padding:0;list-style:none;font-weight:500;font-size:clamp(24px,3vw,46px);line-height:1.2;color:rgba(221,226,214,.72);text-wrap:pretty}
+.tc li{padding:0}
+.tc b{font-weight:600;color:var(--acc)}
+.told-pips{justify-self:end}
+@media (max-width:700px){.tc{grid-template-columns:1fr;gap:12px}.tc .tag{padding:0}.told-stage{padding-top:10svh}}
+.learn{position:relative}
+.learn-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;padding:0 max(6vw,16px)}
+.learn-k{margin:0 0 clamp(20px,4svh,40px);color:var(--cream);opacity:.6;font-weight:500;font-size:15px;letter-spacing:.12em}
+.learn-big{max-width:26ch;margin:0;color:var(--cream);font-weight:600;font-size:clamp(28px,min(4.4vw,7.4svh),64px);line-height:1.15}
+.learn-big em{font-style:normal;color:var(--acc)}
+.learn-big .w{opacity:.14}
+.finds{position:relative}
+.finds-stage{position:sticky;top:0;height:100svh;max-width:1320px;margin:0 auto;display:grid;grid-template-rows:1fr auto;padding:6svh max(6vw,16px) 4svh}
+.finds-panels{display:grid;align-items:center}
+.find{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,96px);align-items:center;opacity:0}
+.find .k{display:block;margin-bottom:18px;color:var(--cream);opacity:.6;font-weight:500;font-size:14px;letter-spacing:.12em}
+.find h3{margin:0 0 20px;color:var(--acc);font-weight:600;font-size:clamp(28px,min(3.6vw,6.4svh),52px);line-height:1.08;text-wrap:balance}
+.find p{margin:0;max-width:38ch;color:var(--cream);font-weight:500;font-size:clamp(17px,1.5vw,21px);line-height:1.45}
+.rows{display:grid;gap:clamp(16px,3.6svh,36px)}
+.rows .who{margin:0 0 -6px;color:var(--cream);opacity:.6;font-weight:500;font-size:14px;letter-spacing:.12em}
+.row-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;color:var(--cream);font-weight:500;font-size:clamp(15px,1.3vw,18px);line-height:1.25}
+.row-l b{flex:none;color:var(--acc);font-weight:600;font-size:clamp(22px,2.2vw,32px);line-height:1}
+.row-l b small{font-size:.5em;font-weight:500;color:var(--cream);opacity:.7}
+.drow{display:grid;grid-template-columns:repeat(25,1fr);gap:clamp(3px,.42vw,7px)}
+.drow i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(221,226,214,.4);transition:background-color .3s,box-shadow .3s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.drow i.f{animation:dotpop .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes dotpop{0%{transform:scale(.4)}100%{transform:none}}
+.drow i.f{background:var(--acc);box-shadow:none}
+.finds-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--cream);font-size:14px;font-weight:500}
+.finds-foot p{margin:0;opacity:.65}
+.pips{display:flex;gap:10px}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--cream);opacity:.3;transition:opacity .3s,background-color .3s}
+.pips i.on{background:var(--acc);opacity:1}
+@media (max-width:759px){
+  .find{grid-template-columns:1fr;gap:28px;align-content:center}
+  .find p{font-size:16px}
+  .finds-foot{flex-direction:column-reverse;align-items:flex-start;font-size:12px}
+  .hex{aspect-ratio:auto;width:min(92vw,460px);display:flex;flex-direction:column;gap:10px}
+  .hex svg{display:none}
+  .hq{position:relative;left:auto!important;top:auto!important;width:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;font-size:clamp(15px,4vw,18px)}
+  .hq b{flex:none;margin:0}
+}
+</style>
+<section class="pcd" id="pcd" aria-labelledby="pcd-title">
+  <div class="data-intro" id="pcdIntro">
+    <div class="data-stage"><div id="pcdHead" style="display:flex;flex-direction:column;align-items:center;gap:22px"><h2 id="pcd-title" class="ug"><span class="ug-a">Understanding the</span> <span class="ug-b">gap</span><i class="ug-bridge" id="ugBridge" aria-hidden="true"></i></h2></div></div>
+  </div>
+  <div class="pcd-body">
+    <div class="pcd-row"><p class="pcd-big" id="pcdBig">We wanted to see whether these problems show up in everyday life.</p><img class="pcd-photo rv" src="assets/images/process/14.jpg" alt="Team members showing a printed sheet to passers-by in a square in Bergamo" loading="lazy"></div>
+    <ul class="methods" id="methods"></ul>
+  </div>
+  <section class="hexwrap" id="hexwrap" aria-label="The six questions we asked">
+    <div class="hex-stage">
+      <div class="hex" id="hex">
+        <svg viewBox="0 0 1000 720" aria-hidden="true" id="hexLines"></svg>
+      </div>
+    </div>
+  </section>
+  <div class="told" id="told" aria-labelledby="told-title">
+    <div class="told-stage">
+    <h2 class="pcd-big" id="told-title">What people told us<a class="ref" href="#src-h">[8]</a></h2>
+    <div class="tgrid">
+      <article class="tc">
+        <span class="tag">INFORMATION</span>
+        <ul><li>Because of the ongoing bid, the <b>Reuse Centre cannot advertise</b> itself until the comune approves.</li><li>Currently, information travels mainly by <b>word of mouth</b>.</li></ul>
+      </article>
+      <article class="tc">
+        <span class="tag">PARTICIPATION</span>
+        <ul><li>People <b>care</b>, and most feel they <b>already do enough at home</b>.</li><li>Yet most <b>stay out of city activities</b>.</li></ul>
+      </article>
+      <article class="tc">
+        <span class="tag">WHAT PUSHES PEOPLE AWAY</span>
+        <ul><li>They feel it can be a <b>hassle</b> keeping up with these initiatives.</li><li>People faced a lot of <b>issues registering for the EcoCard</b>. Many still <b>haven’t received theirs</b>.</li></ul>
+      </article>
+      <article class="tc">
+        <span class="tag">WHAT PULLS THEM IN</span>
+        <ul><li>Initiatives that are <b>simple, clear, and easy to follow</b>.</li><li>Proof that they can have a <b>real impact as citizens</b>, and that the initiatives are <b>actually helping the environment</b>.</li><li><b>Incentives</b> for their efforts as citizens.</li></ul>
+      </article>
+      <article class="tc">
+        <span class="tag">NEIGHBOUR NETWORKS</span>
+        <ul><li>People <b>trust their neighbourhood</b> as a channel.</li><li>But local networks deal with <b>care and social issues, not ecology</b>.</li></ul>
+      </article>
+      <article class="tc">
+        <span class="tag">TRUST</span>
+        <ul><li>People <b>aren’t convinced</b> the initiatives are <b>aligned with the goals</b>.</li><li>Some also feel it is a form of <b>greenwashing</b>.</li></ul>
+      </article>
+    </div>
+    <div class="pips told-pips" id="toldPips" aria-hidden="true"></div>
+    </div>
+  </div>
+  <section class="learn" id="learn" aria-label="What we learned">
+    <div class="learn-stage">
+      <p class="learn-big" id="learnBig">Bergamo’s citizens <em>want to play their part.</em><br>But visibility issues, hassle, and lack of trust in the initiatives, lead to disengagement.</p>
+    </div>
+  </section>
+  <section class="rel" id="rel" aria-label="What we learned: it isn’t the information that’s fractured, it’s the relationship">
+    <div class="rel-stage">
+      <p class="rel-big"><span class="rel-a" id="relA">It isn’t the information that’s fractured.</span> <span class="rel-b" id="relB">It’s the <span class="brk"><span class="brk-t">relationship.</span><span class="brk-p a" aria-hidden="true">relationship.</span><span class="brk-p b" aria-hidden="true">relationship.</span></span></span></p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 6. ACACIA AND ANTS ===================== -->
+<style>
+.shift{position:relative}
+.shift-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:0 6vw}
+.sf{grid-area:1/1;margin:0;opacity:0;text-align:center}
+.sf.f1{color:var(--acc);font-weight:600;font-size:clamp(56px,11vw,170px);line-height:.95;letter-spacing:-.01em;text-wrap:balance}
+.sf.f2{max-width:21ch;color:var(--cream);font-weight:600;font-size:clamp(32px,4.8vw,68px);line-height:1.12;text-wrap:balance}
+.sf.f2 b{color:var(--acc);font-weight:600}
+.sf.f2q{max-width:16ch;font-size:clamp(40px,6.4vw,96px);line-height:1.05}
+.hmw{list-style:none;width:min(1240px,100%);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.hmw li{display:flex;flex-direction:column;gap:clamp(28px,4vh,48px);min-height:clamp(220px,34vh,320px);padding:clamp(26px,3vw,44px);border-radius:8px;background:var(--cream);color:var(--ink);font-weight:600;font-size:clamp(24px,2.3vw,34px);line-height:1.15}
+.hmw svg{flex:none;width:clamp(52px,5vw,72px);height:auto}
+.hmw li b{color:var(--ink);font-weight:600;box-shadow:inset 0 -.32em 0 rgba(239,111,108,.55)}
+@media(max-width:760px){.hmw{grid-template-columns:1fr;gap:12px}.hmw li{min-height:0;flex-direction:row;align-items:center;gap:18px;padding:20px;font-size:21px}.hmw svg{width:44px}}
+.bigline{max-width:22ch;margin:0 auto;padding:18vh 6vw;color:var(--cream);font-weight:600;font-size:clamp(34px,5.2vw,74px);line-height:1.12;text-align:center;text-wrap:balance}
+.bigline.acc{color:var(--acc)}
+/* "Both thrive.": its own line, twice the size; each word springs up from nothing, overshoots, then keeps breathing. */
+.thrive-line{display:block;margin-top:.35em;font-size:1.7em;line-height:1}
+.thrive{display:inline-block;margin:0 .1em;color:var(--acc);transform-origin:50% 90%}
+.js .thrive{opacity:0;transform:scale(.1) translateY(.4em)}
+.js .bigline.in .thrive{opacity:1;transform:none;animation:thrive-pop 1.3s cubic-bezier(.2,1,.3,1) both,breathe 2.8s ease-in-out 1.8s infinite}
+.js .bigline.in .thrive+.thrive{animation-delay:.35s,2.15s}
+@keyframes thrive-pop{0%{opacity:0;transform:scale(.1) translateY(.4em) rotate(-8deg)}45%{opacity:1;transform:scale(1.35) translateY(-.06em) rotate(4deg)}70%{transform:scale(.92) rotate(-2deg)}100%{opacity:1;transform:none}}
+@keyframes breathe{50%{scale:1.1}}
+.branch{max-width:1300px;margin:0 auto;padding:0 3vw}
+.branch svg{display:block;width:100%;height:auto;overflow:visible}
+.static .shift{height:auto!important}
+.static .shift-stage{position:relative;height:auto;display:flex;flex-direction:column;gap:14vh;padding:18vh 6vw}
+.static .sf,.static .hmw li{opacity:1!important;transform:none!important}
+</style>
+<section class="acacia" aria-labelledby="s6-h">
+  <h2 class="sr-only" id="s6-h">Acacia and ants</h2>
+  <div class="shift" id="shift">
+    <div class="shift-stage">
+      <p class="sf f1">Our focus shifted.</p>
+      <p class="sf f2">We stopped asking how to <b>attract</b> and <b>inform</b> people, and asked a <b>bigger question</b>.</p>
+      <p class="sf f2 f2q"><b>How do we cultivate cooperative relationships?</b></p>
+      <ul class="sf f3 hmw">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#272727" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="27" r="17"/><path d="M39.5 39.5L55 55"/><path d="M22 22.5c0-3 2.4-5 5.2-5s5 2 5 4.6c0 3.6-5 3.8-5 7.6"/></g><circle cx="27.2" cy="35.5" r="2.2" fill="#272727"/></svg><span>How might we generate <b>intrigue</b>?</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#272727" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M46 22h12a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-2v7l-8-7H34a4 4 0 0 1-4-4v-4"/></g></svg><span>How might we design for <b>dialogue</b>?</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#272727" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="27" stroke-dasharray="4 6"/><circle cx="32" cy="20" r="5"/><circle cx="20" cy="40" r="5"/><circle cx="44" cy="40" r="5"/><path d="M27 24l-4 11M37 24l4 11M25 40h14"/></g></svg><span>How might we design for <b>belonging</b>?</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="bigline acc rv">Nature has been doing this for millions of years.</p>
+  <figure class="branch" id="branch" aria-label="A line drawing of an acacia branch with thorns and leaves; small ants gather along it."><svg viewBox="0 0 1000 380" aria-hidden="true"></svg></figure>
+  <p class="bigline rv" style="padding-bottom:6vh">The acacia tree gives ants shelter and sugar. The ants protect the tree.<span class="thrive-line"><span class="thrive">Both</span> <span class="thrive">thrive.</span></span></p>
+</section>
+
+<!-- ===================== 7. IN BERGAMO: THE NETWORK ===================== -->
+<style>
+.eco{position:relative}
+.eco-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.eco-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.eco-stage line{stroke:var(--cream);stroke-width:1.6;stroke-linecap:round}
+.eco-stage line.spoke{stroke:var(--acc);stroke-width:2.6}
+.etag{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.55em;padding:.55em 1.05em .55em .85em;border-radius:999px;color:var(--ink);font-weight:500;font-size:clamp(16px,1.75vw,25px);line-height:1.1;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.etag svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.etag.t-com{background:var(--green);font-size:clamp(22px,2.6vw,38px);font-weight:600}
+.etag.t-ini{background:var(--cream)}
+.etag.t-cit{background:var(--acc)}
+.glabel{position:absolute;left:0;top:0;margin:0;color:var(--cream);font-weight:600;font-size:clamp(20px,2vw,30px);line-height:1.1;text-align:center;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.glabel small{display:block;margin-top:4px;color:var(--acc);font-weight:500;font-size:.62em}
+.pc{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;width:var(--d);height:var(--d);border-radius:50%;background:var(--cream);color:var(--ink);text-align:center;opacity:0;will-change:transform,opacity}
+.pc svg{width:28%;height:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pc b{max-width:80%;font-weight:600;font-size:calc(var(--d) * .14);line-height:1.05}
+.pc span{max-width:70%;font-weight:500;font-size:calc(var(--d) * .055);line-height:1.2}
+@media(max-width:700px){.etag{font-size:13px;white-space:normal;max-width:150px}.etag.t-com{font-size:20px}.glabel{font-size:17px}}
+.static .eco{height:auto!important}
+.static .eco-stage{position:relative}
+.static .eco-sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;max-width:860px;margin:0 auto;padding:6vh 6vw 10vh;display:grid;gap:14px;font-size:20px;font-weight:500}
+</style>
+<section class="eco" id="eco" aria-labelledby="s7-h">
+  <div class="eco-stage" id="ecoStage"><svg id="ecoSvg" aria-hidden="true"></svg></div>
+  <div class="sr-only eco-sr">
+    <h2 id="s7-h">In Bergamo</h2>
+    <p>The comune is the tree. Its initiatives are the shelter; clear information and recognition are the sugar. Citizens and cooperatives are the ants, protecting the city's environment.</p>
+    <p>Initiatives: EcoCard, Centro di Raccolta e del Riuso, Eco isole, SIGMA BG, Ecothlons.</p>
+    <p>Citizens and cooperatives: Citizens, Triciclo, Isola del Tesoro, ReCig.</p>
+    <p>They spread out around the page. At the centre, every one of them links to Patto Circolare.</p>
+  </div>
+</section>
+
+<!-- ===================== 7B. HOW INFORMATION TRAVELS (from flow.html) ===================== -->
+<style>
+/* Flow scheme: comune + citizens. Today a one-way arrow and a dashed passaparola chain; then the people
+   regroup into a ring of two-way arrows and the comune arrow becomes two-way. Scroll-linked, pinned. */
+.flow{position:relative}
+.flow-stage{position:sticky;top:0;height:100svh;max-width:1240px;margin:0 auto;padding:3svh max(6vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center}
+.flow-caps{display:grid}
+.flow-cap{grid-area:1/1;opacity:0}
+.flow-cap .k{display:block;margin-bottom:16px;color:var(--cream);opacity:.6;font-weight:500;font-size:14px;letter-spacing:.12em}
+.flow-cap p{max-width:20ch;margin:0;color:var(--cream);font-weight:600;font-size:clamp(24px,min(3.2vw,5.6svh),46px);line-height:1.15}
+.flow-cap em{font-style:normal;color:var(--acc)}
+.flow svg{display:block;height:min(92svh,860px);width:auto;max-width:52vw;overflow:visible}
+.flow .ink{fill:none;stroke:#DDE2D6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.flow .hop{stroke:#EF6F6C;stroke-width:3;stroke-dasharray:9 9;stroke-linecap:round}
+.flow .link{stroke:#EF6F6C;stroke-width:3;stroke-linecap:round}
+@media (max-width:759px){
+  .flow-stage{grid-template-columns:1fr;align-content:center;gap:16px}
+  .flow-cap p{max-width:none;font-size:clamp(20px,5.6vw,26px)}
+  .flow svg{height:56svh;max-width:100%;justify-self:center}
+}
+</style>
+<section class="flow" id="flow" aria-label="How information travels today, and what we aim for">
+  <div class="flow-stage">
+    <div class="flow-caps">
+      <div class="flow-cap" id="flowA"><p>So, this is how information travels today: <em>one way</em>, and through <em>unpredictable passaparola</em> (word of mouth).</p></div>
+      <div class="flow-cap" id="flowB"><p>This is what we aim for with our design: <em>two-way communication</em> with the comune, and <em>strong communication among citizens</em>.</p></div>
+    </div>
+    <svg id="flowSvg" viewBox="60 0 480 720" aria-hidden="true"></svg>
+  </div>
+</section>
+<script>
+{
+// Five citizens (SVG units, viewBox 60 0 480 720): where they stand today (a chain), and in the aim (a ring).
+const FLOW_TODAY = [[300, 370], [150, 470], [330, 570], [490, 490], [170, 660]];
+const FLOW_AIM = [[300, 365], [450, 470], [395, 640], [205, 640], [150, 470]];
+const FLOW_HOPS = [[0, 1], [1, 2], [2, 3], [2, 4]];               // today: passaparola, one hop at a time
+const FLOW_LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]];     // aim: two-way links all round the ring
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const flowSec = document.getElementById('flow'), flowSvg = document.getElementById('flowSvg');
+const flowA = document.getElementById('flowA'), flowB = document.getElementById('flowB');
+// Same figure as the confused citizen (thick legs, thin arms, round cloud head), stood upright and scaled down.
+const man = '<g transform="translate(0 -4) scale(.088) rotate(-90) translate(-524 -640)">' +
+  '<g fill="none" stroke="#DDE2D6" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M735 615C560 598 330 590 92 548L80 632" stroke-width="78"/><path d="M735 650C560 690 330 760 112 815L102 930" stroke-width="78"/>' +
+  '<path d="M705 605C694 512 646 430 565 382C515 352 492 336 464 278" stroke-width="34"/><path d="M455 268l22 52" stroke-width="44"/>' +
+  '<path d="M700 690C735 780 785 868 842 930C872 952 902 958 925 962" stroke-width="34"/></g>' +
+  '<g fill="#DDE2D6" stroke="none"><circle cx="880" cy="565" r="92"/><circle cx="800" cy="605" r="66"/><circle cx="905" cy="688" r="70"/><circle cx="968" cy="640" r="58"/><circle cx="840" cy="672" r="62"/></g></g>';
+flowSvg.innerHTML =
+  '<defs><marker id="fah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">' +
+  '<path d="M1 1 9 5 1 9" fill="none" stroke="#EF6F6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>' +
+  '<g class="ink" id="fBuild"><path d="M300 42V14h24l-6 6 6 6h-24"/><path d="M222 80 300 44l78 36z"/><path d="M214 80h172v10H214z"/>' +
+  '<path d="M230 96h30v62h-30zM285 96h30v62h-30zM340 96h30v62h-30z"/><path d="M210 158h180v8H210zM198 166h204v10H198z"/></g>' +
+  '<text id="fLabel" x="300" y="200" text-anchor="middle" fill="#DDE2D6" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="15" letter-spacing="2.5">COMUNE</text>' +
+  '<path class="ink" id="fDown" d="M288 222h24v48h23l-35 36-35-36h23z"/>' +
+  '<path class="ink" id="fBoth" d="M300 220l35 34h-23v18h23l-35 34-35-34h23v-18h-23z" opacity="0"/>' +
+  FLOW_HOPS.map(() => '<line class="hop" marker-end="url(#fah)"/>').join('') +
+  FLOW_LINKS.map(() => '<line class="link" marker-start="url(#fah)" marker-end="url(#fah)"/>').join('') +
+  FLOW_TODAY.map(() => `<g class="ink">${man}</g>`).join('');
+const fBuild = document.getElementById('fBuild'), fLabel = document.getElementById('fLabel'), fDown = document.getElementById('fDown'), fBoth = document.getElementById('fBoth');
+const fHops = [...flowSvg.querySelectorAll('.hop')], fLinks = [...flowSvg.querySelectorAll('.link')];
+const fMen = [...flowSvg.querySelectorAll(':scope > g.ink')].slice(1);
+// Draw an arrow from person a to person b, trimmed so it stops short of both, grown to fraction t.
+const fArrow = (el, a, b, t) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, cut = 44;
+  const x1 = a[0] + ux * cut, y1 = a[1] + uy * cut, len = Math.max(0, d - 2 * cut) * t;
+  el.setAttribute('x1', x1); el.setAttribute('y1', y1);
+  el.setAttribute('x2', x1 + ux * len); el.setAttribute('y2', y1 + uy * len);
+  el.style.opacity = t > .02 ? 1 : 0;
+};
+
+let vh;
+const size = () => { vh = innerHeight; flowSec.style.height = (vh * 5.5) + 'px'; };
+// 0–.45 today: comune, one-way arrow, passaparola hop by hop (each person shows up when it reaches them).
+// .48–.62 people regroup into a ring, the arrow turns two-way. .64–.9 the ring's two-way links draw. Reduced motion: two still states.
+const frame = () => {
+  let fp = clamp(-flowSec.getBoundingClientRect().top / (flowSec.offsetHeight - vh));
+  if (reduce) fp = fp < .5 ? .46 : 1;
+  const fm = ease(clamp((fp - .48) / .14)), f0 = 1; // the caption, comune and arrow are there from the first screen
+  flowA.style.opacity = f0 * (1 - clamp((fp - .44) / .06));
+  flowB.style.opacity = clamp((fp - .52) / .07);
+  fBuild.style.opacity = fLabel.style.opacity = f0;
+  fDown.style.opacity = f0 * (1 - fm);
+  fBoth.style.opacity = fm;
+  const fPos = FLOW_TODAY.map((a, i) => [lerp(a[0], FLOW_AIM[i][0], fm), lerp(a[1], FLOW_AIM[i][1], fm)]);
+  const seen = [ease(clamp((fp - .02) / .05)), 0, 0, 0, 0];
+  FLOW_HOPS.forEach(([a, b], k) => {
+    const s = .13 + k * .075, t = ease(clamp((fp - s) / .065));
+    fArrow(fHops[k], fPos[a], fPos[b], t);
+    fHops[k].style.opacity = t > .02 ? 1 - fm : 0;
+    seen[b] = Math.max(seen[b], clamp((fp - s - .055) / .03));
+  });
+  fMen.forEach((g, i) => {
+    const o = Math.max(seen[i], fm);
+    g.setAttribute('transform', `translate(${fPos[i][0]} ${fPos[i][1]}) scale(${lerp(.6, 1, o)})`);
+    g.style.opacity = o;
+  });
+  FLOW_LINKS.forEach(([a, b], k) => fArrow(fLinks[k], fPos[a], fPos[b], ease(clamp((fp - .64 - k * .05) / .07))));
+};
+
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, {passive: true});
+addEventListener('resize', () => { size(); frame(); });
+size(); frame();
+}
+</script>
+
+<!-- ===================== 8. PROTOTYPE ===================== -->
+<style>
+.proto{padding:20vh 0 10vh}
+.proto h2{margin:0;color:var(--acc);font-weight:600;font-size:clamp(44px,8vw,120px);line-height:1}
+.mocks{max-width:1180px;margin:14vh auto 0;padding:0 6vw;display:grid;gap:14vh}
+.mock{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center}
+.mock:nth-child(even){grid-template-columns:1fr 1.25fr}
+.mock:nth-child(even) .mock-imgs{order:2}
+.mock-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.mock-imgs img{display:block;width:100%;height:auto;border-radius:6px}
+.ph{display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed var(--grey);border-radius:8px;background:repeating-linear-gradient(45deg,rgba(140,143,136,.08) 0 12px,transparent 12px 24px);padding:12px;text-align:center}
+.mock-text p{margin:0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;font-weight:500}
+.mock-text p strong{display:block;margin-bottom:8px;color:var(--acc);font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.tag{display:inline-block;margin-right:4px;padding:2px 9px;border-radius:99px;background:var(--cream);color:var(--ink);font-size:.78em;font-weight:600;white-space:nowrap}
+.mock.text-only{grid-template-columns:1fr}
+.mock.text-only .mock-text{max-width:720px;padding:34px clamp(22px,4vw,48px);border:1.5px dashed var(--cream);border-radius:12px}
+.kicker{display:block;margin:0 0 12px;color:var(--soft);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.feat-h{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 14px;color:var(--acc);font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.feat-h svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat-tag{display:table;margin:0 0 14px;font-size:clamp(12px,.95vw,14px);letter-spacing:.08em;text-transform:uppercase}
+/* eased scroll-in for feature rows: image slides in from its side, text follows */
+.js .mock.feat-row .mock-imgs,.js .mock.feat-row .mock-text{transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1)}
+.js .mock.feat-row .mock-imgs{transform:translateX(-70px) scale(.96)}
+.js .mock.feat-row:nth-child(even) .mock-imgs{transform:translateX(70px) scale(.96)}
+.js .mock.feat-row .mock-text{transform:translateY(50px);transition-delay:.25s}
+.js .mock.feat-row.in .mock-imgs,.js .mock.feat-row.in .mock-text{opacity:1;transform:none}
+.chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;font-size:clamp(14px,1.2vw,16px);font-weight:500}
+.proto{padding:0 0 10vh}
+.proto-top{padding:18vh 0 16vh;background:var(--acc);color:var(--ink)}
+.proto-top .wrap{max-width:none}
+.proto .proto-top h2{color:var(--ink);text-align:center;white-space:nowrap;font-size:clamp(38px,9vw,140px)}
+.proto-top .mock-text p,.proto-top .mock-text p strong,.proto-top .feat-h{color:var(--ink)}
+.proto-top .feat-tag{background:var(--ink);color:var(--cream)}
+.proto-top .sol-tag{display:table;margin:0 auto clamp(16px,3svh,28px);padding:6px 16px;background:var(--ink);color:var(--cream);font-size:clamp(13px,1vw,15px);letter-spacing:.14em;text-transform:uppercase}
+.proto-top .chips li{border-color:var(--ink);background:var(--ink);color:#fff}
+/* Communication diagram: on a dark panel so it reads against the orange. */
+.comm{max-width:1100px;margin:clamp(36px,7svh,72px) auto 0;padding:clamp(16px,2.6vw,36px);border-radius:16px;background:var(--bg)}
+.comm img{display:block;width:100%;height:auto;border-radius:8px}
+.proto-top .comm .ph{aspect-ratio:16/9;border-color:var(--grey);background:none}
+.proto-top .comm .tbc{color:#A4A79F;border-color:var(--grey)}
+.proto-top .ph{border-color:rgba(39,39,39,.45);background:repeating-linear-gradient(45deg,rgba(39,39,39,.07) 0 12px,transparent 12px 24px)}
+.proto-top .tbc{color:var(--ink);border-color:rgba(39,39,39,.5)}
+.proto-top .illus{color:rgba(39,39,39,.72)}
+.after-band{padding:18vh 0 4vh}
+.after-band .tag{display:table;margin:0 auto}
+.band-h{max-width:22ch;margin:16px auto 0;color:var(--cream);font-weight:600;font-size:clamp(32px,4.4vw,60px);line-height:1.08;text-align:center;text-wrap:balance}
+.cyc-wrap{max-width:1180px;margin:0 auto;padding:0 6vw}
+.cycle{list-style:none;margin:10vh 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);column-gap:clamp(16px,2.4vw,36px);row-gap:0}
+.cycle>li:not(.cycle-back){position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cycle svg{width:clamp(76px,8vw,112px);height:auto;margin-bottom:10px;fill:none;stroke:var(--cream);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cycle svg .fill{fill:var(--acc);stroke:var(--acc)}
+.cycle b{font-size:clamp(17px,1.5vw,21px);line-height:1.15}
+.cycle span{max-width:20ch;font-size:clamp(14px,1.1vw,16px);font-weight:500;line-height:1.4}
+.cycle>li:not(.cycle-back):not(:nth-child(5))::after{content:"";position:absolute;top:calc(clamp(76px,8vw,112px) / 2);right:calc(clamp(16px,2.4vw,36px) * -1 + 4px);width:clamp(10px,1.6vw,26px);height:2px;background:var(--cream)}
+.cycle>li:not(.cycle-back):not(:nth-child(5))::before{content:"";position:absolute;top:calc(clamp(76px,8vw,112px) / 2 - 4px);right:calc(clamp(16px,2.4vw,36px) * -1 + 3px);border:5px solid transparent;border-left:7px solid var(--cream);border-right:0}
+.cycle-back{grid-column:2 / 6;position:relative;height:72px;margin:28px 12.5% 0;border:2px dashed var(--cream);border-top:0;border-radius:0 0 28px 28px;display:flex;align-items:flex-end;justify-content:center}
+.cycle-back::before{content:"";position:absolute;left:-7px;top:-12px;border:6px solid transparent;border-bottom:10px solid var(--cream);border-top:0}
+.cycle-back span{transform:translateY(50%);padding:4px 14px;white-space:nowrap;max-width:none;background:var(--bg);color:var(--acc);font-size:clamp(14px,1.15vw,17px);font-weight:600}
+.cycle li:nth-child(2){transition-delay:.15s}.cycle li:nth-child(3){transition-delay:.3s}.cycle li:nth-child(4){transition-delay:.45s}.cycle li:nth-child(5){transition-delay:.6s}.cycle li:nth-child(6){transition-delay:.8s}
+@media(max-width:820px){
+  .cycle{grid-template-columns:1fr;row-gap:44px;max-width:360px;margin-left:auto;margin-right:auto}
+  .cycle>li:not(.cycle-back):not(:nth-child(5))::after{top:auto;bottom:-32px;right:auto;left:50%;width:2px;height:20px;background:var(--cream)}
+  .cycle>li:not(.cycle-back):not(:nth-child(5))::before{top:auto;bottom:-38px;right:auto;left:calc(50% - 4px);border:5px solid transparent;border-top:7px solid var(--cream);border-bottom:0}
+  .cycle-back{grid-column:1;height:auto;margin:0;border:2px dashed var(--cream);border-radius:99px;padding:10px 16px;align-items:center}
+  .cycle-back::before{display:none}
+  .cycle-back span{transform:none;padding:0;background:none;white-space:normal}
+  .cycle-back span::before{content:"\21BA  "}
+}
+.tcards-wrap{margin-top:18vh}
+.tcards-wrap .surp-deck{margin-top:6vh}
+.deck-dark .surp-nav{color:var(--cream)}
+.deck-dark .surp-arrows button{border-color:var(--cream);color:var(--cream)}
+.deck-dark .surp-arrows button:hover:not(:disabled),.deck-dark .surp-arrows button:focus-visible{background:var(--cream);color:var(--ink)}
+.tcards{list-style:none;margin:6vh 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.tcards li{padding:clamp(24px,3vw,40px);border-radius:14px;background:#fff;color:var(--ink);font-size:clamp(17px,1.5vw,20px);font-weight:500;line-height:1.45}
+.tcards strong{display:block;margin-bottom:12px;color:var(--ink);font-size:clamp(24px,2.3vw,32px);line-height:1.1}
+.tcards li:nth-child(2){transition-delay:.12s}.tcards li:nth-child(3){transition-delay:.24s}.tcards li:nth-child(4){transition-delay:.36s}
+@media(max-width:700px){.tcards{grid-template-columns:1fr}}
+.illus{max-width:1180px;margin:8vh auto 0;padding:0 6vw;color:var(--soft);font-size:14px}
+.js .mock .mock-imgs,.js .mock .mock-text{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.mock .mock-text{transition-delay:.2s}
+.mock.in .mock-imgs,.mock.in .mock-text,.static .mock .mock-imgs,.static .mock .mock-text{opacity:1;transform:none}
+.no-js .mock .mock-imgs,.no-js .mock .mock-text{opacity:1}
+@media(max-width:760px){.mock,.mock:nth-child(even){grid-template-columns:1fr}.mock:nth-child(even) .mock-imgs{order:0}}
+
+.tested{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.tested li{font-size:clamp(17px,1.7vw,20px);font-weight:500;line-height:1.45}
+.tested li strong{color:var(--acc)}
+.sub-h{margin:0 0 34px;color:var(--cream);font-weight:600;font-size:clamp(30px,3.8vw,48px);line-height:1.05}
+.score{max-width:1180px;margin:0 auto;padding:0 6vw}
+.score-h{max-width:20ch;margin-left:auto;margin-right:auto;text-align:center;text-wrap:balance}
+.score-cols{display:grid;grid-template-columns:1fr;gap:9vh;margin-top:8vh}
+.score-col{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.score-col h4{margin:0;padding:0 0 12px}
+.score-col ul{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+.js .score-col h4{opacity:0;transform:translateX(-30px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.score-col.in h4,.static .score-col h4{opacity:1;transform:none}
+@media(max-width:820px){.score-col{grid-template-columns:1fr;gap:16px}}
+.score-col h4{margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.score-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pcard{padding:16px 18px;border-radius:8px;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.4}
+.js .pcard{padding:16px 18px;border-radius:8px;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.4;opacity:0;transform:translateY(-60px) rotate(-2deg);transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1)}
+.pcard{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pcard strong{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.pcard .pp{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(39,39,39,.6)}
+.score-col.in .pcard,.static .pcard{opacity:1;transform:none}
+.c-strong h4{border-color:var(--green);color:var(--green)}
+.c-maybe h4{border-color:var(--yellow);color:var(--yellow)}
+.c-short h4{border-color:var(--coral);color:var(--coral)}
+.c-strong .pcard{box-shadow:inset 6px 0 0 var(--green)}.c-maybe .pcard{box-shadow:inset 6px 0 0 var(--yellow)}.c-short .pcard{box-shadow:inset 6px 0 0 var(--coral)}
+/* Each row drifts sideways on a loop; hover to stop it. Copies are made in the script to fill the width. */
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq var(--t,40s) linear infinite}
+.c-short .mq-track{animation-direction:reverse}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-track ul{display:flex!important;gap:12px;flex:none}
+.mq-track .pcard{flex:none;width:clamp(240px,24vw,320px)}
+@keyframes mq{to{transform:translateX(calc(-1 * var(--w,0px)))}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask:none;mask:none}}
+/* Full width: the label sits above its row, and the row runs edge to edge of the screen. */
+.score-col{grid-template-columns:1fr;gap:16px}
+.score-col .marquee{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.score-cols{max-width:1000px;margin-left:auto;margin-right:auto;gap:6vh}
+.score-col ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px}
+.score-col .pcard{padding:22px 24px;font-size:clamp(16px,1.3vw,19px);min-height:150px}
+@media(max-width:620px){.score-col ul{grid-template-columns:1fr!important}}
+.credit{margin:22px 0 0;color:var(--soft);font-size:14px}
+
+.next-wrap{max-width:1240px;margin:20vh auto 0;padding:14vh max(6vw,16px)}
+.next-h{margin:0 0 clamp(36px,7svh,72px);color:var(--acc);font-weight:600;font-size:clamp(44px,6.4vw,92px);line-height:1.02}
+.next{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:clamp(28px,5svh,52px)}
+.next li{counter-increment:n;display:grid;grid-template-columns:clamp(56px,6vw,96px) 1fr;gap:clamp(14px,2vw,28px);align-items:baseline;padding-top:clamp(18px,3svh,28px);border-top:1.5px solid var(--line);color:var(--cream);font-size:clamp(24px,3vw,42px);font-weight:500;line-height:1.2;text-wrap:pretty}
+.next li::before{content:counter(n,decimal-leading-zero);color:var(--acc);font-weight:600}
+.closing{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;padding:0 6vw;text-align:center}
+.closing p{margin:0;max-width:20ch;color:var(--cream);font-weight:600;font-size:clamp(32px,5.4vw,76px);line-height:1.1;text-wrap:balance}
+.closing p.act{margin-top:clamp(70px,16svh,180px);color:var(--acc)}
+/* Ants march across under the colony line, like the ones on the acacia branch, fading in and out at the edges. */
+.colony{display:block;width:min(760px,90vw);height:auto;overflow:visible;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.colony .ant{transform:translate(var(--x),var(--y));animation:march 16s linear infinite;animation-delay:var(--d);animation-play-state:paused}
+.colony.in .ant{animation-play-state:running}
+.colony .ant>g{animation:wiggle .5s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes march{from{transform:translate(-40px,var(--y))}to{transform:translate(560px,var(--y))}}
+@keyframes wiggle{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-1px)}}
+</style>
+<section class="proto" aria-labelledby="s8-h">
+  <div class="proto-top">
+  <div class="wrap"><span class="tag sol-tag rv">Our solution</span><h2 id="s8-h" class="rv">Patto Circolare</h2></div>
+  <div class="mocks">
+    <article class="mock cal-ctx">
+      <div class="mock-imgs"><img data-ph src="assets/images/mockups/calendar-current.png" alt="Bergamo's current waste calendar"></div>
+      <div class="mock-text"><p><strong>The waste calendar.</strong>Every person can already collect one and use it to know which bin goes out on which day. We kept everything it does today, and built on it.</p></div>
+    </article>
+    <article class="mock feat-row">
+      <div class="mock-imgs"><img data-ph src="assets/images/mockups/calendar-monthly-theme.png" alt="Prototype 'Monthly theme' section on the calendar"></div>
+      <div class="mock-text"><h3 class="feat-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Monthly theme</h3><p>A hero section at the top of each month that sparks intrigue and gives a reason to turn the page.</p><ul class="chips"><li>What we achieved together</li><li>What the comune is doing</li><li>Coming next month</li></ul></div>
+    </article>
+    <article class="mock feat-row">
+      <div class="mock-imgs"><img data-ph src="assets/images/mockups/calendar-events.png" alt="Prototype calendar page with eco events"></div>
+      <div class="mock-text"><h3 class="feat-h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg>Eco events</h3><p>Community events where people take part in collaborative activities.</p><ul class="chips"><li>Ecothlons</li><li>Second-hand clothes exchange</li><li>Paper-making workshop</li><li>Composting classes</li></ul></div>
+    </article>
+    <article class="mock feat-row">
+      <div class="mock-imgs"><img data-ph src="assets/images/mockups/feedback-sheet.png" alt="Prototype feedback form"></div>
+      <div class="mock-text"><h3 class="feat-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12.5h5"/></svg>Feedback forms</h3><p>A direct line to the comune. Even unused, knowing it’s there is reassuring.</p><ul class="chips"><li>Post</li><li>Call</li><li>Email</li><li>App</li></ul></div>
+    </article>
+    <article class="mock feat-row">
+      <div class="mock-imgs"><img data-ph src="assets/images/mockups/vouchers.jpeg" alt="Prototype reward vouchers"></div>
+      <div class="mock-text"><h3 class="feat-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>Vouchers</h3><p>An intrigue-generating little payback for citizens’ efforts, tied to the SIGMA BG app, which tracks how much waste you generate.</p><ul class="chips"><li>Discounts at Triciclo</li><li>Eco cash</li></ul></div>
+    </article>
+  </div>
+  <p class="illus">Prototype. Figures, partners and offers shown are illustrative.</p>
+  </div>
+
+  <div class="after-band">
+    <div class="cyc-wrap">
+      <span class="tag rv">Our proposal</span>
+      <h3 class="band-h rv">Paper made from clothes no one could reuse.</h3>
+      <ol class="cycle" aria-label="The paper cycle">
+        <li class="rv"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-dasharray="3 6"/><path d="M24 18l-10 6 4 8 5-3v19h18V29l5 3 4-8-10-6c-1 3-4 5-8 5s-7-2-8-5z"/></svg><b>Clothes no one can reuse</b><span>Cotton and bamboo Triciclo can't accept as donations</span></li>
+        <li class="rv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h9l-1 3 2 3-2 3h-9l1-3-2-3z"/><path d="M38 10h8l-1 3 2 3-2 3h-8l1-3-2-3z" transform="rotate(14 42 14)"/><path d="M18 36h9l-1 3 2 3-2 3h-9l1-3-2-3z" transform="rotate(-12 22 40)"/><path d="M38 34h9l-1 3 2 3-2 3h-9l1-3-2-3z" transform="rotate(8 42 38)"/><path d="M26 52h9l-1 3 2 3-2 3h-9l1-3-2-3z" transform="rotate(-6 30 56)"/></svg><b>Pulp mix</b><span>Shredded and soaked into pulp</span></li>
+        <li class="rv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14h20l8 8v32H18z"/><path d="M38 14v8h8"/><path d="M52 6v8M48 10h8M56 18v5M53.5 20.5h5"/></svg><b>Handmade paper</b><span>Made by Isola del Tesoro</span></li>
+        <li class="rv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 16h30v26M24 12h30v26"/><rect x="12" y="20" width="34" height="30" rx="2"/><path d="M12 28h34M12 36h34M12 43h34M20 28v22M29 28v22M38 28v22"/></svg><b>Printed calendars</b><span>Waste calendars and vouchers for every household</span></li>
+        <li class="rv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="2"/><path d="M42 12v40M6 21h36M6 31h36M6 41h36M15 21v31M24 21v31M33 21v31"/><circle cx="11" cy="36" r="2" class="fill"/><circle cx="37" cy="26" r="2" class="fill"/><circle cx="28" cy="46" r="2" class="fill"/><path d="M46 20h8M46 26h6M46 32h8"/></svg><b>On the wall at home</b><span>Pickup days, eco events and a monthly story</span></li>
+        <li class="cycle-back rv" aria-label="Then recycled with the paper and pulped again"><span>Recycled with the paper, back to pulp</span></li>
+      </ol>
+    </div>
+
+    <div class="cyc-wrap tcards-wrap">
+      <h3 class="band-h rv">What testing showed</h3>
+      <div class="surp-deck deck-dark rv" id="testDeck" aria-roledescription="carousel" aria-label="What testing showed">
+        <ol class="surp"></ol>
+        <div class="surp-nav"><span class="surp-count" aria-live="polite"></span><div class="surp-arrows"><button type="button" class="prev" aria-label="Previous card">←</button><button type="button" class="next" aria-label="Next card">→</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="score" style="margin-top:20vh">
+    <h3 class="sub-h score-h rv">How well does it align with Life's Principles?</h3>
+    <div class="score-cols">
+      <section class="score-col c-strong" aria-labelledby="sc1"><h4 id="sc1">Strong</h4><ul>
+        <li class="pcard"><strong>We build community through eco events, linking the comune, citizens, Triciclo and Isola del Tesoro.</strong><span class="pp">Cultivate cooperative relationships</span></li>
+        <li class="pcard"><strong>A feedback channel to the comune, and a direct way for the comune to reach citizens with up-to-date information.</strong><span class="pp">Use feedback loops</span></li>
+        </ul></section>
+      <section class="score-col c-short" aria-labelledby="sc3"><h4 id="sc3">Falling short</h4><ul>
+        <li class="pcard"><strong>Are we including all the different stakeholders? Who else should be here?</strong><span class="pp">Incorporate diversity</span></li>
+        <li class="pcard"><strong>Is posting every month OK? What's its carbon footprint, and how much paper does it take?</strong><span class="pp">Be resource efficient</span></li>
+        </ul></section>
+    </div>
+    <p class="credit">Life's Principles, Biomimicry 3.8 (2015, CC BY-NC-ND)<a class="ref" href="#src-h">[9]</a></p>
+  </div>
+
+  <div class="next-wrap">
+    <h3 class="next-h rv">What's next</h3>
+    <ol class="next">
+      <li class="rv">Test over time whether people keep the calendar and keep using it.</li>
+      <li class="rv">Dive deeper into which horizontal channels of communication citizens would engage with.</li>
+      <li class="rv">Test how often we need to communicate fresh information.</li>
+      <li class="rv">Cut the calendar down to well-delivered, concise information.</li>
+      <li class="rv">Check the feasibility of cloth-to-paper with Triciclo and Isola del Tesoro.</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <p class="rv">Bergamo has the shelter. It has the sugar. Now it needs the colony.</p>
+    <svg class="colony rv" id="colony" viewBox="0 0 520 60" aria-hidden="true"></svg>
+    <p class="rv act">Would you act?</p>
+  </div>
+</section>
+
+<section class="thanks" aria-labelledby="thanks-h">
+  <div class="thanks-grid" id="thanksGrid">
+    <div class="thanks-msg rv">
+      <h2 id="thanks-h">Thank you</h2>
+      <p>To everyone who gave us their time in <b>interviews and user testing</b>, to <b>our instructors</b>, to <b>the Comune di Bergamo</b>, and to <b>all the citizens of Bergamo</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOURCES ===================== -->
+<style>
+.sources{border-top:1.5px solid var(--line);padding:12vh 6vw 10vh}
+.sources>div{max-width:860px;margin:0 auto}
+.sources h2{margin:0 0 26px;font-size:24px;font-weight:600}
+.sources ol{margin:0;padding-left:2.2em;display:grid;gap:12px;font-size:15px;line-height:1.5;color:var(--soft)}
+.sources li::marker{color:var(--acc);font-weight:600}
+.sources li:target{color:var(--cream);outline:1.5px solid var(--acc);outline-offset:4px;border-radius:2px}
+.sources a{word-break:break-word}
+.src-qr{display:flex;align-items:center;gap:clamp(20px,4vw,40px);flex-wrap:wrap}
+.src-qr img{display:block;width:clamp(160px,22vw,220px);height:auto;border-radius:16%}
+.src-qr p{max-width:34ch;margin:0;color:var(--soft);font-size:clamp(16px,1.4vw,19px);line-height:1.5}
+.team{margin:44px 0 0;font-size:15px;line-height:1.6;color:var(--soft)}
+.team strong{color:var(--cream);font-weight:600}
+/* Thank you: the message in the middle, process photos all around it. Photos go in assets/images/process/ (list in PROCESS, script). */
+.thanks{padding:16vh max(4vw,16px) 12vh}
+.thanks-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:clamp(8px,1vw,14px)}
+.thanks-grid>img,.thanks-grid>.ph{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.thanks-grid>.tall,.thanks-grid>.big{aspect-ratio:auto;contain:size}
+.thanks-msg{grid-column:2 / 4;grid-row:3 / 5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,2.4svh,24px);padding:clamp(20px,3vw,48px);text-align:center}
+.thanks-msg h2{margin:0;color:var(--acc);font-weight:600;font-size:clamp(40px,6vw,88px);line-height:1}
+.thanks-msg p{max-width:34ch;margin:0;font-weight:500;font-size:clamp(17px,1.6vw,23px);line-height:1.4;text-wrap:balance}
+.thanks-msg b{color:var(--cream);font-weight:600}
+/* phones: a two-column masonry, every photo at its own shape (no cropping) */
+@media (max-width:700px){.thanks-grid{display:block;columns:2;column-gap:10px}.thanks-grid>*{grid-area:auto!important;margin:0 0 10px;break-inside:avoid}.thanks-grid>img,.thanks-grid>.tall,.thanks-grid>.big{height:auto;aspect-ratio:auto;contain:none}.thanks-msg{column-span:all;margin-bottom:24px}}
+</style>
+<footer class="sources" aria-labelledby="src-h">
+  <div>
+    <h2 id="src-h">Sources</h2>
+    <div class="src-qr">
+      <img src="assets/images/sources-qr.png" alt="QR code linking to the full list of sources" width="220" height="220">
+      <p>Scan for the full list of sources. The numbers in brackets on this page match the numbers in that list.</p>
+    </div>
+    <p class="team"><strong>Cheeky Banananananas</strong> · Sidhant, Guglielmo, Fabian<br>CIID · Bergamo Circular Economy Strategy, 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+// ---- Edit the messages here. Empty strings are blank cards for writings to add later.
+const MESSAGES = [
+  "From today you use the EcoCard",
+  "Use the EcoCard for collecting waste bags!",
+  "Oh, by the way, you can also use the new Sigma BG app for this",
+  "Oh, but also keep the Puliamo app! Don't delete it",
+  "With the EcoCard you can also access the Centro di Raccolta e Riuso",
+  "I mean, you can also use the Sigma BG app, if it works",
+  "At the Centro di Riuso you can also donate your belongings",
+  "Oh, but not the clothes, those go somewhere else. Check the website to know more",
+  "Btw, if you haven't received the EcoCard, go to this address…",
+  "No wait, not that address, this other address…",
+  "Oh, and don't forget: if you want to recycle the diapers, go here",
+  "Oh, but you need the EcoCard for the diaper bins!",
+  // Drafts for the last 7 cards (were blank), built from facts elsewhere on the page: check and edit.
+  "Btw, the help desk is about 200 m from the address on the website",
+  "Clothes go to Triciclo. Did we mention that?",
+  "Cigarette butts? There's a bin for those too: ReCig",
+  "That page from last year is still online. Some of it is even still true",
+  "Join an Ecothlon this weekend!",
+  "Questions? Call, write, check the app. Or the other app",
+  "Still confused? Ask your neighbour"
+];
+// ---- Quotes from citizens, shown one after another below the stickman.
+// [quote, who said it, source number in the list at the bottom]
+const QUOTES = [
+  ["The two explanation sheets that came with the card are incomprehensible.", 'Paolo, Male', 12],
+  ["Facciamola facile – Let’s have it simple and easy", 'Sara, Female', 8],
+  ["I just want a single place with all the information", 'Amelie, Female', 8]
+];
+// Final spot of each card in the cloud: [x %, y % of the screen, rotation deg]
+const SPOTS = [[24,22,-18],[46,17,-11],[70,15,8],[87,31,14],[14,46,-24],[37,40,-6],[61,37,4],[80,53,-10],
+  [28,66,10],[51,60,-3],[69,73,12],[89,71,-16],[11,79,6],[40,84,-14],[61,88,9],[83,89,-5],[33,12,19],[58,10,-20],[9,17,10],[93,50,22]];
+const FILLS = ['cream','acc','cream','green','cream','cream','acc','cream','green','cream','acc','cream','cream','green','cream','acc','cream','cream','green','cream'];
+
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+const cloud = document.getElementById('cloud');
+const N = MESSAGES.length;
+const heroes = [...document.querySelectorAll('.hero > *')];
+const saysSecs = [...document.querySelectorAll('.says')].map(el => [el, [...el.querySelectorAll('.say')]]);
+// Pinned section titles: [box, title, scroll point (in screens) where the fade-out starts]
+const intros = [['dataIntro', 'dataHead', .8], ['pcdIntro', 'pcdHead', .9]].map(([a, b, s]) => [document.getElementById(a), document.getElementById(b), s]);
+// ---- Source chips under "Analyzing sources of information": [label, scattered x %, y % of the screen, rotation deg]
+const SOURCES = [['Web pages', 13, 16, -14], ['Leaflets', 84, 12, 10], ['News & articles', 9, 58, 8], ['Papers', 90, 64, -9],
+  ['Plans & policy', 22, 88, -6], ['Videos', 74, 90, 12], ['Apps', 50, 8, -18], ['Letters', 50, 94, 7]];
+const srcBox = document.getElementById('srcChips'), dataStage = document.getElementById('dataStage');
+srcBox.innerHTML = SOURCES.map(([l]) => `<span>${esc(l)}</span>`).join('');
+const ugTitle = document.getElementById('pcd-title'), ugBridge = document.getElementById('ugBridge');
+const srcChips = [...srcBox.children].map((el, i) => ({el, spot: SOURCES[i], dx: 0, dy: 0}));
+
+stage.insertAdjacentHTML('beforeend', MESSAGES.map((m, i) =>
+  `<div class="card ${FILLS[i % FILLS.length]}" ${m ? '' : 'aria-hidden="true"'}>${esc(m)}</div>`).join(''));
+const cards = [...stage.querySelectorAll('.card')];
+
+
+document.getElementById('quotes').innerHTML = QUOTES.map(([q, who, src], i) =>
+  (i ? '<div class="dots" data-n="7"></div>' : '') +
+  `<figure class="quote" style="margin:0"><blockquote style="margin:0"><p style="transform:rotate(${i % 2 ? 1.5 : -1.5}deg)">“${esc(q)}”</p></blockquote><figcaption>— ${esc(who)}${src ? `<a class="ref" href="#src-h">[${src}]</a>` : ''}</figcaption></figure>`).join('');
+
+for (const d of document.querySelectorAll('.dots')) {
+  const n = +d.dataset.n;
+  d.innerHTML = Array.from({length: n}, (_, i) => `<i style="transition-delay:${i * 70}ms"></i>`).join('');
+}
+
+// ---- Bubbles: [label, WHAT x, y, r, HOW x, y, r], relative to the ring centre, in chart units.
+// r = 0 means the source type is missing from that cluster: it shrinks away or grows in.
+const BUBS = [
+  ['Web Pages', 103, 36, 148, 78, 27, 82],
+  ['Leaflets', -158, 14, 96, -117, 35, 64],
+  ['News &|Articles', 6, -180, 68, -37, -92, 46],
+  ['Papers', -152, -137, 42, -152, -137, 0],
+  ['Plans &|Policy', -75, 195, 38, -132, -83, 21],
+  ['Videos', -105, -197, 30, -115, -136, 19],
+  ['Apps', 181, -138, 30, 13, -173, 22],
+  ['Letters', -35, 135, 0, -35, 135, 27]
+];
+const RING = [265, 210]; // dashed ring radius: WHAT, HOW
+// ---- Facts chart: [count, label, bar colour], ordered from agree to conflict. Bar length is relative to the biggest row.
+const FACTS = [
+  [13, 'Same answer from every source', '#DDE2D6'],
+  [20, 'Differ in minor detail', 'rgba(221,226,214,.55)'],
+  [5, 'Only one source answers', 'rgba(221,226,214,.3)'],
+  [12, 'Changed over time, old answers still online', 'rgba(239,111,108,.6)'],
+  [24, 'Different answers at the same time', '#EF6F6C']
+];
+document.getElementById('facts').innerHTML = FACTS.map(([n, l, c], i) =>
+  `<li><b data-n="${n}">0</b><i class="fill" style="--n:${n};background:${c};transition-delay:${150 + i * 180}ms"></i><span>${esc(l)}</span></li>`).join('');
+const factPin = document.getElementById('factPin'), fpHead = document.getElementById('fpHead'), factFig = document.getElementById('factFig');
+let fpShift = 0, factsShown = false;
+// Bars grow one after another and each number counts up with its bar.
+const showFacts = () => { if (factsShown) return; factsShown = true; factFig.classList.add('in');
+  factFig.querySelectorAll('b[data-n]').forEach((b, i) => { const n = +b.dataset.n, t0 = performance.now() + 150 + i * 180;
+    const tick = now => { const t = clamp((now - t0) / 1300); b.textContent = Math.round(n * ease(t)); if (t < 1) requestAnimationFrame(tick); };
+    if (reduce) b.textContent = n; else requestAnimationFrame(tick); }); };
+// ---- Contradictions & surprises cards: one line each.
+// [text, source numbers]
+const SURPRISES = [
+  ['The basic information is available and correct.', [4, 5, 6]],
+  ['Every home receives an EcoCard with an explanation letter.', [13]],
+  ['There are non-digital routes to get help.', [2]],
+  ['Old posts on the internet can still confuse people.', [1]]
+];
+// ---- Card decks: one card at a time, moved with back / forward arrows (or the left / right keys when an arrow has focus).
+const refs = ns => ns.map(n => `<a class="ref" href="#src-h">[${n}]</a>`).join('');
+const makeDeck = (deck, items) => {
+  const list = deck.querySelector('.surp'), count = deck.querySelector('.surp-count'), prev = deck.querySelector('.prev'), next = deck.querySelector('.next');
+  list.innerHTML = items.map(([t, src], i) => `<li aria-roledescription="slide" aria-label="${i + 1} of ${items.length}"><span class="num" aria-hidden="true">${i + 1}</span><p>${esc(t)}${refs(src || [])}</p></li>`).join('');
+  const cs = [...list.children];
+  let cur = 0;
+  const show = i => { cur = Math.max(0, Math.min(cs.length - 1, i));
+    cs.forEach((c, k) => { c.classList.toggle('on', k === cur); c.classList.toggle('was', k < cur); });
+    count.textContent = `${cur + 1} / ${cs.length}`; prev.disabled = cur === 0; next.disabled = cur === cs.length - 1; };
+  prev.addEventListener('click', () => show(cur - 1)); next.addEventListener('click', () => show(cur + 1));
+  deck.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  show(0);
+};
+makeDeck(document.getElementById('surpDeck'), SURPRISES);
+// What testing showed, one plain sentence per card.
+const TESTS = [
+  ['Short, punchy hooks work better than long text.', [8]],
+  ['People keep a calendar on the wall if it feels well made.', [8]],
+  ['Just knowing they can give feedback reassures people, even if they never do.', [8]],
+  ['Some people want to see their social impact. Others just want the discount.', [8]]
+];
+makeDeck(document.getElementById('testDeck'), TESTS);
+const bubSvg = document.querySelector('#bubFig svg'), bubPin = document.getElementById('bubPin');
+const bubH = ['bubH1', 'bubH2'].map(id => document.getElementById(id));
+bubSvg.innerHTML = `<circle class="ghost" r="${RING[0]}" fill="none" stroke="#272727" stroke-width="2" stroke-dasharray="3 9" opacity="0"/>` +
+  `<circle class="ring" r="${RING[0]}" fill="none" stroke="#272727" stroke-width="2" stroke-dasharray="10 12"/>` +
+  BUBS.map(([label], i) => { const lines = label.split('|');
+    return `<g class="b" style="transition-delay:${350 + i * 120}ms"><circle fill="#DDE2D6"/><text text-anchor="middle" fill="#272727" font-family="Space Grotesk, sans-serif" font-weight="600">` +
+      lines.map((l, k) => `<tspan dy="${k ? 1.05 : (.35 - (lines.length - 1) * .52)}em">${esc(l)}</tspan>`).join('') + '</text></g>'; }).join('');
+const bubRing = bubSvg.querySelector('.ring'), bubGhost = bubSvg.querySelector('.ghost');
+const bubEls = [...bubSvg.querySelectorAll('.b')].map(g => [g.querySelector('circle'), g.querySelector('text'), [...g.querySelectorAll('tspan')]]);
+let bubM = -1;
+// m = 0: the big WHAT cluster; m = 1: the small HOW cluster. Every bubble moves and resizes on its own path.
+const drawBubs = m => {
+  if (m === bubM) return; bubM = m;
+  bubRing.setAttribute('r', lerp(RING[0], RING[1], m));
+  bubGhost.style.opacity = m * .5;
+  BUBS.forEach(([label, x1, y1, r1, x2, y2, r2], i) => {
+    const [c, t, ts] = bubEls[i], x = lerp(x1, x2, m), y = lerp(y1, y2, m), r = Math.max(0, lerp(r1, r2, m));
+    const long = Math.max(...label.split('|').map(l => l.length)), fs = Math.min(56, r * .34 + 4, 1.7 * r / (long * .58));
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
+    t.setAttribute('y', y); t.setAttribute('font-size', Math.max(1, fs).toFixed(1)); t.style.opacity = clamp((fs - 6) / 3);
+    ts.forEach(el => el.setAttribute('x', x));
+  });
+};
+
+// ---- Understanding the gap: research methods, and the six questions (shown clockwise from the top).
+const METHODS = ['Street intercepts', '2 in-depth interviews', '2 site visits', 'A survey'];
+const QUESTIONS = [
+  'What do they actually know about the initiatives?',
+  'Where do they get their information?',
+  'Do they talk about it with neighbours, friends and family?',
+  'Do they take part, and would they?',
+  'What pulls them toward an initiative, or pushes them away?',
+  'Do people trust the comune?'
+];
+document.getElementById('methods').innerHTML = METHODS.map((m, i) =>
+  `<li style="transition-delay:${i * 140}ms">${esc(m)}</li>`).join('');
+const pcdBig = document.getElementById('pcdBig');
+pcdBig.innerHTML = pcdBig.textContent.split(' ').map(w => `<span class="w">${esc(w)}</span>`).join(' ');
+const bigWords = [...pcdBig.querySelectorAll('.w')];
+const hexwrap = document.getElementById('hexwrap'), hex = document.getElementById('hex');
+const HEX = [[500, 100], [800, 222], [800, 498], [500, 620], [200, 498], [200, 222]]; // card centres, viewBox 1000×720
+hex.insertAdjacentHTML('beforeend', QUESTIONS.map((q, i) =>
+  `<div class="hq" style="left:${HEX[i][0] / 10}%;top:${HEX[i][1] / 7.2}%"><b>${i + 1}</b><p>${esc(q)}</p></div>`).join(''));
+const hqs = [...hex.querySelectorAll('.hq')];
+const seg = (a, b) => `<line x1="${HEX[a][0]}" y1="${HEX[a][1]}" x2="${HEX[b][0]}" y2="${HEX[b][1]}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
+document.getElementById('hexLines').innerHTML =
+  [1, 2, 3, 4, 5].map(i => seg(i - 1, i)).join('') + seg(5, 0);
+const hexLines = [...document.querySelectorAll('#hexLines line')];
+
+// ---- Sticker survey findings, one per pinned screen. Raw counts only, never percentages.
+// rows: [count, label, approx]. approx = true shows "~". Counts read from photos of the boards: check against the originals.
+const FINDINGS = [
+  {head: 'People use the pieces without seeing the whole.', base: 25, who: '',   rows: [[17, 'Had never heard of the circular economy strategy'], [17, 'Knew the Centro di Raccolta'], [14, 'Knew the EcoCard', true]]},
+  {head: 'Almost no one knows the apps.', base: 25, who: 'OUT OF 25 PEOPLE',   rows: [[2, 'Knew PULIamo'], [1, 'Knew SIGMA BG'], [0, 'Would turn to either app with a question']]},
+  {head: 'People would ask the waste operator before the comune.', base: 25, who: 'OUT OF 25 PEOPLE',   rows: [[14, 'Would look on the A2A / Aprica site'], [10, 'Would look on the comune’s site']]}
+];
+const findsSec = document.getElementById('finds');
+document.getElementById('findPanels').innerHTML = FINDINGS.map((f, i) =>
+  `<article class="find"><div><h3>${esc(f.head)}</h3></div>` +
+  `<div class="rows" aria-hidden="true">${f.who ? `<p class="who">${f.who}</p>` : ''}` + f.rows.map(([n, l, ap]) =>
+    `<div><div class="row-l"><span>${esc(l)}</span><b>${ap ? '~' : ''}${n} <small>of ${f.base}</small></b></div>` +
+    `<div class="drow" data-n="${n}">${'<i></i>'.repeat(f.base)}</div></div>`).join('') + '</div></article>').join('');
+document.getElementById('findPips').innerHTML = '<i></i>'.repeat(FINDINGS.length);
+const findEls = [...findsSec.querySelectorAll('.find')].map(el => [el, [...el.querySelectorAll('.drow')].map(r => [r, +r.dataset.n, [...r.children], -1])]);
+const pips = [...document.querySelectorAll('#findPips i')];
+const relSec = document.getElementById('rel'), relA = document.getElementById('relA'), relB = document.getElementById('relB'), relBrk = relSec.querySelector('.brk');
+
+// "What we learned": wrap each word (inside or outside <em>) so it can light up with scroll.
+const toldSec = document.getElementById('told'), toldCards = [...toldSec.querySelectorAll('.tc')], toldPipBox = document.getElementById('toldPips');
+toldPipBox.innerHTML = '<i></i>'.repeat(toldCards.length);
+const toldPips = [...toldPipBox.children];
+const learnSec = document.getElementById('learn'), learnBig = document.getElementById('learnBig');
+learnBig.innerHTML = learnBig.innerHTML.split(/(<[^>]+>)/).map(part =>
+  part.startsWith('<') ? part : part.replace(/\S+/g, w => `<span class="w">${w}</span>`)).join('');
+const learnWords = [...learnBig.querySelectorAll('.w')];
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {rootMargin: '0px 0px -12% 0px'});
+document.querySelectorAll('.dots, .man, .quote, .hunch > *, .lead, .methods').forEach(el => io.observe(el));
+// The bubble graph waits until about half of it is on screen, so the whole entrance is seen.
+const bubIo = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); bubIo.unobserve(e.target); }
+}), {threshold: .5});
+bubIo.observe(document.getElementById('bubFig'));
+
+let vw, vh, per, baseW;
+const size = () => {
+  vw = innerWidth; vh = innerHeight; per = vh * .85;
+  baseW = Math.min(390, vw * .8);
+  stage.style.setProperty('--w', baseW + 'px');
+  cloud.style.height = (N * per + vh * 1.4) + 'px';
+  for (const [el, items] of saysSecs) el.style.height = (items.length * vh * .9 + vh * .6) + 'px';
+  hexwrap.style.height = (vh * 5.5) + 'px';
+  // The facts heading starts centred on screen: shift it down by half of what the chart adds below it.
+  fpShift = (factFig.offsetHeight + parseFloat(getComputedStyle(factFig.parentNode).rowGap || 0)) / 2;
+  findsSec.style.height = (FINDINGS.length * vh * 1.2 + vh * .4) + 'px';
+  learnSec.style.height = (vh * 2.6) + 'px';
+  toldSec.style.height = (toldCards.length * vh * .85 + vh * .6) + 'px';
+  relSec.style.height = (vh * 3) + 'px';
+  // The bridge starts where "the" ends and "gap" begins (measured with the title closed).
+  ugTitle.style.setProperty('--s', 0);
+  const ua = ugTitle.querySelector('.ug-a').getBoundingClientRect(), ub = ugTitle.querySelector('.ug-b').getBoundingClientRect();
+  ugBridge.style.setProperty('--bx', ((ua.right + ub.left) / 2 - ugTitle.getBoundingClientRect().left) + 'px');
+  // Measure where each source chip sits in the row, to know how far it is from its scattered spot.
+  const st = dataStage.getBoundingClientRect();
+  for (const c of srcChips) {
+    c.el.style.transform = 'none';
+    const r = c.el.getBoundingClientRect();
+    c.dx = c.spot[1] / 100 * st.width - (r.left - st.left + r.width / 2);
+    c.dy = c.spot[2] / 100 * st.height - (r.top - st.top + r.height / 2);
+  }
+};
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const frame = () => {
+  const p = (scrollY - cloud.offsetTop) / per;
+  const sF = clamp(vw * (vw < 700 ? .34 : .16) / baseW, .26, .55);
+  cards.forEach((c, i) => {
+    const t = p - i;
+    if (t <= 0) { c.style.visibility = 'hidden'; c.style.opacity = 0; return; }
+    const [sx, sy, rot] = SPOTS[i % SPOTS.length];
+    const tx = (sx - 50) / 100 * vw, ty = (sy - 50) / 100 * vh;
+    let x = 0, y = 0, s, r = 0, o, sh;
+    if (reduce) { x = tx; y = ty; s = sF; r = rot; o = clamp(t / .3); sh = 0; }
+    else {
+      const a = ease(clamp(t / .3)), f = ease(clamp((t - .62) / .38));
+      o = a; s = lerp(lerp(.7, 1, a), sF, f);
+      x = lerp(0, tx, f); y = lerp(0, ty, f); r = lerp(lerp(-4, 0, a), rot, f);
+      sh = 1 - f;
+    }
+    c.style.visibility = 'visible';
+    c.style.opacity = o;
+    c.style.zIndex = i + 1;
+    c.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+    c.style.boxShadow = sh > .01 ? `0 ${24 * sh}px ${60 * sh}px rgba(0,0,0,${.55 * sh})` : 'none';
+  });
+  for (const [sec, items] of saysSecs) {
+    const q = (scrollY - sec.offsetTop) / (vh * .9) + .35;
+    items.forEach((el, i) => {
+      const inn = clamp((q - i) / .3), out = i < items.length - 1 ? clamp((q - i - 1) / .3) : 0;
+      el.style.opacity = inn * (1 - out);
+      el.style.transform = `translateY(${(1 - inn) * 30 - out * 30}px)`;
+    });
+  }
+  // "What we learned… It isn't the information that's broken. It's the relationship.", pinned:
+  // the lead-in, then the first sentence, then the second, then "relationship" cracks open.
+  const rp = reduce ? 1 : clamp(-relSec.getBoundingClientRect().top / (relSec.offsetHeight - vh));
+  [[relA, .08], [relB, .5]].forEach(([el, s]) => {
+    const a = ease(clamp((rp - s) / .16));
+    el.style.opacity = a;
+    el.style.transform = `translateY(${(1 - a) * 30}px)`;
+  });
+  relBrk.style.setProperty('--k', ease(clamp((rp - .74) / .16)));
+  for (const [box, head, s] of intros) head.style.opacity = 1 - clamp((-box.getBoundingClientRect().top / vh - s) / .5);
+  // "Understanding the gap": split open, name the two sides, then draw the dotted bridge.
+  // Bubbles, pinned: big cluster + first line, then it shrinks while the line swaps to the second one.
+  const bq = clamp(-bubPin.getBoundingClientRect().top / (bubPin.offsetHeight - vh)), bs = clamp((bq - .36) / .14);
+  drawBubs(ease(clamp((bq - .3) / .38)));
+  bubH.forEach((el, i) => { const a = i % 2 ? bs : 1 - bs; el.style.opacity = a; el.style.transform = `translateY(${(i % 2 ? 1 - bs : -bs) * 24}px)`; });
+  // Facts, pinned: heading and line alone in the middle, then they move up and the chart rises in; bars grow once.
+  const fpq = clamp(-factPin.getBoundingClientRect().top / (factPin.offsetHeight - vh)), fpm = reduce ? 1 : ease(clamp((fpq - .22) / .26));
+  fpHead.style.transform = `translateY(${fpShift * (1 - fpm)}px)`;
+  factFig.style.opacity = fpm;
+  factFig.style.transform = `translateY(${(1 - fpm) * 60}px)`;
+  if (fpm > .98) showFacts();
+  const ud = -intros[1][0].getBoundingClientRect().top / vh;
+  ugTitle.style.setProperty('--s', reduce ? 1 : ease(clamp((ud + .15) / .5)));
+  ugTitle.style.setProperty('--l', reduce ? 1 : clamp((ud - .2) / .25));
+  ugTitle.style.setProperty('--t', reduce ? 1 : ease(clamp((ud - .35) / .35)));
+  // Source chips: from their scattered spots into the row, done by the time the title is pinned a while.
+  const sd = -intros[0][0].getBoundingClientRect().top / vh, so = reduce ? 1 : ease(clamp((sd + .3) / .75));
+  for (const c of srcChips) c.el.style.transform =
+    `translate(${c.dx * (1 - so)}px,${c.dy * (1 - so)}px) rotate(${c.spot[3] * (1 - so)}deg) scale(${lerp(1.15, 1, so)})`;
+  // Big line: words light up as it scrolls from the bottom of the screen to the middle.
+  const bt = pcdBig.getBoundingClientRect(), bp = reduce ? 1 : clamp((vh * .9 - bt.top) / (vh * .55));
+  bigWords.forEach((w, i) => { w.style.opacity = lerp(.14, 1, clamp(bp * bigWords.length - i)); });
+  // Question hexagon, pinned: each question in turn with the edge that leads to it, then the closing edge.
+  const hP = reduce ? 1 : clamp(-hexwrap.getBoundingClientRect().top / (hexwrap.offsetHeight - vh));
+  const mob = vw < 760, u = hex.clientWidth / 1000;
+  hqs.forEach((el, i) => {
+    const s = .08 + i * .12, a = ease(clamp((hP - s) / .07));
+    const dx = (500 - HEX[i][0]) * (1 - a) * .45 * u, dy = (360 - HEX[i][1]) * (1 - a) * .45 * u;
+    el.style.opacity = a;
+    el.style.transform = mob ? `translateY(${(1 - a) * 24}px)` : `translate(-50%,-50%) translate(${dx}px,${dy}px) scale(${lerp(.85, 1, a)})`;
+    el.classList.toggle('on', !reduce && hP >= s && hP < s + .12 && hP < .8);
+    if (i) hexLines[i - 1].style.strokeDashoffset = 1 - ease(clamp((hP - s + .04) / .07));
+  });
+  const fin = ease(clamp((hP - .8) / .1));
+  for (const l of hexLines.slice(5)) l.style.strokeDashoffset = 1 - fin;
+  // Findings: each screen fades in, its dot rows fill one after another, then it hands over to the next.
+  const fq = -findsSec.getBoundingClientRect().top / (vh * 1.2) + .25;
+  const fOn = findsSec.getBoundingClientRect().top < vh * .2; // the survey has reached the screen
+  findEls.forEach(([el, rows], i) => {
+    const inn = i ? clamp((fq - i) / .22) : 1, out = i < findEls.length - 1 ? clamp((fq - i - 1) / .22) : 0;
+    el.style.opacity = inn * (1 - out);
+    el.style.transform = `translateY(${(1 - inn) * 28 - out * 28}px)`;
+    el.style.visibility = inn * (1 - out) > .01 ? 'visible' : 'hidden';
+    // Once the finding is mostly in, its rows fill dot by dot on a timer, one row after another.
+    if (fOn && inn * (1 - out) > .6) rows.forEach((r, k) => { if (r[3] > -1) return; r[3] = 1;
+      r[2].forEach((d, j) => { if (j >= r[1]) return; d.style.transitionDelay = d.style.animationDelay = reduce ? '0ms' : (200 + k * 420 + j * 45) + 'ms'; d.classList.add('f'); }); });
+    pips[i].classList.toggle('on', fq >= i - .5 && (i === findEls.length - 1 || fq < i + .5));
+  });
+  // What people told us, pinned: the first theme is there with the heading, then each hands over to the next.
+  const tq = -toldSec.getBoundingClientRect().top / (vh * .85) + .2;
+  toldCards.forEach((el, i) => {
+    const inn = i ? clamp((tq - i) / .45) : 1, out = i < toldCards.length - 1 ? clamp((tq - i - 1) / .45) : 0;
+    // Stacking: the next theme rises from low on the screen over the current one, which sinks back, shrinks and blurs away.
+    const ei = ease(inn), eo = ease(out);
+    el.style.opacity = ei * (1 - eo);
+    el.style.zIndex = i + 1;
+    el.style.transform = `translateY(${(1 - ei) * vh * .45 - eo * 50}px) scale(${1 - eo * .1})`;
+    el.style.filter = eo > .01 ? `blur(${eo * 6}px)` : 'none';
+    el.style.visibility = ei * (1 - eo) > .01 ? 'visible' : 'hidden';
+    toldPips[i].classList.toggle('on', tq >= i - .5 && (i === toldCards.length - 1 || tq < i + .5));
+  });
+  // What we learned, pinned: words light up in reading order, done a little before the pin releases.
+  const lp = reduce ? 1 : clamp((-learnSec.getBoundingClientRect().top + vh * .3) / (learnSec.offsetHeight - vh * .7) * 1.15);
+  learnWords.forEach((w, i) => { w.style.opacity = lerp(.14, 1, clamp(lp * learnWords.length - i)); });
+  for (const el of heroes) el.style.opacity = 1 - clamp(Math.abs(el.parentNode.getBoundingClientRect().top) / (vh * .8));
+};
+
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, {passive: true});
+addEventListener('resize', () => { size(); frame(); });
+size(); frame();
+document.fonts.ready.then(() => { size(); frame(); });
+}
+</script>
+<script>
+{
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const rng = seed => { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+let vw = innerWidth, vh = innerHeight, mobile = vw < 700;
+const scrollP = el => { const r = el.getBoundingClientRect(), span = r.height - vh; return span > 0 ? clamp(-r.top / span) : (r.top < 0 ? 1 : 0); };
+const scenes = [];
+
+// ---------- 6. Acacia branch + ants ----------
+const branchFig = $('#branch'), bs = branchFig.querySelector('svg');
+bs.innerHTML = `<path id="limb" d="M10 250 C180 228 300 282 470 240 S760 168 990 190" fill="none" stroke="#DDE2D6" stroke-width="5" stroke-linecap="round"/><g id="twigs"></g><g id="ants"></g>`;
+const limb = $('#limb'), LL = limb.getTotalLength();
+limb.style.strokeDasharray = LL;
+const twigG = $('#twigs'), antG = $('#ants'), twigs = [];
+const tangent = s => { const a = limb.getPointAtLength(Math.max(0, s - 1)), b = limb.getPointAtLength(Math.min(LL, s + 1)); return Math.atan2(b.y - a.y, b.x - a.x); };
+[.12,.22,.33,.44,.55,.66,.77,.88].forEach((f, i) => {
+  const s = f * LL, P = limb.getPointAtLength(s), th = tangent(s), up = i % 2 ? 1 : -1, ang = th + up * (Math.PI / 2 - .55), len = 80 + (i % 3) * 14;
+  const ex = P.x + Math.cos(ang) * len, ey = P.y + Math.sin(ang) * len;
+  let leaves = '';
+  for (let k = 1; k <= 6; k++) { const t = k / 6.6, lx = P.x + (ex - P.x) * t, ly = P.y + (ey - P.y) * t, deg = ang * 180 / Math.PI;
+    leaves += `<ellipse cx="${lx}" cy="${ly}" rx="9" ry="3.4" transform="rotate(${deg + 55} ${lx} ${ly}) translate(0 -7)" fill="#60A573"/><ellipse cx="${lx}" cy="${ly}" rx="9" ry="3.4" transform="rotate(${deg - 55} ${lx} ${ly}) translate(0 7)" fill="#60A573"/>`; }
+  const nx = Math.cos(th - Math.PI / 2 * up) * 22, ny = Math.sin(th - Math.PI / 2 * up) * 22;
+  const thorn = `<path d="M${P.x - 6} ${P.y} l${nx - 8} ${ny} M${P.x + 6} ${P.y} l${nx + 8} ${ny}" stroke="#DDE2D6" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
+  const g = document.createElementNS(NS, 'g'); g.innerHTML = `<path d="M${P.x} ${P.y}L${ex} ${ey}" stroke="#DDE2D6" stroke-width="2.5" stroke-linecap="round"/>${leaves}${thorn}`;
+  g.style.opacity = 0; twigG.appendChild(g); twigs.push([f, g]);
+});
+const ANTN = 14, ants = [];
+for (let i = 0; i < ANTN; i++) {
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = `<g fill="#EF6F6C"><ellipse cx="-8" rx="5.5" ry="3.8"/><ellipse rx="3.2" ry="2.6"/><ellipse cx="6.5" rx="3.8" ry="3.3"/></g><path d="M-1 0l-5 6M1 0l0 7M2 0l5 6M-1 0l-5-6M1 0l0-7M2 0l5-6M9-2l5-5M9 2l5 5" stroke="#EF6F6C" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
+  antG.appendChild(g); ants.push({g, t: .1 + (i / (ANTN - 1)) * .84});
+}
+scenes.push({update() {
+  const r = branchFig.getBoundingClientRect(), p = reduce ? 1 : clamp((vh * .9 - r.top) / (r.height + vh * .45));
+  const a = ease(clamp(p / .35));
+  limb.style.strokeDashoffset = LL * (1 - a);
+  twigs.forEach(([f, g]) => { g.style.opacity = clamp((a - f) / .12); });
+  ants.forEach((an, i) => {
+    const m = ease(clamp((p - .3 - i * .025) / .45)), s = an.t * LL * m, P = limb.getPointAtLength(s), th = tangent(s);
+    const ox = Math.cos(th - Math.PI / 2) * 7, oy = Math.sin(th - Math.PI / 2) * 7;
+    an.g.setAttribute('transform', `translate(${P.x + ox} ${P.y + oy}) rotate(${th * 180 / Math.PI})`);
+    an.g.style.opacity = clamp(m * 8);
+  });
+}});
+
+// ---------- 6. "Our focus shifted" frames ----------
+const shift = $('#shift'), sfs = $$('#shift .sf'), hmwLis = $$('#shift .hmw li');
+scenes.push({el: shift, size() { shift.style.height = (sfs.length * vh * 1.05 + vh * .9) + 'px'; }, update(p) {
+  if (reduce) return;
+  const q = -shift.getBoundingClientRect().top / (vh * 1.05) + .35;
+  sfs.forEach((el, i) => {
+    const inn = clamp((q - i) / .3), out = i < sfs.length - 1 ? clamp((q - i - 1) / .3) : 0;
+    el.style.opacity = i === sfs.length - 1 ? 1 : inn * (1 - out);
+    el.style.transform = i === 0 ? `scale(${1 + out * .15})` : `translateY(${(1 - inn) * 30 - out * 30}px)`;
+  });
+  hmwLis.forEach((li, k) => { const t = clamp((q - (sfs.length - 1) - k * .28) / .25); li.style.opacity = t; li.style.transform = `translateY(${(1 - t) * 50}px) rotate(${(1 - t) * (k - 1) * 3}deg)`; });
+}});
+
+// ---------- 7. In Bergamo: grouped tags -> network -> Patto Circolare ----------
+const eco = $('#eco'), ecoStage = $('#ecoStage'), esvg = $('#ecoSvg');
+const ICO = {
+  tree:'<path d="M3 9c1-3 5-4 8-3 2-2 6-2 8 0 2 0 3 2 2 3-1 2-5 2-9 1-3 1-8 1-9-1z"/><path d="M12 21v-8M12 15l-4-4M12 14l4-4"/>',
+  card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  centre:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6"/>',
+  bin:'<path d="M5 7h14M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  medal:'<circle cx="12" cy="15" r="5"/><path d="M8 3l4 7 4-7"/>',
+  person:'<circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+  hanger:'<path d="M10 5a2 2 0 1 1 2 2v2L3 16h18l-9-7"/>',
+  chest:'<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 9l2-5h14l2 5M10 13h4"/>',
+  cig:'<rect x="2" y="12" width="17" height="4" rx="1"/><path d="M15 12v4M21 12v4M19 4c0 3 2 3 2 6"/>'
+};
+// [name, icon, group, network position desktop, network position mobile]
+const TAGS = [
+  ['Comune','tree','com',[.5,.1],[.5,.08]],
+  ['EcoCard','card','ini',[.12,.38],[.25,.62]],
+  ['Centro di Raccolta e del Riuso','centre','ini',[.5,.9],[.5,.93]],
+  ['Eco isole','bin','ini',[.86,.58],[.75,.72]],
+  ['SIGMA BG','phone','ini',[.22,.76],[.25,.82]],
+  ['Ecothlons','medal','ini',[.76,.2],[.75,.18]],
+  ['Citizens','person','cit',[.24,.2],[.25,.18]],
+  ['Triciclo','hanger','cit',[.14,.58],[.25,.72]],
+  ['Isola del Tesoro','chest','cit',[.87,.38],[.75,.62]],
+  ['ReCig','cig','cit',[.78,.76],[.75,.82]]
+];
+const GROUPS = {ini:{label:'Initiatives', sub:'the shelter &amp; sugar', x:[.28,.27]}, cit:{label:'Citizens &amp; cooperatives', sub:'the ants', x:[.72,.73]}};
+const tagEls = TAGS.map(([n, ic, g]) => { const d = document.createElement('div'); d.className = 'etag t-' + g; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = `<svg viewBox="0 0 24 24">${ICO[ic]}</svg><span>${esc(n)}</span>`; ecoStage.appendChild(d); return d; });
+const comCap = document.createElement('p'); comCap.className = 'glabel'; comCap.setAttribute('aria-hidden', 'true'); comCap.innerHTML = '<small>the tree</small>'; ecoStage.appendChild(comCap);
+const gEls = {}; for (const k in GROUPS) { const d = document.createElement('p'); d.className = 'glabel'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = `${GROUPS[k].label}<small>${GROUPS[k].sub}</small>`; ecoStage.appendChild(d); gEls[k] = d; }
+const pc = document.createElement('div'); pc.className = 'pc'; pc.setAttribute('aria-hidden', 'true');
+pc.innerHTML = `<svg viewBox="0 0 100 100"><rect x="10" y="18" width="80" height="72" rx="8"/><path d="M10 38h80M32 10v16M68 10v16"/><circle cx="30" cy="56" r="3"/><circle cx="50" cy="56" r="3"/><circle cx="70" cy="56" r="3"/><circle cx="30" cy="73" r="3"/><circle cx="50" cy="73" r="3"/></svg><b>Patto Circolare</b>`;
+ecoStage.appendChild(pc);
+// no peer-to-peer (horizontal) links: nodes only connect through the calendar spokes
+const LINKS = [];
+esvg.innerHTML = LINKS.map(() => '<line/>').join('') + TAGS.map(() => '<line class="spoke"/>').join('');
+const eLines = [...esvg.querySelectorAll('line')], eSpokes = eLines.slice(LINKS.length);
+let EW = 0, EH = 0, PD = 300;
+const eLine = (L, A, B, t, op) => { L.setAttribute('x1', A[0]); L.setAttribute('y1', A[1]); L.setAttribute('x2', lerp(A[0], B[0], t)); L.setAttribute('y2', lerp(A[1], B[1], t)); L.style.opacity = t > 0 ? op : 0; };
+// stacked group positions (px) for the opening state
+const stackPos = () => {
+  const M = mobile ? 1 : 0, gap = mobile ? 58 : clamp(vh * .085, 54, 76), out = [];
+  const counts = {ini:0, cit:0};
+  TAGS.forEach(([, , g], i) => {
+    if (g === 'com') { out[i] = [EW * .5, EH * (mobile ? .12 : .14)]; return; }
+    const k = counts[g]++, x = GROUPS[g].x[M] * EW + (k % 2 ? 1 : -1) * (mobile ? 6 : 22);
+    out[i] = [x, EH * (mobile ? .4 : .42) + k * gap];
+  });
+  return out;
+};
+scenes.push({el: eco, size() {
+  eco.style.height = (vh * 5.2) + 'px'; EW = ecoStage.clientWidth; EH = vh; esvg.setAttribute('viewBox', `0 0 ${EW} ${EH}`);
+  PD = mobile ? Math.min(EW * .46, 180) : clamp(Math.min(EW, EH) * .3, 190, 280);
+  pc.style.setProperty('--d', PD + 'px');
+}, update(p) {
+  const M = mobile ? 1 : 0, S = stackPos(), spread = ease(clamp((p - .36) / .2));
+  const P = TAGS.map((t, i) => { const n = t[3 + M]; return [lerp(S[i][0], n[0] * EW, spread), lerp(S[i][1], n[1] * EH, spread)]; });
+  tagEls.forEach((d, i) => {
+    const t = ease(clamp((p - (i === 0 ? 0 : .06 + i * .02)) / .09));
+    d.style.opacity = t;
+    d.style.transform = `translate(${P[i][0]}px,${P[i][1]}px) translate(-50%,-50%) translateY(${(1 - t) * 30}px) rotate(${(1 - spread) * (i % 2 ? 2 : -2) * (i ? 1 : 0)}deg)`;
+  });
+  comCap.style.opacity = ease(clamp(p / .1)) * (1 - spread);
+  comCap.style.transform = `translate(${P[0][0]}px,${P[0][1] + (mobile ? 30 : 46)}px) translate(-50%,0)`;
+  for (const k in gEls) {
+    const d = gEls[k], top = EH * (mobile ? .4 : .42) - (mobile ? 62 : 92);
+    d.style.opacity = ease(clamp((p - .08) / .08)) * (1 - clamp(spread * 2));
+    d.style.transform = `translate(${GROUPS[k].x[M] * EW}px,${top}px) translate(-50%,0)`;
+  }
+  LINKS.forEach(([a, b], e) => eLine(eLines[e], P[a], P[b], ease(clamp((p - .56 - e * .008) / .1)), .45));
+  const c = ease(clamp((p - .72) / .1)), C = [EW * .5, EH * (mobile ? .4 : .49)];
+  pc.style.opacity = c;
+  pc.style.transform = `translate(${C[0]}px,${C[1]}px) translate(-50%,-50%) scale(${lerp(.3, 1, c)})`;
+  P.forEach((Q, i) => eLine(eSpokes[i], C, Q, ease(clamp((p - .8 - i * .007) / .09)), .9));
+}});
+
+// ---------- Closing: a trail of ants under "Now it needs the colony" ----------
+{
+  const N = 11, ANT = `<g fill="#EF6F6C"><ellipse cx="-8" rx="5.5" ry="3.8"/><ellipse rx="3.2" ry="2.6"/><ellipse cx="6.5" rx="3.8" ry="3.3"/></g><path d="M-1 0l-5 6M1 0l0 7M2 0l5 6M-1 0l-5-6M1 0l0-7M2 0l5-6M9-2l5-5M9 2l5 5" stroke="#EF6F6C" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
+  const R = rng(11);
+  $('#colony').innerHTML = Array.from({length: N}, (_, i) => { const y = 30 + Math.sin(i * 1.7) * 9 + (R() - .5) * 6;
+    return `<g class="ant" style="--x:${(i / N * 520).toFixed(0)}px;--y:${y.toFixed(1)}px;--d:${(-16 * i / N - R() * .6).toFixed(2)}s"><g>${ANT}</g></g>`; }).join('');
+}
+
+// ---------- Process photos (file names in assets/images/process/) ----------
+// 12 photos fill the ring around the message (4 × 4 grid, message in the middle 2 × 2).
+// [file, grid-area (row / col / row-end / col-end), shape]. The message sits at rows 3–4, cols 2–3.
+const PROCESS = [
+  ['1.jpg', '1/1'], ['8.jpg', '1/2/3/3', 'tall'], ['2.jpg', '1/3'], ['9.jpg', '1/4/3/5', 'tall'],
+  ['3.jpg', '2/1'], ['4.jpg', '2/3'],
+  ['10.jpg', '3/1/5/2', 'tall'], ['5.jpg', '3/4'], ['6.jpg', '4/4'],
+  ['7.jpg', '5/1'], ['12.jpg', '5/2/7/4', 'big'], ['11.jpg', '5/4/7/5', 'tall'], ['13.jpg', '6/1']];
+$('#thanksGrid').insertAdjacentHTML('beforeend', PROCESS.map(([f, area, shape], i) => `<img data-ph src="assets/images/process/${esc(f)}" alt="Process photo ${i + 1}" loading="lazy"${shape ? ` class="${shape}"` : ''} style="grid-area:${area}">`).join(''));
+
+// ---------- 8. Image placeholders ----------
+const ph = img => { const d = document.createElement('div'); d.className = 'ph'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', img.alt + ' (image to come)');
+  d.innerHTML = `<span class="tbc">[${esc(img.getAttribute('src'))}]</span>`; img.replaceWith(d); };
+$$('img[data-ph]').forEach(img => { if (img.complete && !img.naturalWidth) ph(img); else img.addEventListener('error', () => ph(img), {once: true}); });
+
+// ---------- Reveals ----------
+const revealEls = $$('.rv, .mock');
+
+// Principles carousels: repeat each row's cards until they overflow, then loop by exactly one copy's width.
+const fillMarquees = () => $$('.marquee').forEach(m => {
+  const track = m.querySelector('.mq-track'), first = track.querySelector('ul');
+  track.querySelectorAll('ul[aria-hidden]').forEach(u => u.remove());
+  const gap = 12, w = first.getBoundingClientRect().width + gap, copies = Math.max(1, Math.ceil(m.clientWidth / w));
+  for (let k = 0; k < copies; k++) { const c = first.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); }
+  track.style.setProperty('--w', w + 'px');
+  track.style.setProperty('--t', (w / 45).toFixed(1) + 's');
+});
+fillMarquees();
+addEventListener('resize', fillMarquees);
+document.fonts && document.fonts.ready.then(fillMarquees);
+$$('.score-col').forEach(col => [...col.querySelectorAll('.pcard')].forEach((c, i) => { c.style.transitionDelay = (Math.min(i, 5) * 110) + 'ms'; }));
+if (reduce) [...revealEls, ...$$('.score-col')].forEach(el => el.classList.add('in'));
+else {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -12% 0px'});
+  revealEls.forEach(el => io.observe(el));
+  // scorecard rows: Strong, Unproven, Falling short load one after another, never all at once
+  let nextRow = 0;
+  const rowIo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; rowIo.unobserve(e.target);
+    const now = performance.now(), at = Math.max(now, nextRow); nextRow = at + 700;
+    setTimeout(() => e.target.classList.add('in'), at - now); }), {rootMargin: '0px 0px -20% 0px'});
+  $$('.score-col').forEach(el => rowIo.observe(el));
+}
+
+// ---------- Loop ----------
+const size = () => {
+  vw = innerWidth; vh = innerHeight; mobile = vw < 700;
+  scenes.forEach(s => s.size && (reduce && s.el ? (s.el.style.height = '', s.size(), s.el.style.height = '') : s.size()));
+};
+const frame = () => scenes.forEach(s => s.update && s.update(reduce ? 1 : (s.el ? scrollP(s.el) : 0)));
+if (reduce) {
+  // Static: everything in its final, readable state. The cover keeps its flap down so the title shows.
+  size();
+  const fin = () => scenes.forEach(s => s.update && s.final !== false && s.update(s.el && s.el.id === 'cover' ? 0 : 1));
+  fin();
+  addEventListener('resize', () => { size(); fin(); });
+} else {
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, {passive: true});
+  addEventListener('resize', () => { size(); frame(); });
+  size(); frame();
+  document.fonts && document.fonts.ready.then(() => { size(); frame(); });
+}
+}
+</script>
+</body>
+</html>

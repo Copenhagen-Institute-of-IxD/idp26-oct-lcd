@@ -1,0 +1,153 @@
+/* =========================================================
+   Team learnings · If we had another week · A big thank you
+   Added after "The loop closes" so 2ttiFrutti can present what
+   they learned. Uses the Handover tokens from lumi/inline.css.
+   ========================================================= */
+
+#lumi .tl{
+  position: relative;
+  padding: clamp(4.5rem, 12vh, 8rem) var(--space-gutter);
+}
+#lumi .tl-inner{ width: min(100%, 76rem); margin-inline: auto; }
+#lumi .tl-head{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem 2rem;
+  margin-bottom: clamp(2rem, 6vh, 3.5rem);
+}
+#lumi .tl-title{ font-size: var(--text-title); max-width: 22ch; }
+#lumi .tl-title .tl-slash{ color: var(--vermilion); margin-right: .15em; }
+#lumi .tl-sign{
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  text-align: right;
+  font-size: var(--text-lead);
+  line-height: var(--leading-snug);
+  color: var(--text-soft);
+}
+#lumi .tl-sign strong{ color: var(--text); font-weight: 700; }
+
+/* 1. Team learnings: six sticky notes, one colour each,
+   because colour-coding sticky notes was the first lesson */
+#lumi .tl-learn{ background: var(--mint); }
+#lumi .tl-notes{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+#lumi .tl-note{
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .9rem;
+  min-height: 13rem;
+  padding: 1.6rem 1.5rem 1.8rem;
+  border-radius: var(--radius-tile);
+  background: var(--note, var(--butter));
+  color: var(--brown);
+  box-shadow: 0 1px 0 rgba(43,20,0,.08), 0 14px 28px -18px rgba(43,20,0,.45);
+  rotate: var(--tilt, 0deg);
+  transition: rotate .4s var(--ease-bounce), translate .4s var(--ease-bounce);
+}
+#lumi .tl-note:hover{ rotate: 0deg; translate: 0 -4px; }
+#lumi .tl-note::before{            /* a strip of tape */
+  content: '';
+  position: absolute;
+  top: -.7rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.4rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(238,244,240,.7);
+  border-radius: 2px;
+}
+#lumi .tl-note-num{
+  font: 600 var(--text-small)/1 var(--font-display);
+  letter-spacing: .08em;
+  color: var(--deep-red);
+}
+#lumi .tl-note p{
+  font-size: var(--text-lead);
+  line-height: var(--leading-snug);
+}
+#lumi .tl-note:nth-child(1){ --note: var(--butter);     --tilt: -1.6deg; }
+#lumi .tl-note:nth-child(2){ --note: var(--lavender);   --tilt: 1.2deg; }
+#lumi .tl-note:nth-child(3){ --note: var(--cyan-light); --tilt: -.8deg; }
+#lumi .tl-note:nth-child(4){ --note: var(--lime);       --tilt: 1.8deg; }
+#lumi .tl-note:nth-child(5){ --note: var(--pink);       --tilt: -1.2deg; }
+#lumi .tl-note:nth-child(6){ --note: var(--mint-light); --tilt: .9deg; }
+
+/* 2. If we had another week: a numbered to-do list on lavender */
+#lumi .tl-week{ background: var(--lavender); }
+#lumi .tl-steps{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+#lumi .tl-step{
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.4rem 0;
+  border-top: 3px solid var(--haze-deep);
+}
+#lumi .tl-step-num{
+  font: 600 clamp(1.6rem, 1rem + 1.6vw, 2.4rem)/1 var(--font-display);
+  color: var(--deep-red);
+}
+#lumi .tl-step p{ font-size: var(--text-lead); line-height: var(--leading-snug); }
+@media (max-width: 760px){
+  #lumi .tl-steps{ grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 3. A big thank you: Lumi's light on a dark field */
+#lumi .tl-thanks{
+  background: var(--brown);
+  color: var(--text-on-dark);
+  overflow: hidden;
+}
+#lumi .tl-thanks::before{          /* Lumi's glow in the corner */
+  content: '';
+  position: absolute;
+  right: -18vmax;
+  top: -18vmax;
+  width: 50vmax;
+  height: 50vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0 12%, color-mix(in srgb, var(--vermilion) 70%, transparent) 38%, transparent 70%);
+  opacity: .55;
+  pointer-events: none;
+}
+#lumi .tl-thanks .tl-inner{ position: relative; }
+#lumi .tl-thanks .eyebrow{ color: var(--lavender); }
+#lumi .tl-thanks .tl-sign{ color: var(--lavender); }
+#lumi .tl-thanks .tl-sign strong{ color: var(--text-on-dark); }
+#lumi .tl-shout{
+  margin: 0 0 clamp(2rem, 6vh, 3.5rem);
+  font: 700 var(--text-display)/var(--leading-tight) var(--font-display);
+  text-transform: uppercase;
+  color: var(--glow);
+  overflow-wrap: anywhere;
+}
+#lumi .tl-thanks-body{ display: grid; gap: 1.1rem; max-width: 48rem; }
+#lumi .tl-thanks-body p{ font-size: var(--text-lead); line-height: var(--leading-snug); }
+#lumi .tl-thanks-body .tl-last{
+  margin-top: .6rem;
+  font: 600 var(--text-title)/var(--leading-tight) var(--font-display);
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+@media (prefers-reduced-motion: reduce){
+  #lumi .tl-note{ transition: none; }
+  #lumi .tl-note:hover{ translate: none; }
+}

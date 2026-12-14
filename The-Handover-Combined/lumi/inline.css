@@ -1,0 +1,3353 @@
+/* =========================================================
+   Lumi's journey: the full chapter, scoped under #lumi.
+   Built from the Lumi project's tokens.css + styles.css: every
+   selector starts with #lumi, and :root / html / body rules apply to
+   #lumi itself. See CHANGES.md.
+   ========================================================= */
+
+/* Lumi's display font. Same Cooper Hewitt files, its own family name so
+   The Handover's "Cooper Hewitt" (600 only) is not changed. 600 reuses
+   The Handover's file, so it is downloaded once. */
+@font-face { font-family: 'Lumi Cooper Hewitt'; src: url('fonts/cooper-hewitt-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lumi Cooper Hewitt'; src: url('fonts/cooper-hewitt-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lumi Cooper Hewitt'; src: url('../fonts/cooper-hewitt-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lumi Cooper Hewitt'; src: url('fonts/cooper-hewitt-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+/* Hand-written labels. Was loaded from Google Fonts; now a local file (SIL OFL, fonts/Gaegu-OFL.txt). */
+@font-face { font-family: 'Gaegu'; src: url('fonts/gaegu-700-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+/* Body font: DM Sans comes from The Handover's own @font-face (fonts/dm-sans-latin.woff2), not loaded again. */
+
+/* =========================================================
+   Handover: design tokens
+   Colours, light gradients, grain, type scale, shape and motion.
+   Load this before styles.css on every page.
+
+   Everything on the site (Lumi and the objects too) uses the ROLE
+   tokens below, never raw hex codes. To change the palette, change
+   this file only.
+
+   The SVG noise filters live in assets/js/svg-defs.js (CSS can't hold
+   them); their settings are listed at the bottom of this file.
+   ========================================================= */
+
+/* Display font: Cooper Hewitt (SIL Open Font License, see assets/fonts/cooper-hewitt/LICENSE.txt) */
+#lumi{
+  /* ---------- Colour: palette ----------
+     Playful, bold, slightly retro: cool mint and lavender grounds
+     with saturated cyan, lime, orange and red. */
+  --mint: #D0DFD6;          /* main background */
+  --cyan: #00B0F1;          /* dominant primary */
+  --vermilion: #FD4101;     /* energetic accents, Lumi's shade */
+  --deep-red: #970001;      /* strong contrast, bold graphic elements */
+  --lavender: #D6D1F0;      /* soft supporting colour, haze */
+  --lime: #A9F300;          /* vibrant highlights, moments of joy */
+  --butter: #FBEFA6;        /* the marker on the goal's keywords (brown text on it: 15:1) */
+  --burnt-orange: #CC6D05;  /* secondary accents */
+  --brown: #2B1400;         /* deep contrast, text, small details */
+
+  /* ---------- Colour: tints for light and haze ---------- */
+  --mint-light: #EEF4F0;    /* paper: cards, forms, the page under text */
+  --glow: #FF8A4C;          /* warm light inside Lumi's shade */
+  --haze-deep: #A99FE6;     /* edge of the glow, lavender deepened */
+  --cyan-light: #8EDCFA;    /* highlights on cyan objects */
+  --dim: #B6B3C6;           /* Lumi with her light off: grey-lavender */
+  --text-soft: #5B4636;     /* secondary text, brown lightened */
+  --night: color-mix(in srgb, var(--cyan), var(--brown) 74%);      /* a room at night (Scene 4) */
+  --night-sky: color-mix(in srgb, var(--cyan), var(--brown) 52%);  /* the sky through the window */
+  --evening: color-mix(in oklch, var(--haze-deep), var(--brown) 72%);      /* Lumi's new room, weeks later (Scene 8) */
+  --evening-sky: color-mix(in oklch, var(--haze-deep), var(--glow) 30%); /* the evening through its window */
+  /* Scene 3's way in: mixed from the palette (oklch takes the short way round the hue wheel) */
+  --sky: var(--cyan-light);                                           /* the ground around Triciclo's door */
+  --coral: color-mix(in oklch, var(--glow), var(--vermilion) 30%);    /* the door and the corridor walls */
+  --magenta: color-mix(in oklch, var(--vermilion) 55%, var(--haze-deep));   /* the room behind the stripes */
+  --pink: color-mix(in oklch, var(--glow) 40%, var(--lavender));
+  --cobalt: color-mix(in oklch, var(--cyan), var(--haze-deep) 35%);
+  --tomato: #D9412B;        /* Scene 3: the label on the evidence cards */
+  --paper-warm: #F4F3F0;    /* Scene 3: the evidence card; a warm white */
+  --ui-field: #FFFFFF;      /* Scene 7: a text field in the Handover screens */
+  --ui-ink: #1E1E1E;        /* Scene 7: text in the Handover screens */
+
+  /* ---------- Colour: roles ---------- */
+  --ground: var(--mint);
+  --paper: var(--mint-light);
+  --text: var(--brown);
+  --text-on-dark: var(--mint-light);
+  --accent: var(--vermilion);
+  --primary: var(--cyan);
+  --success: var(--lime);
+  --focus: var(--deep-red);
+  --grid-ground: var(--lavender);   /* object-grid layouts */
+
+  /* Lumi */
+  --lumi-shade: var(--vermilion);
+  --lumi-glow: var(--glow);
+  --lumi-haze: var(--haze-deep);
+  --lumi-stem: var(--cyan);
+  --lumi-base: var(--deep-red);
+  --lumi-chain: var(--brown);
+  --lumi-dim: var(--dim);
+  --lumi-face: var(--mint-light);
+
+  /* ---------- Light: gradients replace shadows ---------- */
+  --light-lumi: radial-gradient(circle at 60% 65%, var(--glow) 0 20%, var(--vermilion) 50%, var(--haze-deep) 100%);
+  --light-screen: linear-gradient(160deg, var(--cyan), var(--lavender));
+  --light-night: linear-gradient(160deg, var(--deep-red), var(--vermilion));
+  --light-joy: radial-gradient(circle at 50% 50%, var(--lime) 0 35%, var(--mint) 100%);
+  --light-warm: linear-gradient(160deg, var(--burnt-orange), var(--vermilion));
+  --haze-hero: var(--lavender);   /* backgrounds are solid colour: hero scenes sit on lavender */
+
+  /* ---------- Type ---------- */
+  --font-display: 'Lumi Cooper Hewitt', Arial, 'Helvetica Neue', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Gaegu', 'Comic Sans MS', 'Chalkboard SE', cursive;   /* hand-written labels: the DONATION box */
+
+  --text-display: clamp(2.75rem, 1.4rem + 6.2vw, 7rem);   /* scene questions, hero */
+  --text-title: clamp(1.5875rem, 0.9875rem + 2.8vw, 3.4375rem);   /* scene and section titles: 25 → 55px */
+  --text-lead: clamp(0.9875rem, 0.7875rem + 0.9vw, 1.5875rem);    /* Lumi's lines, quotes, supporting lines: 16 → 25px */
+  --text-body: clamp(0.7375rem, 0.6875rem + 0.25vw, 0.9375rem);   /* body copy: 12 → 15px */
+  --text-small: 0.875rem;                                 /* labels, credits, attributions */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+  --measure: 34ch;          /* short lines of body text */
+
+  /* ---------- Shape ---------- */
+  --radius-card: 36px 30px 40px 26px;   /* never four equal corners */
+  --radius-tile: 22px 18px 26px 16px;
+  --radius-blob: 46% 54% 52% 48% / 55% 45% 55% 45%;
+  --radius-pill: 999px;
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* ---------- Grain (CSS overlay) ----------
+     Use .grain plus .grain-light / .grain-medium / .grain-heavy (styles.css). */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .85 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-light: 0.1;       /* UI, text areas, the page itself */
+  --grain-medium: 0.22;     /* objects, cards with colour */
+  --grain-heavy: 0.4;       /* hero illustrations, full-colour fields */
+
+  /* ---------- Motion ---------- */
+  --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);      /* sine in-out: glow, swing */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* wobble, things landing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* entrances on scroll */
+
+  --dur-glow: 4s;           /* Lumi's glow pulsing, one breath */
+  --dur-swing: 2.8s;        /* chain swing, there and back */
+  --dur-wobble: 0.7s;       /* object wobble, once */
+  --dur-shimmer: 0.5s;      /* grain shimmer, one loop of 3 frames */
+  --dur-fade: 0.9s;         /* mood changes */
+}
+
+/* =========================================================
+   SVG filters (defined in assets/js/svg-defs.js)
+
+   id               use on                         settings
+   tl-grain-light   UI illustrations, icons         noise 0.9, contrast 1.8
+   tl-grain         objects (medium)                noise 0.9, contrast 2.6
+   tl-grain-heavy   hero illustrations              noise 0.75, contrast 4.2
+   tl-soft          objects, Lumi: airbrushed edge  blur 1.2 + medium grain
+   tl-soft-strong   far-away or hazy objects        blur 2.5 + medium grain
+   tl-clay          box, door, form, hands          wobble 6 + medium grain
+   tl-spray         light cones and haze            dithered, sprayed edges
+   ========================================================= */
+
+/* =========================================================
+   Handover: shared styles (load tokens.css first)
+   1. Base   2. Grain   3. Lumi   4. Motion utilities
+   5. Components: quote card, Lumi's speech bubble
+   ========================================================= */
+
+/* ---------- 1. Base ---------- */
+#lumi *,
+#lumi *::before,
+#lumi *::after{ box-sizing: border-box; }
+
+#lumi{ -webkit-text-size-adjust: 100%; }
+
+#lumi{
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--text);
+  background: var(--ground);
+  overflow-x: clip;
+}
+
+#lumi h1, #lumi h2, #lumi h3, #lumi h4{
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Rule: the display font (Cooper Hewitt) is always set in capitals.
+   Write copy in normal sentence case in the HTML; CSS capitalises it.
+   Exception: Lumi's speech bubbles (.lumi-says) keep normal case. */
+#lumi h1, #lumi h2, #lumi h3, #lumi h4,
+#lumi .eyebrow,
+#lumi button,
+#lumi .quote-card blockquote,
+#lumi .quote-tag,
+#lumi .scene-1__line,
+#lumi .scene-placeholder,
+#lumi .caps{
+  text-transform: uppercase;
+}
+
+#lumi p{ margin: 0; text-wrap: pretty; }
+#lumi a{ color: inherit; }
+
+#lumi :focus-visible{
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+#lumi .visually-hidden{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#lumi .eyebrow{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* ---------- 2. Grain ----------
+   The page gets a light grain everywhere. Add .grain + a strength
+   to any block of colour for more. */
+#lumi::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: var(--grain-light);
+  background-image: var(--noise);
+}
+
+#lumi .grain{ position: relative; isolation: isolate; }
+#lumi .grain::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: var(--noise);
+  opacity: var(--grain, var(--grain-medium));
+}
+#lumi .grain-light{ --grain: var(--grain-light); }
+#lumi .grain-medium{ --grain: var(--grain-medium); }
+#lumi .grain-heavy{ --grain: var(--grain-heavy); }
+
+/* ---------- 3. Lumi ----------
+   data-mood:  glow | dim | flicker | happy
+   data-chain: swing | droop | curl | raised  (set from the mood unless chosen) */
+#lumi .lumi{
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: filter var(--dur-fade) ease;
+}
+
+#lumi .lumi .lumi-halo,
+#lumi .lumi .lumi-pool,
+#lumi .lumi .lumi-cone,
+#lumi .lumi .lumi-shade-lit,
+#lumi .lumi .lumi-bulb,
+#lumi .lumi .lumi-face{ transition: opacity var(--dur-fade) ease; }
+
+/* Glowing: valued */
+#lumi .lumi[data-mood='glow'] .lumi-bulb,
+#lumi .lumi[data-mood='happy'] .lumi-bulb{ animation: lumi-breathe var(--dur-glow) var(--ease-soft) infinite; }
+
+/* Dim: ignored, in a box, refused */
+#lumi .lumi[data-mood='dim']{ filter: saturate(0.7) brightness(0.97); }
+#lumi .lumi[data-mood='dim'] .lumi-halo,
+#lumi .lumi[data-mood='dim'] .lumi-pool,
+#lumi .lumi[data-mood='dim'] .lumi-cone,
+#lumi .lumi[data-mood='dim'] .lumi-shade-lit,
+#lumi .lumi[data-mood='dim'] .lumi-bulb{ opacity: 0; }
+
+/* Flickering: someone is deciding about her */
+#lumi .lumi[data-mood='flicker'] .lumi-halo,
+#lumi .lumi[data-mood='flicker'] .lumi-pool,
+#lumi .lumi[data-mood='flicker'] .lumi-cone,
+#lumi .lumi[data-mood='flicker'] .lumi-shade-lit,
+#lumi .lumi[data-mood='flicker'] .lumi-bulb{ animation: lumi-flicker 2.4s linear infinite; }
+
+
+/* Face: one expression per mood */
+#lumi .lumi .lumi-face{ opacity: 0; transition-duration: 0.6s; }
+#lumi .lumi[data-mood='glow'] .lumi-face-glow,
+#lumi .lumi[data-mood='dim'] .lumi-face-dim,
+#lumi .lumi[data-mood='flicker'] .lumi-face-flicker,
+#lumi .lumi[data-mood='happy'] .lumi-face-happy{ opacity: 1; }
+#lumi .lumi--no-face .lumi-faces{ display: none; }
+
+#lumi .lumi .lumi-eyes{ transform-box: fill-box; transform-origin: center; }
+#lumi .lumi[data-mood='glow'] .lumi-face-glow .lumi-eyes{ animation: lumi-blink 5s ease-in-out infinite; }
+#lumi .lumi[data-mood='flicker'] .lumi-face-flicker .lumi-eyes{ animation: lumi-glance 3.2s ease-in-out infinite; }
+
+/* Chain: her gesture. It hangs from (122, 246); positive angles swing it outwards. */
+#lumi .lumi .lumi-chain-straight,
+#lumi .lumi .lumi-chain-curl{
+  transform-origin: 122px 246px;
+  transition: transform var(--dur-fade) var(--ease-bounce), opacity 0.35s ease;
+}
+#lumi .lumi .lumi-chain-straight{ transform: rotate(20deg); }
+#lumi .lumi .lumi-chain-curl{ opacity: 0; }
+
+#lumi .lumi[data-chain='swing'] .lumi-chain-straight{ animation: lumi-swing var(--dur-swing) var(--ease-soft) infinite; }
+#lumi .lumi[data-chain='droop'] .lumi-chain-straight{ transform: rotate(0deg); }
+#lumi .lumi[data-chain='raised'] .lumi-chain-straight{
+  transform: rotate(118deg);
+  animation: lumi-wave 1.1s var(--ease-soft) infinite;
+}
+#lumi .lumi[data-chain='curl'] .lumi-chain-straight{ opacity: 0; }
+#lumi .lumi[data-chain='curl'] .lumi-chain-curl{
+  opacity: 1;
+  animation: lumi-fidget 1.6s var(--ease-soft) infinite;
+}
+
+/* Pause Lumis that are off screen (set by lumi.js) */
+#lumi .lumi[data-offscreen],
+#lumi .lumi[data-offscreen] *{ animation-play-state: paused !important; }
+
+@keyframes lumi-swing {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(32deg); }
+}
+@keyframes lumi-wave {
+  0%, 100% { transform: rotate(108deg); }
+  50% { transform: rotate(128deg); }
+}
+@keyframes lumi-fidget {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes lumi-breathe {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+@keyframes lumi-flicker {
+  0%, 18% { opacity: 1; }
+  20% { opacity: 0.15; }
+  23% { opacity: 0.85; }
+  26% { opacity: 0.25; }
+  30%, 58% { opacity: 1; }
+  61% { opacity: 0.1; }
+  66% { opacity: 0.7; }
+  70% { opacity: 0.2; }
+  76%, 100% { opacity: 0.95; }
+}
+@keyframes lumi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes lumi-glance {
+  0%, 15%, 100% { transform: translateX(0); }
+  25%, 50% { transform: translateX(7px); }
+  60%, 85% { transform: translateX(-5px); }
+}
+
+/* ---------- 4. Motion utilities ----------
+   The four motions of the identity (see the style guide, section 8). */
+#lumi .motion-glow{ animation: motion-glow var(--dur-glow) var(--ease-soft) infinite; }
+#lumi .motion-swing{ transform-origin: 50% 0; animation: motion-swing var(--dur-swing) var(--ease-soft) infinite; }
+#lumi .motion-wobble{ transform-origin: 50% 100%; animation: motion-wobble var(--dur-wobble) var(--ease-bounce) both; }
+#lumi .grain-shimmer::after{ animation: grain-shimmer var(--dur-shimmer) steps(1, end) infinite; }
+
+@keyframes motion-glow {
+  0%, 100% { opacity: 0.7; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+@keyframes motion-swing {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes motion-wobble {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes grain-shimmer {
+  0% { background-position: 0 0; }
+  33% { background-position: 37px 61px; }
+  66% { background-position: -53px 23px; }
+}
+
+/* ---------- Reduced motion: still frames ----------
+   <html data-motion="reduced"> is set by svg-defs.js from the system setting. */
+#lumi[data-motion='reduced'] .lumi,
+#lumi[data-motion='reduced'] .lumi *,
+#lumi[data-motion='reduced'] .motion-glow,
+#lumi[data-motion='reduced'] .motion-swing,
+#lumi[data-motion='reduced'] .motion-wobble,
+#lumi[data-motion='reduced'] .grain-shimmer::after{
+  animation: none !important;
+  transition: none !important;
+}
+#lumi[data-motion='reduced'] .lumi[data-mood='flicker'] .lumi-halo,
+#lumi[data-motion='reduced'] .lumi[data-mood='flicker'] .lumi-pool,
+#lumi[data-motion='reduced'] .lumi[data-mood='flicker'] .lumi-cone,
+#lumi[data-motion='reduced'] .lumi[data-mood='flicker'] .lumi-shade-lit,
+#lumi[data-motion='reduced'] .lumi[data-mood='flicker'] .lumi-bulb{ opacity: 0.5; }
+#lumi[data-motion='reduced'] .motion-glow{ opacity: 1; }
+
+/* ---------- 5. Components ---------- */
+
+/* Quote card: interview evidence. The quote, then the person and their role. */
+#lumi .quote-card{
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  max-width: 26rem;
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--text);
+}
+#lumi .quote-card blockquote{
+  margin: 0;
+  font: 500 var(--text-lead)/var(--leading-snug) var(--font-display);
+  letter-spacing: -0.01em;
+}
+#lumi .quote-card figcaption{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+#lumi .quote-card figcaption strong{ color: var(--text); font-size: 1rem; }
+#lumi .quote-card .quote-tag{
+  justify-self: start;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--success);
+  font: 600 0.75rem/1.4 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#lumi .quote-card--cyan{ background: var(--cyan); }
+/* optional line of context under the quote, in normal body text */
+#lumi .quote-card .quote-context{ font-size: 0.92rem; line-height: 1.45; color: var(--text-soft); }
+/* a paraphrase from an interview, not a direct quote */
+#lumi .quote-card .quote-note{ font-size: 1.05rem; line-height: 1.45; }
+#lumi .quote-card--lavender{ background: var(--lavender); }
+
+/* Lumi says: a speech bubble that points to her */
+#lumi .lumi-says{
+  position: relative;
+  max-width: 22rem;
+  margin: 0;
+  padding: 1rem 1.3rem;
+  border-radius: 28px 28px 28px 6px;
+  background: var(--paper);
+  font: 500 var(--text-lead)/var(--leading-snug) var(--font-display);
+  font-style: normal;
+  color: var(--text);
+}
+#lumi .lumi-says::before{
+  content: 'Lumi';
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 600 0.75rem/1.4 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deep-red);
+}
+
+/* =========================================================
+   6. Scenes (index.html)
+   ========================================================= */
+#lumi .scene{ position: relative; }
+
+/* ---------- Scene 1: Donating is easy, right? ---------- */
+#lumi .scene-1{
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(3rem, 8vh, 6rem) var(--space-gutter) clamp(5rem, 11vh, 7rem);
+  background: var(--lavender);
+  overflow: hidden;
+}
+#lumi .scene-1__inner{
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 3.5vh, 2.25rem);
+  text-align: center;
+}
+#lumi .scene-1__title{ font-size: var(--text-display); max-width: 18ch; }
+#lumi .scene-1__box{ width: min(88vw, 480px, 50svh); }   /* the pile of boxes */
+#lumi .scene-1__box svg{ display: block; width: 100%; height: auto; overflow: visible; }
+#lumi .scene-1__line{
+  font: 400 var(--text-lead)/var(--leading-snug) var(--font-display);
+  color: var(--text-soft);
+}
+/* ---------- Scene 2: But do you know what happens next? ----------
+   scene2.js sets --open, --rise, --look, --shine and --talk on .scene-2
+   from the scroll position; everything below reads them. */
+#lumi .scene-2{ height: 280vh; }
+#lumi .s2-sticky{
+  --gx: 72%;   /* where her glow starts: over Lumi */
+  --gy: 42%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(2rem, 6vh, 4rem) var(--space-gutter);
+  background: var(--lavender);
+}
+/* her glow: a circle of warm light growing from Lumi until it fills the screen */
+#lumi .s2-glow{
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  clip-path: circle(calc(var(--shine, 0) * 150%) at var(--gx) var(--gy));
+}
+#lumi .s2-copy, #lumi .s2-stage{ position: relative; z-index: 1; }
+
+#lumi .s2-copy{
+  display: grid;
+  gap: 1.75rem;
+  justify-self: end;
+  max-width: 34rem;
+}
+#lumi .s2-title{ font-size: clamp(2.2rem, 1.2rem + 4vw, 5rem); }
+#lumi .s2-talk{
+  display: grid;
+  gap: 1.1rem;
+  opacity: var(--talk, 0);
+  transform: translateY(calc((1 - var(--talk, 0)) * 1.5rem));
+}
+#lumi .s2-talk .lumi-says{ max-width: 27rem; font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.6rem); }
+#lumi .s2-line{ max-width: 32ch; color: var(--text); }
+
+/* the stage: box back, Lumi, box front, all on the same 400 x 500 grid */
+#lumi .s2-stage{
+  justify-self: start;
+  width: min(100%, 62svh, 560px);
+  aspect-ratio: 4 / 5;
+}
+#lumi .s2-stage > svg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Lumi is hidden below the front edge of the box (y 332 of 500) */
+#lumi .s2-lumi-clip{ position: absolute; inset: 0; clip-path: inset(-60% -60% 33.6% -60%); }
+#lumi .s2-lumi{
+  position: absolute;
+  left: 17.5%;
+  top: 7.4%;
+  width: 65%;
+  transform-origin: 50% 91%;
+  transform: translateY(calc((1 - var(--rise, 0)) * 94.5%)) rotate(var(--look, 0deg));
+}
+#lumi .s2-flap{ transform-box: view-box; }
+#lumi .s2-flap--left{ transform-origin: 70px 332px; transform: rotate(calc(var(--open, 0) * -125deg)); }
+#lumi .s2-flap--right{ transform-origin: 330px 332px; transform: rotate(calc(var(--open, 0) * 125deg)); }
+#lumi .s2-seam{ opacity: calc(1 - var(--open, 0)); }
+
+@media (max-width: 760px) {
+  #lumi .s2-sticky{
+    --gx: 50%;
+    --gy: 66%;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding-top: clamp(2.5rem, 8vh, 4rem);
+  }
+  #lumi .s2-copy{ justify-self: center; text-align: center; }
+  /* on phones her line takes the headline's place */
+  #lumi .s2-copy > *{ grid-area: 1 / 1; }
+  #lumi .s2-title{ opacity: calc(1 - var(--talk, 0)); }
+  #lumi .s2-talk{ justify-items: center; }
+  #lumi .s2-talk .lumi-says{ text-align: left; }
+  #lumi .s2-stage{ justify-self: center; align-self: end; width: min(82vw, 46svh); }
+}
+
+/* Reduced motion: no pinning, just the final frame (scene2.js sets it) */
+#lumi[data-motion='reduced'] .scene-2{ height: auto; }
+#lumi[data-motion='reduced'] .s2-sticky{ position: relative; height: auto; min-height: 100svh; }
+
+/* ---------- Scene 3: Behind Triciclo's door ----------
+   Pinned with GSAP ScrollTrigger (scene3.js), snapping to each of the five stations.
+   Left the ticker, centre the picture (Lumi on the conveyor, her speech bubble,
+   the quote card tied to its object, the insight on her chain), right the words.
+   scene3.js moves things with transforms and opacity; the CSS below only places them. */
+/* ---------- the way in: Triciclo's door → the corridor → the room (before the stations) ----------
+   One pinned block holds both: this layer sits over the stations and fades away at the hand-over.
+   Depth is faked: every layer is the door's size, centred on the vanishing point, and scaled by
+   scene3.js as the camera moves (far layers paint on top of near ones). */
+#lumi .s3-pin{ position: relative; }
+#lumi .s3e{
+  --dw: min(52vw, 29svh);              /* the door, and the corridor's cross-section */
+  --dh: calc(var(--dw) * 5 / 3);
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--sky);
+}
+#lumi .s3e-world, #lumi .s3e-corridor{ position: absolute; inset: 0; }
+#lumi .s3e-slice, #lumi .s3e-end, #lumi .s3e-front{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dw);
+  height: var(--dh);
+  margin: calc(var(--dh) / -2) 0 0 calc(var(--dw) / -2);
+  will-change: transform;
+}
+#lumi .s3e-slice > svg{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#lumi .s3e-seam{ fill: none; stroke: var(--brown); stroke-opacity: 0.2; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#lumi .s3e-shelf{ position: absolute; top: 46%; width: 15%; fill: color-mix(in srgb, var(--brown), transparent 78%); }   /* donated things on the walls, half seen */
+#lumi .s3e-shelf--l{ left: 1.5%; }
+#lumi .s3e-shelf--r{ right: 1.5%; }
+
+/* the end wall, with the stripes: a stack of donated textiles */
+#lumi .s3e-end{
+  background: radial-gradient(90% 70% at 50% 40%, color-mix(in srgb, var(--vermilion), var(--deep-red) 35%), var(--deep-red));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--deep-red), var(--brown) 40%);
+}
+#lumi .s3e-block{ position: absolute; left: 18%; top: 27%; width: 64%; height: 46%; overflow: hidden; border-radius: 8% / 5%; }
+#lumi .s3e-roomlet, #lumi .s3e-room{
+  background: radial-gradient(ellipse 70% 62% at 50% 56%, var(--mint-light), var(--pink) 36%, var(--magenta) 84%);
+}
+#lumi .s3e-roomlet{ position: absolute; inset: 0; }
+#lumi .s3e-half{ position: absolute; top: 0; bottom: 0; width: 50.5%; display: grid; grid-template-rows: repeat(10, 1fr); }
+#lumi .s3e-half--l{ left: 0; }
+#lumi .s3e-half--r{ right: 0; }
+#lumi .s3e-half i{
+  display: block;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c), var(--mint-light) 38%), var(--c) 34%, color-mix(in srgb, var(--c), var(--brown) 24%));
+}
+#lumi .s3e-half--l i{ border-radius: 30% 0 0 30% / 50% 0 0 50%; }
+#lumi .s3e-half--r i{ border-radius: 0 30% 30% 0 / 0 50% 50% 0; }
+#lumi .s3e-half i:nth-child(odd){ margin-inline: 3% 0; }   /* a slightly uneven stack */
+#lumi .s3e-half--r i:nth-child(odd){ margin-inline: 0 3%; }
+
+/* the front: sky all round, with a door-shaped hole (the huge shadow is the sky) */
+#lumi .s3e-front{ border-radius: 50% 50% 0 0 / 30% 30% 0 0; box-shadow: 0 0 0 100vmax var(--sky); }
+#lumi .s3e.is-waiting .s3e-front{ cursor: pointer; }   /* the door plays the way in too */
+#lumi .s3e-leak{
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: -14%;
+  height: 32%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow), transparent 25%), transparent);
+}
+#lumi .s3e-door{ position: absolute; inset: 0; perspective: calc(var(--dh) * 2.2); }
+#lumi .s3e-flap{
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: radial-gradient(130% 90% at 28% 18%, color-mix(in srgb, var(--coral), var(--mint-light) 32%), var(--coral) 46%, color-mix(in srgb, var(--coral), var(--deep-red) 32%));
+  box-shadow:
+    inset 0.35rem 0.35rem 0.5rem color-mix(in srgb, var(--mint-light), transparent 50%),
+    inset -0.5rem -0.5rem 0.7rem color-mix(in srgb, var(--deep-red), transparent 45%);
+  will-change: transform;
+}
+#lumi .s3e-flap--top{ top: 0; transform-origin: 50% 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
+#lumi .s3e-flap--bot{ bottom: 0; transform-origin: 50% 100%; }
+#lumi .s3e-sign{
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  translate: -50% 0;
+  padding: 0.3em 0.7em;
+  border-radius: var(--radius-pill);
+  background: var(--mint-light);
+  font: 700 clamp(0.7rem, 0.5rem + 0.6vw, 1.05rem)/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--deep-red);
+}
+#lumi .s3e-knob{ position: absolute; right: 12%; top: 18%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--lime); box-shadow: inset -2px -2px 0 color-mix(in srgb, var(--lime), var(--brown) 30%); }
+#lumi .s3e-box{ position: absolute; left: -26%; bottom: -5%; width: 58%; }
+#lumi .s3e-box .tl-object{ display: block; width: 100%; height: auto; }
+#lumi .s3e-bell{
+  position: absolute;
+  left: 104%;
+  top: 30%;
+  width: max(2.9rem, 24%);   /* 44px or more: easy to tap */
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#lumi .s3e-bell svg{ display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 8%; }
+#lumi .s3e-bell:focus-visible{ outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 50%; }
+#lumi .s3e-bell.is-ringing svg{ animation: s3e-ring 0.9s var(--ease-soft); }
+@keyframes s3e-ring {
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-14deg); }
+  60% { transform: rotate(9deg); }
+  80% { transform: rotate(-4deg); }
+}
+#lumi .s3e-hint{
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1.1rem);
+  translate: -50% 0;
+  margin: 0;
+  white-space: nowrap;
+  font: 700 clamp(1.3rem, 1rem + 1vw, 2rem)/1 var(--font-hand);
+  color: var(--brown);
+}
+#lumi .s3e-hud{
+  position: absolute;
+  top: clamp(1rem, 5svh, 3rem);
+  left: var(--space-gutter);
+  right: var(--space-gutter);
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+#lumi .s3e-hud h2{ margin: 0; font-size: var(--text-title); line-height: var(--leading-tight); }
+
+/* the room behind the stripes: Lumi on a stage */
+#lumi .s3e-room{ position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: clamp(1rem, 3svh, 2rem); visibility: hidden; }
+#lumi .s3e-spot{
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(80vw, 70svh);
+  height: 78%;
+  translate: -50% 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--mint-light), transparent 35%), transparent);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  opacity: 0.7;
+}
+#lumi .s3e-hero{ position: relative; width: min(34svh, 54vw); aspect-ratio: 420 / 500; will-change: transform; }
+#lumi .s3e-hero::after{   /* her shadow on the stage */
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -3%;
+  height: 7%;
+  z-index: -1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--magenta), var(--brown) 35%);
+  opacity: 0.45;
+}
+#lumi .s3e-hero > svg, #lumi .s3e-hero > *{ display: block; width: 100%; height: auto; }
+#lumi .s3e-line{
+  position: relative;
+  max-width: 20ch;
+  margin: 0;
+  padding: 0 var(--space-gutter);
+  text-align: center;
+  font: 700 var(--text-title)/1.05 var(--font-display);
+  text-transform: uppercase;
+  color: var(--brown);
+}
+#lumi .s3e-grain{ position: absolute; inset: 0; pointer-events: none; background-image: var(--noise); opacity: var(--grain-medium); }   /* static */
+
+#lumi .s3-stage{
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 0 var(--space-gutter);
+  background: var(--mint);
+}
+
+/* the ticker: one list, moved up a row at a time; the middle row is the active one */
+#lumi .s3-ticker-zone{ display: grid; gap: 0.75rem; }
+#lumi .s3-count{
+  margin: 0;
+  font: 600 var(--text-small)/1 var(--font-display);
+  letter-spacing: 0.08em;
+}
+#lumi .s3-ticker{
+  --row: 1.14em;
+  --rows: 5;
+  position: relative;
+  height: calc(var(--row) * var(--rows));
+  overflow: hidden;
+  font: 700 clamp(1.15rem, 0.5rem + 1.5vw, 2.2rem)/1.14 var(--font-display);
+  text-transform: uppercase;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+#lumi .s3-list{
+  margin: 0;
+  padding: calc(var(--row) * (var(--rows) - 1) / 2) 0 0 1.15em;
+  list-style: none;
+}
+#lumi .s3-list li{
+  height: var(--row);
+  white-space: nowrap;
+  opacity: 0.16;
+  transition: opacity 0.6s, transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#lumi .s3-list li[data-far='1']{ opacity: 0.42; }
+#lumi .s3-list li.is-now{ opacity: 1; transform: translateX(12px); }
+#lumi .s3-arrow{
+  position: absolute;
+  left: 0;
+  top: calc(var(--row) * (var(--rows) - 1) / 2);
+  line-height: var(--row);
+  color: var(--vermilion);
+}
+
+/* the picture: Lumi on the conveyor, the station's scene behind her */
+#lumi .s3-graphic{
+  position: relative;
+  justify-self: center;
+  width: min(100%, 78svh);
+  aspect-ratio: 1 / 1.05;
+}
+#lumi .s3-backdrop{
+  position: absolute;
+  inset: 6% 2% 9%;
+  border-radius: var(--radius-blob);
+  transition: background 0.6s;
+}
+#lumi .s3-layers, #lumi .s3-layer{ position: absolute; inset: 0; }
+#lumi .s3-spot, #lumi .s3-lumi-wrap{
+  position: absolute;
+  left: 30%;
+  width: 40%;
+  bottom: 8%;
+  aspect-ratio: 420 / 500;   /* Lumi's box: props are placed in % of it */
+}
+#lumi .s3-belt{
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  bottom: 0;
+  height: 11%;
+  overflow: hidden;
+  border-top: 6px solid color-mix(in srgb, var(--brown), white 25%);
+  border-radius: 6px 6px 14px 14px;
+  background: var(--brown);
+}
+#lumi .s3-belt-run{
+  position: absolute;
+  inset: 0 -260px 0 0;   /* wider, so it can run along and snap back unseen */
+  background: repeating-linear-gradient(90deg, var(--brown) 0 46px, color-mix(in srgb, var(--brown), white 14%) 46px 52px);
+}
+#lumi .s3-lumi-wrap{ z-index: 2; }
+#lumi .s3-lumi > .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s3-lumi-wrap[data-mood='soft'] .lumi-halo{ opacity: 0.5; }
+#lumi .s3-lumi-wrap[data-mood='warm'] .s3-lumi{ transform-origin: 50% 90%; animation: s3-shake 2.6s ease-in-out infinite; }
+@keyframes s3-shake {
+  0%, 30%, 100% { transform: rotate(0); }
+  6% { transform: rotate(-3deg); }
+  12% { transform: rotate(3deg); }
+  18% { transform: rotate(-2deg); }
+  24% { transform: rotate(1deg); }
+}
+
+/* the props (placed in % of Lumi's box by scene3.js) */
+#lumi .s3-prop{ position: absolute; height: auto; }
+#lumi .s3-table{ height: 9%; border-radius: 10px 14px 8px 12px; background: color-mix(in srgb, var(--burnt-orange), black 15%); }
+#lumi .s3-shelf-objects{ display: flex; align-items: flex-end; gap: 4%; padding: 0 6%; }
+#lumi .s3-shelf-objects .s3-prop{ position: static; flex: 0 0 auto; }
+#lumi .s3-plank{ height: 14px; border-radius: 6px; background: color-mix(in srgb, var(--burnt-orange), black 15%); }
+
+/* what Lumi wears: the cloth and soap bubbles, the price tag */
+#lumi .s3-wears, #lumi .s3-wear-set{ position: absolute; inset: 0; }
+#lumi .s3-wears{ z-index: 1; pointer-events: none; }
+#lumi .s3-wear-set{ opacity: 0; transition: opacity 0.4s; }
+#lumi .s3-wear-set.is-on{ opacity: 1; }
+#lumi .s3-wear{ position: absolute; height: auto; }
+#lumi .s3-cloth{ animation: s3-wipe 1.4s var(--ease-soft) infinite; }
+#lumi .s3-soap{ aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--mint-light), white 70%); border: 3px solid var(--cyan-light); opacity: 0.9; }
+#lumi .s3-tag{ transform: rotate(-12deg); transform-origin: 0 0; }
+@keyframes s3-wipe {
+  0%, 100% { transform: translateX(-30%) rotate(-8deg); }
+  50% { transform: translateX(20%) rotate(6deg); }
+}
+
+/* her line: top-left of the stage, clear of the door and of her; the tail (bottom right) points down at her */
+#lumi .s3-says{
+  position: absolute;
+  z-index: 5;
+  left: 17%;
+  top: 18%;
+  width: min(20vw, 340px);
+  max-width: none;
+  border-radius: 26px 26px 6px 26px;
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.25rem);
+  transform-origin: 100% 100%;   /* it shrinks into its tail and pops out of it */
+}
+#lumi .s3-says::after{
+  content: '';
+  position: absolute;
+  right: 6px;
+  bottom: -14px;
+  border: 8px solid transparent;
+  border-top: 10px solid var(--paper);
+  border-right-width: 0;
+}
+
+/* the insight: a hand-written tag hanging just under the conveyor belt, clear of Lumi */
+#lumi .s3-insight{
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: calc(100% + 1rem);
+  translate: -50% 0;
+  width: max-content;
+  max-width: 18rem;
+  margin: 0;
+  padding: 0.35rem 0.7rem 0.4rem;
+  border: 2px solid var(--brown);
+  border-radius: 4px 12px 10px 6px;
+  background: var(--lime);
+  font: 700 1.05rem/1.1 var(--font-hand);
+  transform-origin: 50% -12px;
+}
+#lumi .s3-insight::before{   /* the string up to the belt */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 2px;
+  height: 12px;
+  background: var(--brown);
+}
+
+/* the evidence: a stack of cards above the headline, left-aligned with it. The front card is
+   white; a warm grey one peeks out behind (scene3.js moves it forward at each station). */
+#lumi .s3-ev-stack{
+  display: grid;
+  width: min(350px, calc(100% + var(--s3-overlap)));
+  margin-left: calc(-1 * var(--s3-overlap));
+}
+#lumi .s3-ev{
+  grid-area: 1 / 1;   /* all the cards share one cell: the stack is as tall as the longest */
+  position: relative;
+  min-height: 140px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--paper-warm), var(--brown) 13%);
+  will-change: transform;
+}
+#lumi .s3-ev-face{ position: absolute; inset: 0; border-radius: inherit; background: var(--paper-warm); }   /* white: fades in as the card comes forward */
+#lumi .s3-ev-text{ position: relative; display: grid; gap: 0.45rem; padding: 1.05rem 1.35rem 1.2rem; color: var(--brown); }
+#lumi .s3-ev-from{ margin: 0; font: 700 0.7rem/1.25 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tomato); }
+#lumi .s3-ev-said{ margin: 0; font: 600 clamp(0.95rem, 0.85rem + 0.3vw, 1.1rem)/1.35 var(--font-body); }
+
+/* the words: the headline overlaps the picture's edge */
+#lumi .s3-text{ --s3-overlap: clamp(2rem, 6vw, 6.5rem); position: relative; z-index: 4; display: grid; gap: 1rem; align-self: start; margin-top: 18svh; }   /* top-anchored: the evidence starts at the same height every station */
+#lumi .s3-headline{
+  margin-left: calc(-1 * var(--s3-overlap));
+  font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem);
+  line-height: var(--leading-tight);
+}
+#lumi .s3-body{ max-width: 32ch; margin: 0; }
+#lumi .s3-extras:empty{ display: none; }
+
+/* after the last station, when the pin lets go */
+#lumi .s3-close{
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  min-height: 80svh;
+  padding: clamp(4rem, 10vh, 7rem) var(--space-gutter);
+  background: var(--vermilion);
+}
+#lumi .s3-closing{
+  max-width: 22ch;
+  margin: 0;
+  text-align: center;
+  font: 700 clamp(2rem, 1.2rem + 3.4vw, 4.6rem)/1.05 var(--font-display);
+  text-transform: uppercase;
+}
+/* two lines, breaking after the first sentence; the second fades in 0.3 s after the first (scene3.js) */
+#lumi .s3-closing-a, #lumi .s3-closing-b{ display: block; }
+#lumi .s3-closing-b{ transition: opacity 0.6s var(--ease-out) 0.3s; }
+#lumi .s3-closing.is-waiting .s3-closing-b{ opacity: 0; transition: none; }
+#lumi[data-motion='reduced'] .s3-closing .s3-closing-b{ opacity: 1; transition: none; }
+
+/* ---------- Scene 3 under 900px: the ticker, her bubble, the picture, the evidence, then the words ---------- */
+@media (max-width: 899px) {
+  #lumi .s3-stage{
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.55rem;
+    padding-top: clamp(0.75rem, 3vh, 1.5rem);
+  }
+  #lumi .s3-ticker-zone{ justify-self: center; gap: 0.3rem; width: min(100%, 20rem); }
+  #lumi .s3-count{ text-align: center; }
+  #lumi .s3-ticker{ --rows: 3; font-size: 1.05rem; }
+  #lumi .s3-says{   /* above the door, the tail pointing down at her */
+    position: relative;
+    left: auto;
+    top: auto;
+    justify-self: center;
+    width: max-content;
+    max-width: min(80vw, 18rem);
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    padding: 0.55rem 0.8rem;
+  }
+  #lumi .s3-says::before{ font-size: 0.6rem; }
+  #lumi .s3-graphic{ width: min(70vw, 28svh); }
+  #lumi .s3-text{ --s3-overlap: 0px; gap: 0.45rem; margin-top: 0.3rem; }
+  #lumi .s3-ev-stack{ width: calc(100% - 12px); max-width: 34rem; }
+  #lumi .s3-ev{ min-height: 0; border-radius: 22px; }
+  #lumi .s3-ev-text{ gap: 0.3rem; padding: 0.7rem 1rem 0.8rem; }
+  #lumi .s3-ev-said{ font-size: 0.86rem; }
+  #lumi .s3-headline{ font-size: 1.35rem; }
+  #lumi .s3-body{ font-size: 0.88rem; }
+  #lumi .s3-extras{ display: grid; gap: 0.45rem; justify-items: start; }
+  #lumi .s3-extras .s3-insight{ position: static; translate: none; font-size: 0.95rem; }
+  #lumi .s3-extras .s3-insight::before{ display: none; }
+}
+
+#lumi[data-motion='reduced'] .s3e-bell.is-ringing svg{ animation: none; }
+#lumi[data-motion='reduced'] .s3-list li,
+#lumi[data-motion='reduced'] .s3-wear-set,
+#lumi[data-motion='reduced'] .s3-backdrop{ transition: none; }
+#lumi[data-motion='reduced'] .s3-cloth,
+#lumi[data-motion='reduced'] .s3-lumi-wrap[data-mood='warm'] .s3-lumi{ animation: none; }
+
+/* ---------- Scene 4: A new home ----------
+   scene4.js sets --reach, --quote, --lift, --turn, --dark and --talk on .scene-4
+   (--dark, not --night: that's the colour token)
+   from the scroll position, and data-season / data-moment on .s4-stage.
+   The stage is a 600 x 500 grid: HTML layers are placed in % of it (x / 6, y / 5). */
+#lumi .scene-4{ height: 520vh; overflow-x: clip; }
+#lumi .s4-sticky{
+  --gx: 72%;   /* where night spreads from: where Lumi was */
+  --gy: 46%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 6vh, 4rem) var(--space-gutter);
+  background: var(--mint);
+}
+/* night: a circle of dark blue growing from where Lumi was picked up */
+#lumi .s4-night{
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  clip-path: circle(calc(var(--dark, 0) * 150%) at var(--gx) var(--gy));
+}
+/* the seasons colour the room: one layer per season, crossfading (dark enough for the light text) */
+#lumi .s4-sky{ position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease-soft); }
+#lumi .s4-sky--spring{ background: color-mix(in srgb, var(--night), var(--lime) 36%); }
+#lumi .s4-sky--summer{ background: color-mix(in srgb, var(--night), var(--cyan) 50%); }
+#lumi .s4-sky--autumn{ background: color-mix(in srgb, var(--night), var(--burnt-orange) 52%); }
+#lumi .s4-sky--winter{ background: color-mix(in srgb, var(--night), var(--lavender) 38%); }
+#lumi .s4-sticky[data-sky='spring'] .s4-sky--spring,
+#lumi .s4-sticky[data-sky='summer'] .s4-sky--summer,
+#lumi .s4-sticky[data-sky='autumn'] .s4-sky--autumn,
+#lumi .s4-sticky[data-sky='winter'] .s4-sky--winter{ opacity: 1; }
+#lumi .s4-copy, #lumi .s4-stage{ position: relative; z-index: 1; }
+
+/* the copy: the shop beat, then the home beat, in the same place */
+#lumi .s4-copy{ display: grid; justify-self: end; width: min(100%, 32rem); }
+#lumi .s4-beat{ grid-area: 1 / 1; display: grid; gap: 1.25rem; align-content: center; }
+#lumi .s4-beat--shop{ opacity: calc(1 - var(--dark, 0) * 1.6); }
+#lumi .s4-title{ font-size: clamp(2rem, 1.2rem + 3.2vw, 4.2rem); line-height: var(--leading-tight); }
+#lumi .s4-quote{
+  max-width: 30rem;
+  opacity: var(--quote, 0);
+  transform: translateY(calc((1 - var(--quote, 0)) * 1.5rem));
+}
+#lumi .s4-quote blockquote{ font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem); }
+#lumi .s4-beat--home{
+  color: var(--text-on-dark);
+  opacity: var(--talk, 0);
+  transform: translateY(calc((1 - var(--talk, 0)) * 1.5rem));
+}
+/* the moments: Scene 3's ticker (one list, moved up a row at a time; the middle row is the active one) */
+#lumi .s4-ticker{
+  --row: 1.2em;
+  --rows: 3;
+  position: relative;
+  height: calc(var(--row) * var(--rows));
+  overflow: hidden;
+  font: 700 min(clamp(1.05rem, 0.45rem + 1.1vw, 1.6rem), 4.2vw)/1.2 var(--font-display);
+  text-transform: uppercase;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+#lumi .s4-ticker .s3-arrow{ color: var(--lime); }
+#lumi .s4-moments{
+  margin: 0;
+  padding: calc(var(--row) * (var(--rows) - 1) / 2) 0 0 1.15em;
+  list-style: none;
+  transform: translateY(calc(var(--at, 0) * var(--row) * -1));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#lumi .s4-moments li{
+  height: var(--row);
+  white-space: nowrap;
+  opacity: 0.16;
+  transition: opacity 0.6s, transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#lumi .s4-moments li[data-far='1']{ opacity: 0.42; }
+#lumi .s4-moments li.is-now{ opacity: 1; transform: translateX(12px); }
+
+/* the stage */
+#lumi .s4-stage{ justify-self: start; width: min(100%, 86svh, 680px); aspect-ratio: 6 / 5; }
+#lumi .s4-shop-art, #lumi .s4-layer > svg, #lumi .s4-hand{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#lumi .s4-shop{ position: absolute; inset: 0; opacity: calc(1 - var(--dark, 0)); }
+#lumi .s4-room{
+  position: absolute;
+  inset: 0;
+  opacity: var(--dark, 0);
+  /* the camera: --sw is the stage's width (set by scene4.js); --u is one unit of the 600 x 500 grid */
+  --u: calc(var(--sw, 600px) / 600);
+  --depth: calc(var(--u) * 372);
+  /* where the camera is: its swing round Lumi and its height, both following --cam */
+  --yaw: calc(var(--cam, 0) * -42deg);   /* starts square to the desk: its front edge a straight line */
+  --pitch: calc(-16deg + var(--cam, 0) * 13deg);
+  perspective: calc(var(--sw, 600px) * 1.6);
+  /* the eye starts a little to the left, so the desk's left side shows, and drifts back to the middle */
+  perspective-origin: calc(28% + var(--cam, 0) * 22%) 50%;
+}
+#lumi .s4-world{
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* The camera orbits around Lumi (the transform origin is where she stands).
+     --cam 0: in front of the desk, a little to the left and above, looking down;
+              square to the desk, so its front edge is a straight line.
+     --cam 1: moved in close, beside her on the right, near the wall, seen from the side.
+     Swing (rotateY), height (rotateX) and distance (scale) all follow --cam. */
+  transform-origin: 55% 76% calc(var(--depth) * 0.12);
+  transform:
+    translate(calc(4% - var(--cam, 0) * 4%), calc(-9% + var(--cam, 0) * 9%))
+    scale(calc(0.92 + var(--cam, 0) * 0.3))
+    rotateX(var(--pitch))
+    rotateY(var(--yaw));
+}
+/* each layer stands at its depth: --z, a share of the desk's depth, from the wall (0) to the front edge (1) */
+#lumi .s4-layer{
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--depth) * var(--z, 0)));
+}
+/* round things turn back against the camera's swing, so they always face it */
+#lumi .s4-layer--face{
+  transform-origin: var(--ox) 0;
+  transform: translateZ(calc(var(--depth) * var(--z, 0))) rotateY(calc(var(--yaw) * -1));
+}
+/* solid blocks (the desk, its legs, the books), in grid units: see block() in scene4.js.
+   The top takes the full colour; the sides are shaded, the back darkest. */
+#lumi .s4-block{
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--z) * var(--u))) rotateY(var(--ry, 0deg));
+}
+#lumi .s4-face{
+  position: absolute;
+  background: var(--noise), var(--fc);
+  background-size: 240px, auto;
+  backface-visibility: hidden;
+}
+#lumi .s4-face--front, #lumi .s4-face--back{ inset: 0; }
+#lumi .s4-face--front{ --fc: var(--cf, color-mix(in srgb, var(--c), black 14%)); transform: translateZ(calc(var(--d) * var(--u) / 2)); }
+#lumi .s4-face--back{ --fc: color-mix(in srgb, var(--c), black 40%); transform: rotateY(180deg) translateZ(calc(var(--d) * var(--u) / 2)); }
+#lumi .s4-face--left, #lumi .s4-face--right{ top: 0; height: 100%; width: calc(var(--d) * var(--u)); left: calc(50% - var(--d) * var(--u) / 2); }
+#lumi .s4-face--left{ --fc: var(--cl, color-mix(in srgb, var(--c), black 34%)); transform: rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2)); }
+#lumi .s4-face--right{ --fc: var(--cr, color-mix(in srgb, var(--c), black 24%)); transform: rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2)); }
+#lumi .s4-face--top{ --fc: var(--c); left: 0; width: 100%; height: calc(var(--d) * var(--u)); top: calc(50% - var(--d) * var(--u) / 2); transform: rotateX(90deg) translateZ(calc(var(--h) * var(--u) / 2)); }
+/* lying flat on the desk top, just above it */
+#lumi .s4-decal{
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(399 * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--d) * var(--u));
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--z) * var(--u))) rotateX(90deg);
+}
+#lumi .s4-decal--shade{ background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.18) 60%, transparent); }
+#lumi .s4-decal--pool{ background: radial-gradient(closest-side at 50% 18%, color-mix(in srgb, var(--glow) 42%, transparent), color-mix(in srgb, var(--vermilion) 14%, transparent) 55%, transparent); }
+#lumi .s4-decal--plant{ transition: translate 0.9s var(--ease-soft); }
+#lumi .s4-stage[data-moment='3'] .s4-decal--plant{ translate: calc(-470 * var(--u)) 0; }
+#lumi .s4-obj{ position: absolute; height: auto; }
+#lumi .s4-lumi, #lumi .s4-home-lumi{ position: absolute; top: 32.2%; width: 36.67%; }
+#lumi .s4-lumi{ left: 31.67%; }
+#lumi .s4-home-lumi{ left: 36.67%; }
+#lumi .s4-lumi > .lumi, #lumi .s4-home-lumi > .lumi{ position: static; display: block; width: 100%; height: auto; }
+/* at home she stands on a solid base, and her light lies on the desk (see LUMI_BASE and the decals in scene4.js) */
+#lumi .s4-home-lumi .lumi-base, #lumi .s4-home-lumi .lumi-pool{ display: none; }
+#lumi .s4-tag{ position: absolute; left: 50%; top: 45%; width: 50%; height: auto; transform: rotate(-12deg); transform-origin: 0 0; }
+/* the hand comes down, then she's lifted and turned over in it */
+#lumi .s4-carry{
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 40%;
+  transform: translateY(calc(var(--lift, 0) * -70%)) rotate(var(--turn, 0deg));
+  opacity: calc(1 - var(--dark, 0) * 1.4);
+}
+#lumi .s4-hand{
+  transform: translateY(calc((1 - var(--reach, 0)) * -130%));
+  opacity: calc(var(--reach, 0) * 4);   /* out of sight until it starts reaching */
+}
+
+/* outside the window: one season at a time; and the props of each moment */
+#lumi .s4-season, #lumi .s4-m{ opacity: 0; transition: opacity 0.6s; }
+#lumi .s4-stage[data-season='spring'] .s4-season--spring,
+#lumi .s4-stage[data-season='summer'] .s4-season--summer,
+#lumi .s4-stage[data-season='autumn'] .s4-season--autumn,
+#lumi .s4-stage[data-season='winter'] .s4-season--winter,
+#lumi .s4-stage[data-moment='1'] .s4-m1,
+#lumi .s4-stage[data-moment='2'] .s4-m2{ opacity: 1; }
+/* moment 3: the desk moves to a new corner, so the window and plant swap sides */
+#lumi .s4-window, #lumi .s4-plant{ transition: transform 0.9s var(--ease-soft); }
+#lumi .s4-stage[data-moment='3'] .s4-window{ transform: translateX(300px); }
+#lumi .s4-stage[data-moment='3'] .s4-plant{ transform: translateX(-470px); }
+
+@media (max-width: 760px) {
+  #lumi .s4-sticky{
+    --gx: 50%;
+    --gy: 70%;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding-top: clamp(2.5rem, 7vh, 4rem);
+  }
+  #lumi .s4-copy{ justify-self: center; z-index: 2; }   /* the hand's sleeve passes behind the words */
+  /* on phones the evidence card takes the headline's place */
+  #lumi .s4-beat--shop > *{ grid-area: 1 / 1; }
+  #lumi .s4-beat--shop .eyebrow, #lumi .s4-title{ opacity: calc(1 - var(--quote, 0)); }
+  #lumi .s4-beat--shop .eyebrow{ align-self: start; }
+  #lumi .s4-title{ align-self: start; margin-top: 1.6rem; }
+  #lumi .s4-stage{ justify-self: center; align-self: end; width: min(100%, 54svh); }
+}
+
+/* Reduced motion: no pinning; all the words, and the room with its first moment */
+#lumi[data-motion='reduced'] .scene-4{ height: auto; }
+#lumi[data-motion='reduced'] .s4-sticky{ position: relative; height: auto; min-height: 100svh; }
+#lumi[data-motion='reduced'] .s4-copy{ gap: 2rem; }
+#lumi[data-motion='reduced'] .s4-beat,
+#lumi[data-motion='reduced'] .s4-beat--shop > *{ grid-area: auto; opacity: 1; transform: none; }
+#lumi[data-motion='reduced'] .s4-beat--shop,
+#lumi[data-motion='reduced'] .s4-beat--shop .eyebrow{ color: var(--text-on-dark); }
+#lumi[data-motion='reduced'] .s4-title{ margin-top: 0; }
+#lumi[data-motion='reduced'] .s4-ticker{ height: auto; -webkit-mask-image: none; mask-image: none; }
+#lumi[data-motion='reduced'] .s4-ticker .s3-arrow{ display: none; }
+#lumi[data-motion='reduced'] .s4-moments{ padding: 0; transform: none; transition: none; }
+#lumi[data-motion='reduced'] .s4-moments li{ opacity: 1; transform: none; }
+#lumi[data-motion='reduced'] .s4-sky,
+#lumi[data-motion='reduced'] .s4-season,
+#lumi[data-motion='reduced'] .s4-m,
+#lumi[data-motion='reduced'] .s4-window,
+#lumi[data-motion='reduced'] .s4-plant,
+#lumi[data-motion='reduced'] .s4-decal--plant{ transition: none; }
+
+/* ---------- Scene 5: Time to let go again ----------
+   Clicked through like Scene 3: scene5.js sets --pos (0 = intro … 5 = insight).
+   Each panel: text on the left, a 600 x 500 picture (.s5-art) on the right. */
+#lumi .scene-5{ position: relative; }
+#lumi .s5-viewport{ position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; }
+#lumi .s5-track{
+  display: flex;
+  height: 100%;
+  transform: translateX(calc(var(--pos, 0) * -100%));
+  transition: transform 0.9s var(--ease-soft);
+}
+#lumi .s5-panel{
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--mint);
+}
+#lumi .s5-panel--intro{ background: var(--lavender); }
+#lumi .s5-panel[data-s5-beat='trip']{ background: var(--mint-light); }
+#lumi .s5-panel[data-s5-beat='form']{ background: var(--lime); }
+#lumi .s5-panel[data-s5-beat='refusal']{ background: var(--dim); }
+#lumi .s5-panel--insight{ background: var(--vermilion); justify-content: center; }
+
+#lumi .s5-text{
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.9rem;
+  width: min(40%, 33rem);
+  margin-left: clamp(1.5rem, 6vw, 6rem);
+}
+#lumi .s5-text h2{ font-size: var(--text-title); }
+#lumi .s5-text h3{ font-size: var(--text-title); }
+#lumi .s5-lead{ font-size: var(--text-lead); line-height: var(--leading-snug); max-width: 30ch; }
+#lumi .s5-desc{ max-width: 38ch; }
+#lumi .s5-step{ font: 700 var(--text-small)/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+#lumi .s5-text .lumi-says{ font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem); }
+#lumi .s5-text .quote-card{ max-width: 31rem; padding: 1.1rem 1.4rem; gap: 0.5rem; }
+#lumi .s5-text .quote-card blockquote{ font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.25rem); }
+#lumi .s5-insight{
+  max-width: 20ch;
+  padding: 0 var(--space-gutter);
+  text-align: center;
+  font: 700 clamp(2rem, 1.2rem + 3.4vw, 4.6rem)/1.05 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* the picture: layers placed in % of a 600 x 500 grid */
+#lumi .s5-art{
+  position: absolute;
+  right: clamp(1rem, 5vw, 5rem);
+  top: 50%;
+  width: min(48%, 82svh, 680px);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#lumi .s5-stage{ position: relative; aspect-ratio: 6 / 5; }
+#lumi .s5-layer{ position: absolute; height: auto; margin: 0; }
+#lumi .s5-lumi > .lumi{ display: block; width: 100%; height: auto; }
+/* speech bubbles: friends in the chat, people in the queue */
+#lumi .s5-says{
+  max-width: 46%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--paper);
+  font: 600 clamp(0.8rem, 0.7rem + 0.4vw, 1rem)/1.3 var(--font-body);
+  color: var(--text);
+}
+#lumi .s5-says--me{ border-radius: 18px 18px 4px 18px; background: var(--cyan); }
+/* hand-painted signs */
+#lumi .s5-sign{
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: var(--brown);
+  color: var(--mint-light);
+  font: 700 clamp(1rem, 0.8rem + 0.8vw, 1.6rem)/1.1 var(--font-hand);
+  white-space: nowrap;
+}
+/* a big X over the refused jacket */
+#lumi .s5-cross{ aspect-ratio: 1; }
+#lumi .s5-cross::before, #lumi .s5-cross::after{
+  content: '';
+  position: absolute;
+  left: -6%;
+  top: 45%;
+  width: 112%;
+  height: 10%;
+  border-radius: 99px;
+  background: var(--vermilion);
+  transform: rotate(45deg);
+}
+#lumi .s5-cross::after{ transform: rotate(-45deg); }
+
+/* the controls: each half of the scene is an invisible button */
+#lumi .s5-hit{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#lumi .s5-hit--prev{ left: 0; }
+#lumi .s5-hit--next{ right: 0; }
+#lumi .s5-hit:disabled{ cursor: default; }
+#lumi .s5-hit:focus-visible{ outline: 3px solid var(--focus); outline-offset: -8px; border-radius: 24px; }
+#lumi[data-motion='reduced'] .s5-track{ transition: none; }
+
+@media (max-width: 760px) {
+  #lumi .s5-viewport{ height: auto; min-height: 0; }   /* scene5.js sets the height */
+  #lumi .s5-track{ height: auto; align-items: flex-start; }
+  #lumi .s5-panel{ display: grid; gap: 2rem; height: auto; padding: clamp(3rem, 8vh, 5rem) 0 2.5rem; }
+  #lumi .s5-text{ width: auto; max-width: 34rem; margin: 0 var(--space-gutter); }
+  #lumi .s5-art{ position: relative; right: auto; top: auto; transform: none; width: auto; margin: 0 var(--space-gutter); }
+  #lumi .s5-panel--insight{ padding: 5rem 0; }
+}
+
+/* ---------- Scene 6: It's not just one donor ----------
+   The donor journey: one line rising and falling with how donors feel.
+   scene6.js builds the line, the stage buttons and the riders inside .s6-track,
+   sets data-layout ('across' on desktop, 'down' on phones) on .scene-6,
+   --shift on the track (desktop: slides it so the current point is centred),
+   and --lv (feeling 0 → 1) and --tilt on each rider. */
+/* desktop: pinned while the line slides past */
+#lumi .s6-journey{ height: 560vh; background: var(--paper); }
+#lumi .s6-sticky{
+  --lh: min(44svh, 420px);   /* the line's height */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  align-items: end;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+  padding: clamp(1.5rem, 4vh, 3rem) 0;
+}
+#lumi .s6-card-slot{ display: grid; justify-items: center; align-self: end; padding: 0 var(--space-gutter); }
+#lumi .s6-panel{ position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; }
+#lumi .s6-panel.is-dragging{ cursor: grabbing; }
+#lumi .s6-panel:focus-visible{ outline: 3px solid var(--focus); outline-offset: -3px; }
+#lumi .s6-track{
+  position: relative;
+  height: var(--lh);
+  aspect-ratio: var(--ar);
+  transform: translateX(var(--shift, 0px));
+  user-select: none;
+}
+#lumi .s6-hint{ margin: 0; text-align: center; font-size: var(--text-small); color: var(--text-soft); }
+
+/* the line */
+#lumi .s6-line{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#lumi .s6-line path{ fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#lumi .s6-line-main{ stroke-width: 26; }
+#lumi .s6-line-haze{ stroke-width: 80; opacity: 0.35; }
+
+/* the stages: each one a strip you can click (a column across, a row down) */
+#lumi .s6-stage{
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  text-transform: none;
+}
+#lumi .s6-dot{
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  translate: -50% -50%;
+  border: 3px solid var(--brown);
+  border-radius: 50%;
+  background: var(--mint-light);
+  transition: background 0.3s, scale 0.3s var(--ease-bounce);
+}
+#lumi .s6-stage.is-past .s6-dot, #lumi .s6-stage.is-now .s6-dot{ background: var(--c); }
+#lumi .s6-stage.is-now .s6-dot{ scale: 1.45; }
+#lumi .s6-label{
+  position: absolute;
+  font: 700 clamp(1.05rem, 0.9rem + 0.4vw, 1.35rem)/1.05 var(--font-hand);
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+#lumi .s6-stage.is-now .s6-label{ opacity: 1; }
+#lumi .s6-stage.is-low .s6-label{ color: var(--text-soft); }
+#lumi .s6-stage:focus-visible{ outline: none; }
+#lumi .s6-stage:focus-visible .s6-dot{ outline: 3px solid var(--focus); outline-offset: 4px; }
+
+#lumi [data-layout='across'] .s6-stage{ top: 0; height: 100%; left: calc(var(--i) * 100% / var(--n)); width: calc(100% / var(--n)); }
+#lumi [data-layout='across'] .s6-dot{ left: 50%; top: var(--py); }
+#lumi [data-layout='across'] .s6-label{ left: 0.5rem; right: 0.5rem; bottom: -0.25rem; text-align: center; }
+#lumi [data-layout='down'] .s6-stage{ left: 0; width: 100%; top: calc(var(--i) * 100% / var(--n)); height: calc(100% / var(--n)); }
+#lumi [data-layout='down'] .s6-dot{ left: var(--px); top: 50%; }
+#lumi [data-layout='down'] .s6-label{ left: 0; width: 36%; top: 50%; translate: 0 -50%; text-align: left; }
+
+/* the objects riding the line, in their boxes: they dim as the feeling drops */
+#lumi .s6-riders{ position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#lumi .s6-rider{
+  position: absolute;
+  translate: -50% -86%;
+  transform-origin: 50% 86%;
+  rotate: var(--tilt, 0deg);
+  filter: grayscale(calc((1 - var(--lv, 1)) * 0.9)) brightness(calc(0.72 + var(--lv, 1) * 0.28));
+  opacity: calc(0.6 + var(--lv, 1) * 0.4);
+}
+#lumi .s6-rider--lumi{ scale: 1.4; z-index: 1; }
+#lumi .s6-rider-lumi > .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s6-rider-obj{ position: relative; width: 84%; margin: 0 auto -40%; }
+#lumi .s6-rider-obj > svg{ display: block; width: 100%; height: auto; }
+#lumi .s6-rider-box{ position: relative; display: block; width: 100%; height: auto; }
+
+/* the card for the current stage: the feeling big, what donors do, then the evidence */
+#lumi .s6-card{
+  display: grid;
+  width: min(100%, 560px);
+  margin: 0;
+  padding: 40px;
+  border-radius: var(--radius-card);
+  background: var(--lavender);
+}
+#lumi .s6-c{ grid-area: 1 / 1; display: grid; align-content: start; }   /* every stage's words share one cell */
+#lumi .s6-c--sizer{ visibility: hidden; }                                 /* only there to set the card's height */
+#lumi .s6-feel{ margin: 0; font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem); line-height: var(--leading-tight); }
+#lumi .s6-act{ margin: 0.6rem 0 0; font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.375rem); line-height: 1.35; color: color-mix(in srgb, var(--text), transparent 20%); }
+#lumi .s6-ev{ margin: 24px 0 0; padding: 24px 0 0 0; border-top: 1px solid color-mix(in srgb, var(--brown), transparent 82%); }
+#lumi .s6-ev blockquote{ margin: 0; padding-left: 1rem; border-left: 4px solid var(--vermilion); font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem); font-weight: 500; line-height: 1.4; }
+#lumi .s6-ev figcaption{ margin-top: 0.5rem; padding-left: calc(1rem + 4px); font: 600 0.8125rem/1.3 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+#lumi .s6-card-step{   /* only on the reduced-motion list: which stage it is */
+  margin: 0 0 0.6rem;
+  font: 600 var(--text-small)/1.3 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* every stage as a list: only when motion is reduced */
+#lumi .s6-list{ display: none; }
+
+/* the closing line: night falls, and Scene 7 answers it */
+#lumi .s6-close{
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  min-height: 80svh;
+  padding: clamp(4rem, 10vh, 7rem) var(--space-gutter);
+  background: var(--night);
+  color: var(--text-on-dark);
+}
+#lumi .s6-close-line{
+  max-width: 22ch;
+  margin: 0;
+  text-align: center;
+  font: 700 clamp(1.8rem, 1.1rem + 3vw, 4.2rem)/1.05 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* phones: the line runs down the page; the card sticks to the bottom of the screen */
+@media (max-width: 760px) {
+  #lumi .s6-journey{ height: auto; }
+  #lumi .s6-sticky{
+    position: static;
+    height: auto;
+    overflow: visible;
+    grid-template-rows: auto;
+    padding: 2rem var(--space-gutter) 1rem;
+  }
+  #lumi .s6-panel{ order: 1; overflow: visible; cursor: auto; touch-action: auto; }
+  #lumi .s6-track{ width: 100%; height: auto; transform: none; }
+  #lumi .s6-card-slot{ order: 2; position: sticky; bottom: 0.75rem; z-index: 3; padding: 0; }
+  #lumi .s6-card{ max-height: 46svh; overflow: auto; padding: 1.1rem 1.25rem; box-shadow: 0 0 0 2px var(--brown); }
+  #lumi .s6-feel{ font-size: 1.6rem; }
+  #lumi .s6-act{ margin-top: 0.35rem; font-size: 0.95rem; }
+  #lumi .s6-ev{ margin-top: 0.8rem; padding-top: 0.8rem; }
+  #lumi .s6-ev blockquote{ font-size: 0.92rem; }
+  #lumi .s6-hint{ display: none; }
+  #lumi .s6-line-main{ stroke-width: 22; }
+}
+
+/* Reduced motion: the whole line, still, then every card as a list */
+#lumi[data-motion='reduced'] .s6-journey{ height: auto; }
+#lumi[data-motion='reduced'] .s6-sticky{ position: static; height: auto; grid-template-rows: auto; overflow: visible; }
+#lumi[data-motion='reduced'] .s6-card-slot,
+#lumi[data-motion='reduced'] .s6-hint,
+#lumi[data-motion='reduced'] .s6-riders{ display: none; }
+#lumi[data-motion='reduced'] .s6-panel{ cursor: auto; padding: 0 var(--space-gutter); }
+#lumi[data-motion='reduced'] .s6-track{ width: 100%; height: auto; transform: none; }
+#lumi[data-motion='reduced'] .s6-stage{ cursor: default; }
+#lumi[data-motion='reduced'] .s6-stage .s6-dot{ background: var(--c); scale: 1; }
+#lumi[data-motion='reduced'] .s6-stage .s6-label{ opacity: 1; }
+#lumi[data-motion='reduced'] .s6-list{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem var(--space-gutter) 4rem;
+  background: var(--paper);
+  list-style: none;
+}
+#lumi[data-motion='reduced'] .s6-card--static{ display: block; width: auto; padding: 1.5rem; }
+#lumi[data-motion='reduced'] .s6-card--static .s6-feel{ font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); }
+
+/* ---------- The text animation system (assets/js/text-anim.js) ----------
+   lines: each word rises out of its own mask · key-line: dim words light up (--lit 0 → 1) */
+#lumi .ta-lines .ta-w{ display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+#lumi .ta-lines .ta-wi{ display: inline-block; }
+#lumi .ta-key .ta-wi{ opacity: calc(0.22 + var(--lit, 1) * 0.78); }
+#lumi .ta-key em .ta-wi{ color: color-mix(in srgb, var(--coral) calc(var(--lit, 1) * 100%), var(--brown)); }
+#lumi .ta-key em{ font-style: normal; }
+
+/* ---------- Interlude: Where the two sides meet (interlude.js) ----------
+   One pinned frame; inside it a world two screens tall (the Venn on top, the ideal
+   scenario below) that the camera moves down. Phones: one column, the camera
+   stops at each block. Its phone lands where Scene 7's first phone sits, and
+   Scene 7 tucks under the interlude's last screen (margin below), so the switch
+   is one frame. */
+#lumi .ix{ position: relative; z-index: 2; }
+#lumi .ix-pin{
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper-warm);
+  --d: min(44svh, 27vw);              /* a circle's diameter */
+  --pw: min(19rem, 32svh);            /* Scene 7's phone width */
+}
+#lumi .ix-pin.is-gone{ visibility: hidden; }
+#lumi .ix.is-live + .scene-7{ margin-top: -100vh; margin-top: -100svh; }
+#lumi .ix-handbg{ position: absolute; inset: 0; background: var(--lavender); opacity: 0; }
+#lumi .ix-world{ position: relative; height: 200svh; }
+#lumi .ix-top, #lumi .ix-bottom{ position: relative; height: 100svh; }
+#lumi .ix-head{ position: absolute; left: var(--space-gutter); top: clamp(1.5rem, 5vh, 3rem); display: grid; gap: 0.4rem; }
+#lumi .ix-head .eyebrow{ margin: 0; color: var(--text-soft); }
+#lumi .ix-title{ margin: 0; font-size: clamp(1.4rem, 0.9rem + 1.6vw, 2.4rem); line-height: var(--leading-tight); }
+#lumi .ix-h{ margin: 0; font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.7rem); line-height: var(--leading-tight); }
+#lumi .ix-h--big{ font-size: clamp(1.5rem, 1rem + 1.8vw, 2.8rem); }
+
+/* the Venn: two thin ink circles, overlapping by 24% */
+#lumi .ix-venn{ position: absolute; left: 50%; top: 42svh; width: calc(var(--d) * 1.76); height: var(--d); translate: -50% -50%; }
+#lumi .ix-venn-lines{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#lumi .ix-venn-lines--col{ display: none; }
+#lumi .ix-ring{ fill: none; stroke: var(--brown); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#lumi .ix-lens{ fill: var(--coral); }
+#lumi .ix-circle{ position: absolute; top: 0; width: var(--d); height: var(--d); --art-x: 18%; --art-y: 13%; }
+#lumi .ix-circle--a{ left: 0; --art-x: 11%; }
+#lumi .ix-circle--b{ right: 0; --art-x: 25%; }
+#lumi .ix-art{ position: relative; }
+#lumi .ix-art > svg{ display: block; width: 100%; height: 100%; overflow: visible; }
+#lumi .ix-circle .ix-art{ position: absolute; left: var(--art-x); top: var(--art-y); width: 64%; aspect-ratio: 300 / 240; }
+#lumi .ix-name{ position: absolute; left: var(--art-x); width: 64%; bottom: 14%; margin: 0; text-align: center; font: 700 clamp(1rem, 0.7rem + 0.9vw, 1.5rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; }
+#lumi .ix-door{ position: absolute; left: 50%; top: 50%; width: calc(var(--d) * 0.19); aspect-ratio: 1; translate: -50% -50%; }
+#lumi .ix-door::before{   /* the coral glow round it */
+  content: '';
+  position: absolute;
+  inset: -90%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow), transparent 30%), color-mix(in srgb, var(--coral), transparent 70%) 55%, transparent);
+}
+#lumi .ix-door svg{ display: block; width: 100%; height: 100%; }
+
+/* beat 1's words, either side of the Venn */
+#lumi .ix-side{ position: absolute; top: 42svh; translate: 0 -50%; display: grid; gap: 0.6rem; width: min(19rem, calc(50vw - var(--d) * 0.88 - 4rem)); }
+#lumi .ix-side p{ margin: 0; font-size: var(--text-body); line-height: var(--leading-body); }
+#lumi .ix-side--a{ right: calc(50% + var(--d) * 0.88 + 2rem); }
+#lumi .ix-side--b{ left: calc(50% + var(--d) * 0.88 + 2rem); }
+
+/* beat 2: where they meet (right of the line) and the key line (left of it) */
+#lumi .ix-meet{ position: absolute; left: calc(50% + 2rem); top: calc(42svh + var(--d) * 0.5 + 1.5rem); width: min(28rem, 40vw); display: grid; gap: 0.6rem; }
+#lumi .ix-meet p{ margin: 0; max-width: 46ch; font-size: var(--text-body); line-height: var(--leading-body); }
+#lumi .ix-chips{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.2rem 0 0; padding: 0; list-style: none; }
+#lumi .ix-chips li{
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--coral), var(--paper-warm) 78%);
+  box-shadow: inset 0 0 0 1.5px var(--coral);
+  font: 600 0.78rem/1.2 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#lumi .ix-key{
+  position: absolute;
+  right: calc(50% + 2rem);
+  top: calc(42svh + var(--d) * 0.5 + 1.5rem);
+  width: min(24rem, 38vw);
+  margin: 0;
+  text-align: right;
+  font: 700 clamp(1.2rem, 0.85rem + 1.1vw, 1.9rem)/1.08 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* the line down to the ideal scenario */
+#lumi .ix-drop{
+  position: absolute;
+  left: calc(50% - 1px);
+  top: calc(42svh + var(--d) * 0.5);
+  width: 2px;
+  height: calc(100svh - 42svh - var(--d) * 0.5 + 9svh);
+  overflow: visible;
+}
+#lumi .ix-drop line{ stroke: var(--brown); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }   /* no non-scaling stroke: it would ignore pathLength */
+
+/* beats 3 and 4: the ideal scenario, then the phone */
+#lumi .ix-ideal-label{
+  position: absolute;
+  left: 50%;
+  top: 10svh;
+  translate: -50% 0;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-warm);
+  box-shadow: inset 0 0 0 1.5px var(--brown);
+  font: 700 var(--text-small)/1.2 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#lumi .ix-ideal{
+  position: absolute;
+  inset: 18svh var(--space-gutter) 5svh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 26rem);
+  grid-template-rows: auto auto;
+  grid-template-areas: 'phone art copy' 'phone art hello';
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(1.5rem, 3.5vw, 4rem);
+}
+#lumi .ix-phone-spot{ grid-area: phone; align-self: center; }
+#lumi .ix-phone-move{ width: max-content; transform-origin: 0 0; }
+#lumi .ix-phone-in{ --pw: min(14.8rem, 25svh); }
+#lumi .ix-phone-in .s7d{ position: relative; }
+#lumi .ix-app{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  background: var(--paper-warm);
+}
+#lumi .ix-app-glow{ position: absolute; left: 50%; top: 40%; width: 90%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--coral), transparent 55%) 50%, transparent); }
+#lumi .ix-app-logo{ position: relative; display: block; width: 46%; height: auto; aspect-ratio: 209 / 199; object-fit: cover; object-position: top; }
+#lumi .ix-app-word{ position: relative; margin: 0; font: 600 calc(var(--pw) * 0.075)/1 var(--font-body); color: var(--ui-ink); }
+#lumi .ix-app-venn{ position: relative; width: 44%; height: auto; overflow: visible; }
+#lumi .ix-app-venn circle{ fill: none; stroke: var(--ui-ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#lumi .ix-ideal-figure{ grid-area: art; display: grid; justify-items: center; gap: 0.8rem; align-self: center; }
+#lumi .ix-art--home{ width: min(100%, 30rem); aspect-ratio: 4 / 3; }
+#lumi .ix-home-lumi{ position: absolute; left: 50%; top: 30%; width: 34%; }
+#lumi .ix-home-lumi .lumi{ display: block; width: 100%; height: auto; }
+#lumi .ix-intent{ display: flex; align-items: center; gap: 0.5rem; margin: 0; font: 700 clamp(1.1rem, 0.8rem + 1vw, 1.7rem)/1 var(--font-display); text-transform: uppercase; }
+#lumi .ix-intent-to{ color: color-mix(in srgb, var(--coral) calc(var(--hot, 1) * 100%), var(--brown)); }
+#lumi .ix-arrow{ width: 2.6em; height: auto; overflow: visible; }
+#lumi .ix-arrow path{ fill: none; stroke: var(--brown); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+#lumi .ix-ideal-copy{ grid-area: copy; align-self: end; display: grid; gap: 1rem; }
+#lumi .ix-ideals{ display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; counter-reset: ix; }
+#lumi .ix-ideals li{ position: relative; padding-left: 2.1rem; font-size: clamp(0.95rem, 0.8rem + 0.45vw, 1.25rem); line-height: var(--leading-snug); counter-increment: ix; }
+#lumi .ix-ideals li::before{ content: counter(ix); position: absolute; left: 0; top: 0.1em; font: 700 1.3rem/1 var(--font-hand); color: var(--vermilion); }
+#lumi .ix-hello{ grid-area: hello; align-self: start; margin: 1.2rem 0 0; font: 700 clamp(1.1rem, 0.85rem + 0.8vw, 1.6rem)/1.1 var(--font-display); text-transform: uppercase; }
+
+/* phones: one column; the circles stack, Triciclo on top, overlapping by 20% */
+@media (max-width: 899px) {
+  #lumi .ix-pin{ --d: min(60vw, 30svh); --pw: min(10.5rem, 21svh, 46vw); }
+  #lumi .ix-world{ height: auto; display: flex; flex-direction: column; align-items: stretch; padding: 0 var(--space-gutter) 20svh; }
+  #lumi .ix-top, #lumi .ix-bottom{ height: auto; display: flex; flex-direction: column; gap: 1.4rem; }
+  #lumi .ix-head{ position: static; padding-top: 4.5rem; }
+  #lumi .ix-venn{ position: relative; left: auto; top: auto; translate: none; align-self: center; width: var(--d); height: calc(var(--d) * 1.8); }
+  #lumi .ix-venn-lines--row{ display: none; }
+  #lumi .ix-venn-lines--col{ display: block; }
+  #lumi .ix-circle, #lumi .ix-circle--a, #lumi .ix-circle--b{ left: 0; right: auto; --art-x: 18%; }
+  #lumi .ix-circle--a{ top: 0; --art-y: 10%; }
+  #lumi .ix-circle--b{ top: calc(var(--d) * 0.8); --art-y: 24%; }
+  #lumi .ix-circle--a .ix-name{ bottom: 25%; }
+  #lumi .ix-circle--b .ix-name{ bottom: 9%; }
+  #lumi .ix-circle .ix-art{ width: 64%; }
+  #lumi .ix-circle--a .ix-art{ width: 56%; left: 22%; }
+  #lumi .ix-door{ top: 50%; width: calc(var(--d) * 0.22); }
+  #lumi .ix-side, #lumi .ix-meet, #lumi .ix-key{ position: static; translate: none; width: auto; }
+  #lumi .ix-side--a{ order: -1; }
+  #lumi .ix-head{ order: -2; }
+  #lumi .ix-key{ text-align: left; }
+  #lumi .ix-drop{ position: static; align-self: center; height: 16svh; margin: 1rem 0; }
+  #lumi .ix-ideal-label{ position: static; translate: none; align-self: center; }
+  #lumi .ix-ideal{ position: static; inset: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'art' 'copy' 'phone' 'hello'; row-gap: 1.4rem; }
+  #lumi .ix-phone-spot{ justify-self: center; }
+  #lumi .ix-phone-in{ --pw: min(9rem, 19svh, 40vw); }
+  #lumi .ix-hello{ margin: 0; text-align: center; }
+  #lumi .ix-ideal-copy{ align-self: start; }
+}
+
+/* reduced motion: the last state of each beat as still panels, no pin */
+#lumi .ix.is-static .ix-pin{ height: auto; overflow: visible; }
+#lumi .ix.is-static .ix-world{ height: auto; transform: none !important; }
+#lumi .ix.is-static .ix-handbg{ display: none; }
+@media (min-width: 900px) {
+  #lumi .ix.is-static .ix-top, #lumi .ix.is-static .ix-bottom{ min-height: 100svh; }
+}
+
+/* ---------- Scene 7: Meet Handover ----------
+   One pinned section, five beats layered on top of each other (.s7-beat);
+   scene7.js crossfades them and scrubs the screens with scroll.
+   Devices: scene7.js builds each .s7-slot into a frame (.s7d) around a sharp
+   screen (.s7d-screen) holding the Figma exports (.s7-shot), or drawn stand-ins.
+   .is-static (reduced motion): the beats become still panels, one under another. */
+#lumi .scene-7{ background: var(--lavender); }
+#lumi .s7-pin{
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--lavender);
+  --pw: min(19rem, 32svh);          /* a phone's width */
+  --tw: min(36rem, 38vw, 50svh);    /* a tablet's width */
+}
+#lumi .s7-beat{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas: 'dev copy' 'dev lumi';
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 1.5rem;
+  padding: clamp(4rem, 9vh, 6rem) var(--space-gutter) clamp(1.5rem, 5vh, 3.5rem);
+}
+#lumi .s7-beat.is-flip{ grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'copy dev' 'lumi dev'; }
+
+#lumi .s7-eyebrow{ margin: 0; color: var(--text-soft); }
+#lumi .s7-lumi .lumi{ display: block; width: 100%; height: auto; }
+
+/* the words beside the devices */
+#lumi .s7-copy{ grid-area: copy; align-self: end; display: grid; gap: 0.9rem; max-width: 30rem; }
+#lumi .s7-label{ font: 700 var(--text-small)/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-red); }
+#lumi .s7-head{ font-size: clamp(1.5rem, 1rem + 2vw, 2.9rem); line-height: var(--leading-tight); }
+#lumi .s7-caption{ max-width: 36ch; color: var(--text-soft); }
+#lumi .s7-ticket-line{   /* Scene 7's last line, beside the ticket */
+  justify-self: start;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-tile);
+  background: var(--lime);
+  font: 700 clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem)/1.25 var(--font-display);
+  text-transform: uppercase;
+}
+#lumi .s7-answers{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+#lumi .s7-answers-k{ width: 100%; font: 700 0.75rem/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); }
+#lumi .s7-chip{
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--brown);
+  font: 600 0.875rem/1.2 var(--font-body);
+}
+
+/* Lumi beside the words, reacting */
+#lumi .s7-lumi-spot{ grid-area: lumi; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 1rem; justify-self: start; }
+#lumi .s7-lumi{ grid-area: 1 / 1; width: clamp(80px, 8vw, 130px); transition: filter 0.4s; }
+#lumi .s7-lumi-spot.is-dusty .s7-lumi{ filter: sepia(0.6) saturate(0.5) brightness(0.92); }
+#lumi .s7-say{ grid-area: 1 / 2; align-self: start; max-width: 20rem; font-size: clamp(1rem, 0.9rem + 0.45vw, 1.3rem); transform-origin: 0 100%; }
+#lumi .s7-puff{   /* the dust coming off when she's cleaned */
+  position: absolute;
+  left: -20%;
+  bottom: 10%;
+  width: clamp(110px, 11vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--paper), color-mix(in srgb, var(--dim), transparent 40%) 60%, transparent);
+  pointer-events: none;
+}
+#lumi .s7-sparkle{ position: absolute; left: clamp(60px, 6vw, 100px); top: -0.6em; font-size: 2.6rem; line-height: 1; color: var(--lime); text-shadow: 0 0 12px var(--glow); }
+
+/* the shop tag that flies out of the phone (Beat 2) */
+#lumi .s7-tag{
+  position: absolute;
+  left: min(calc(var(--space-gutter) + 31rem), calc(50% - 6rem));   /* beside Lumi's bubble */
+  bottom: clamp(2rem, 6vh, 3.5rem);
+  z-index: 4;
+  width: 12rem;
+  margin: 0;
+  padding: 0.8rem 1rem 0.8rem 2.2rem;
+  border-radius: 6px 16px 16px 6px;
+  background: var(--paper-warm);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--brown), transparent 50%);
+  font: 700 1.25rem/1.1 var(--font-hand);
+  color: var(--brown);
+}
+#lumi .s7-tag::before{ content: ''; position: absolute; left: 0.8rem; top: 50%; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--brown); }
+
+/* ---- the devices ---- */
+#lumi .s7-dev{ grid-area: dev; position: relative; justify-self: center; display: grid; place-items: center; }
+#lumi .s7-slot{ display: grid; place-items: center; }
+#lumi .s7d{
+  position: relative;
+  isolation: isolate;
+  border-radius: 46px;
+  background: radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--brown), var(--burnt-orange) 22%), var(--brown) 70%);
+  /* soft, airbrushed edge and the screen's coral light */
+  box-shadow:
+    0 0 14px 3px color-mix(in srgb, var(--brown), transparent 55%),
+    0 30px 90px -10px color-mix(in srgb, var(--coral), transparent 45%);
+}
+#lumi .s7d::after{   /* grain on the frame only: the screen sits above it */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+  pointer-events: none;
+}
+#lumi .s7d--phone{ width: var(--pw); padding: calc(var(--pw) * 0.04); border-radius: calc(var(--pw) * 0.16); }
+#lumi .s7d--tablet{ width: var(--tw); padding: calc(var(--tw) * 0.025); border-radius: calc(var(--tw) * 0.05); }
+#lumi .s7d-screen{
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--paper);
+}
+#lumi .s7d--phone .s7d-screen{ aspect-ratio: 393 / 852; border-radius: calc(var(--pw) * 0.12); }
+#lumi .s7d--tablet .s7d-screen{ aspect-ratio: 960 / 720; border-radius: calc(var(--tw) * 0.028); }
+#lumi .s7d-zoom{ position: absolute; inset: 0; }
+#lumi .s7-shot{ position: absolute; inset: 0; margin: 0; }
+#lumi .s7-shot img[hidden]{ display: none; }
+#lumi .s7-shot img{ position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the drawn stand-in, until the export is in public/screens/ */
+#lumi .s7-ph{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 14% 8% 8%;
+  background: var(--paper);
+  font: 400 5cqi/1.3 var(--font-body);
+  color: var(--text);
+}
+#lumi .s7d--tablet .s7-ph{ padding: 5% 4%; font-size: 2.4cqi; }
+#lumi .s7-ph-app{ font: 700 0.8em/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-red); }
+#lumi .s7-ph-title{ font: 700 1.6em/1.05 var(--font-display); text-transform: uppercase; }
+#lumi .s7-ph-what{ color: var(--text-soft); }
+#lumi .s7-ph-block{ flex: 1; border-radius: 1em; background: var(--lavender); }
+#lumi .s7-ph-field, #lumi .s7-ph-check, #lumi .s7-ph-qr, #lumi .s7-ph-btn, #lumi .s7-ph-line, #lumi .s7-ph-card{ position: absolute; display: flex; align-items: center; padding: 0 0.8em; border-radius: 0.8em; }
+#lumi .s7-ph-field{ box-shadow: inset 0 0 0 2px var(--brown); background: var(--mint-light); }
+#lumi .s7-ph-check{ background: var(--lavender); font-size: 0.85em; line-height: 1.15; }
+#lumi .s7-ph-qr{ padding: 0; background: repeating-conic-gradient(var(--brown) 0 25%, var(--paper) 0 50%) 0 0 / 18% 18%; box-shadow: 0 0 0 0.6em var(--paper), 0 0 0 0.75em var(--brown); }
+#lumi .s7-ph-btn{ justify-content: center; border-radius: var(--radius-pill); background: var(--lime); font-weight: 700; }
+#lumi .s7-ph-line{ background: var(--lavender); font-weight: 600; }
+#lumi .s7-ph-card{ align-items: flex-start; padding-top: 0.8em; background: var(--paper-warm); box-shadow: inset 0 0 0 2px var(--coral); font: 700 1.2em/1.1 var(--font-hand); }
+
+/* overlays on the screens (placed by HOT in scene7.js) */
+#lumi .s7-hot{ position: absolute; pointer-events: none; }
+#lumi .s7-type{
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--ui-field);   /* hides the line printed on the export while it's typed again */
+  font: 400 3.9cqi/1.3 var(--font-body);
+  color: var(--ui-ink);
+}
+#lumi .s7-caret{ flex: none; width: 2px; height: 1em; margin-left: 2px; background: var(--brown); animation: s7-blink 1s steps(1) infinite; }
+@keyframes s7-blink { 50% { opacity: 0; } }
+#lumi .s7-ring{ margin: -4px; padding: 4px; border-radius: 0.8em; box-shadow: 0 0 0 3px var(--vermilion), 0 0 0 9px color-mix(in srgb, var(--vermilion), transparent 75%), 0 0 30px var(--glow); }
+#lumi .s7-ring--qr{ border-radius: 0.5em; }
+#lumi .s7-pulse{ border-radius: var(--radius-pill); box-shadow: 0 0 0 3px var(--vermilion); }
+#lumi .s7-glow{ border-radius: 1em; background: color-mix(in srgb, var(--coral), transparent 82%); box-shadow: 0 0 0 3px var(--coral), 0 0 40px 12px var(--coral); }
+
+/* the lock screen, with the notification (Beat 4) */
+#lumi .s7-shot--lock{ display: flex; flex-direction: column; align-items: center; gap: 8%; padding: 22% 6% 0; background: var(--night); color: var(--text-on-dark); font: 400 4.6cqi/1.3 var(--font-body); }
+#lumi .s7-lock-time{ font: 600 4.2em/1 var(--font-display); }
+#lumi .s7-notif{ display: grid; gap: 0.4em; width: 100%; padding: 6%; border-radius: 1.2em; background: var(--paper); color: var(--text); }
+#lumi .s7-notif-app{ display: flex; align-items: center; gap: 0.5em; font: 700 0.8em/1 var(--font-display); text-transform: uppercase; color: var(--text-soft); }
+#lumi .s7-notif-app span{ width: 1.5em; height: 1.5em; border-radius: 0.4em; background: var(--vermilion); }
+#lumi .s7-tap{ position: absolute; left: 41%; top: 36%; width: 18%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--paper), transparent 30%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--paper), transparent 60%); }
+
+/* Beat 1: the side card, tilted beside the phone */
+#lumi .s7-beat--1{ --pw-main: var(--pw); }
+#lumi .s7-side{
+  position: absolute;
+  left: calc(50% + var(--pw-main) * 0.42);
+  top: 4%;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: min(14rem, 20vw);
+  padding: 1rem;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--brown), transparent 45%);
+  --pw: min(8rem, 13svh);
+}
+#lumi .s7-side-q{ font: 700 1rem/1.1 var(--font-display); text-transform: uppercase; text-align: center; }
+#lumi .s7-side-note{ font-size: 0.8125rem; line-height: 1.35; color: var(--text-soft); }
+
+/* the glowing dotted line between two devices (Scene 8 draws it) */
+#lumi .s7-link-line{ position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#lumi .s7-line-glow{ stroke: var(--coral); stroke-width: 12; stroke-linecap: round; opacity: 0.45; }
+#lumi .s7-line-dots{ stroke: var(--vermilion); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 13; }
+
+/* after the pin: the donor prototype */
+#lumi .s7-end{ display: grid; justify-items: center; gap: 1.5rem; padding: clamp(3rem, 8vh, 5rem) var(--space-gutter) clamp(4rem, 10vh, 7rem); }
+#lumi .s7-links{ display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+#lumi .s7-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--brown);
+  color: var(--mint-light);
+  font: 600 0.9rem/1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+#lumi .s7-link:hover{ background: var(--deep-red); }
+
+/* phones and small tablets: the device on top, the words and Lumi under it */
+@media (max-width: 899px) {
+  #lumi .s7-pin{ --pw: min(10.5rem, 21svh, 46vw); --tw: min(17rem, 80vw); }
+  #lumi .s7-beat,
+  #lumi .s7-beat.is-flip{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: 'dev' 'copy' 'lumi';
+    align-content: start;
+    align-items: start;
+    row-gap: 0.9rem;
+    padding-top: clamp(3.5rem, 8svh, 4.5rem);
+  }
+  #lumi .s7-copy{ align-self: start; gap: 0.5rem; }
+  #lumi .s7-head{ font-size: clamp(1.2rem, 0.9rem + 1.6vw, 1.6rem); }
+  #lumi .s7-caption{ font-size: 0.875rem; }
+  #lumi .s7-chip{ padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+  #lumi .s7-lumi{ width: 64px; }
+  #lumi .s7-say{ font-size: 0.95rem; padding: 0.7rem 1rem; }
+  #lumi .s7-dev{ justify-self: stretch; }
+  #lumi .s7-beat--1 .s7-dev{ justify-items: start; }
+  #lumi .s7-side{ left: auto; right: 0; top: 0; width: min(10rem, 44vw); padding: 0.7rem; --pw: min(5rem, 10svh); }
+  #lumi .s7-side-q{ font-size: 0.8rem; }
+  #lumi .s7-side-note{ display: none; }
+  #lumi .s7-beat--2 .s7-dev{ justify-items: start; }
+  #lumi .s7-tag{ left: auto; right: var(--space-gutter); top: calc(clamp(3.5rem, 8svh, 4.5rem) + 4rem); bottom: auto; width: min(10rem, 42vw); font-size: 1.05rem; }
+}
+
+/* reduced motion: still panels, each showing its last screens */
+#lumi .scene-7.is-static .s7-pin{ height: auto; overflow: visible; }
+#lumi .scene-7.is-static .s7-beat{ position: relative; inset: auto; min-height: 0; padding-block: clamp(3rem, 8vh, 5rem); }
+#lumi .scene-7.is-static :is(.s7-beat, .s7-chip, .s7-caption, .s7-side, .s7-say, .s7-tag, .s7d, .s7-ticket-line){ opacity: 1 !important; visibility: visible !important; }
+#lumi .scene-7.is-static [data-say='dusty'],
+#lumi .scene-7.is-static [data-say='mattered'],
+#lumi .scene-7.is-static .s7-puff,
+#lumi .scene-7.is-static .s7-sparkle{ display: none; }
+#lumi .scene-7.is-static .s7-tag{ position: relative; left: auto; right: auto; bottom: auto; justify-self: start; grid-column: 1 / -1; }
+#lumi .scene-7.is-static .s7-caret{ animation: none; }
+@media (max-width: 899px) {
+  #lumi .scene-7.is-static .s7-beat--1 .s7-dev{ padding-right: 0; }
+}
+
+/* ---------- Scene 8: Drop-off day ----------
+   One pinned section, three beats layered on top of each other (.s8-beat);
+   scene8.js crossfades them and scrubs everything with scroll.
+   The ride (.s8-ride) is a size container: everything in it is placed in % and
+   cq units, so the same drawing works full screen and as a small still frame.
+   The devices and their overlays are Scene 7's (.s7d, .s7-ring, .s7-glow…). */
+#lumi .scene-8{ background: var(--lavender); }
+#lumi .s8-pin{ position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+#lumi .s8-beat{ position: absolute; inset: 0; }
+
+/* ---- the ride ---- */
+#lumi .s8-ride{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: color-mix(in srgb, var(--cyan-light), var(--mint-light) 58%);   /* a soft morning sky */
+  --cw: clamp(200px, 34cqw, 440px);   /* the car's width */
+  --road: 7%;                          /* the road's bottom edge */
+}
+#lumi .s8-world{ position: absolute; inset: 0; }
+#lumi .s8-world::before{   /* the grass, up to the horizon */
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  background: color-mix(in srgb, var(--mint), var(--lime) 16%);
+}
+#lumi .s8-world::after{   /* the pavement under the road */
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--road);
+  z-index: 2;
+  background: color-mix(in srgb, var(--mint-light), var(--dim) 35%);
+}
+#lumi .s8-layer{ position: absolute; left: 0; display: flex; width: calc(var(--tile, 100cqw) * 2); will-change: transform; }
+#lumi .s8-tile{ flex: none; display: block; width: var(--tile, 100cqw); height: auto; aspect-ratio: 4; }
+#lumi .s8-layer--city{ bottom: 40%; z-index: 1; }
+#lumi .s8-layer--city .s8-tile{ aspect-ratio: 5.2; }
+#lumi .s8-layer--hills{ bottom: 30%; z-index: 1; }
+#lumi .s8-layer--trees{ bottom: calc(var(--road) + 15%); z-index: 1; }
+#lumi .s8-layer--trees .s8-tile{ aspect-ratio: 6.5; }
+#lumi .s8-road{
+  position: absolute;
+  inset: auto 0 var(--road);
+  z-index: 2;
+  height: 16%;
+  background: color-mix(in srgb, var(--brown), var(--dim) 72%);
+}
+#lumi .s8-dashes{   /* repeats every 96px: scene8.js slides it as the car drives */
+  position: absolute;
+  top: 46%;
+  left: 0;
+  width: calc(100% + 96px);
+  will-change: transform;
+  height: max(5px, 0.8cqh);
+  background: repeating-linear-gradient(90deg, var(--mint-light) 0 48px, transparent 48px 96px);
+}
+
+/* the home on the left, Triciclo far down the road: they move with the road */
+#lumi .s8-near{ position: absolute; inset: 0; z-index: 3; will-change: transform; }
+#lumi .s8-house{
+  position: absolute;
+  left: 3%;
+  bottom: calc(var(--road) + 16%);
+  width: min(30cqw, 360px);
+  height: 46cqh;
+  border-radius: 22px 22px 0 0;
+  background: var(--pink);
+}
+#lumi .s8-house-window{ position: absolute; left: 12%; top: 14%; width: 32%; height: 26%; border: 6px solid var(--mint-light); border-radius: 10px; background: var(--cyan-light); }
+#lumi .s8-house-door{ position: absolute; right: 12%; bottom: 0; width: 26%; height: 56%; border-radius: 40% 40% 0 0 / 24% 24% 0 0; background: var(--cobalt); }
+#lumi .s8-cushion{ position: absolute; right: 42%; bottom: -2%; width: 24%; height: auto; }
+#lumi .s8-sticky{   /* the cushion's note: the app has sorted it already */
+  position: absolute;
+  right: 36%;
+  bottom: 20%;
+  width: 9em;
+  margin: 0;
+  padding: 0.4em 0.6em;
+  rotate: -5deg;
+  background: var(--lime);
+  font: 700 clamp(0.62rem, 1.5cqw, 1rem)/1.1 var(--font-hand);
+  color: var(--brown);
+}
+#lumi .s8-doorstep{ position: absolute; right: -14%; bottom: 0; width: 2px; height: 2px; }   /* where the box waits */
+
+#lumi .s8-shop{
+  position: absolute;
+  left: 318%;   /* DRIVE × 100 + 58: the car stops just left of it (scene8.js) */
+  bottom: calc(var(--road) + 16%);
+  width: min(34cqw, 440px);
+  height: 58cqh;
+  border-radius: 24px 24px 0 0;
+  background: var(--paper-warm);
+}
+#lumi .s8-door{ position: absolute; left: 27%; bottom: 0; width: 46%; height: 80%; }
+#lumi .s8-door-light{   /* the warm light already on inside */
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  background: radial-gradient(90% 70% at 50% 70%, var(--glow), var(--coral) 60%, color-mix(in srgb, var(--coral), var(--deep-red) 30%));
+}
+#lumi .s8-flap{
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: radial-gradient(130% 90% at 28% 18%, color-mix(in srgb, var(--coral), var(--mint-light) 32%), var(--coral) 46%, color-mix(in srgb, var(--coral), var(--deep-red) 32%));
+  backface-visibility: hidden;
+}
+#lumi .s8-flap--top{ top: 0; transform-origin: 50% 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
+#lumi .s8-flap--bot{ bottom: 0; transform-origin: 50% 100%; }
+#lumi .s8-door-sign{
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  translate: -50% 0;
+  padding: 0.3em 0.7em;
+  border-radius: var(--radius-pill);
+  background: var(--mint-light);
+  font: 700 clamp(0.55rem, 1.2cqw, 0.85rem)/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+#lumi .s8-door-knob{ position: absolute; right: 12%; top: 18%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--lime); }
+#lumi .s8-expected{   /* the sign by the door: they know who's coming */
+  position: absolute;
+  left: 4%;
+  top: 40%;
+  width: 21%;
+  rotate: -3deg;
+  padding: 0.45em 0.5em;
+  border-radius: 6px;
+  background: var(--paper-warm);
+  font: 700 clamp(0.5rem, 1.05cqw, 0.8rem)/1.2 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+#lumi .s8-leak{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12%;
+  height: 26%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow), transparent 20%), transparent);
+  pointer-events: none;
+}
+#lumi .s8-bell{ position: absolute; left: 78%; top: 26%; width: 12%; height: auto; overflow: visible; }
+
+/* the car: the cabin behind the box, the door panel in front of it */
+#lumi .s8-car{ position: absolute; left: calc(50% - var(--cw) / 2); bottom: calc(var(--road) + 1%); width: var(--cw); height: auto; overflow: visible; }
+#lumi .s8-carwrap{ position: absolute; inset: 0; z-index: 4; will-change: transform; }   /* bounces as one layer */
+#lumi .s8-car--back{ z-index: 1; }
+#lumi .s8-car--front, #lumi .s8-car--wheels{ z-index: 3; }
+#lumi .s8-carry{   /* its resting place is the passenger seat; scene8.js starts it on the doorstep */
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - var(--cw) / 2 + var(--cw) * 0.575);
+  bottom: calc(var(--road) + 1% + var(--cw) * 0.205);
+  width: calc(var(--cw) * 0.2);
+}
+#lumi .s8-carry-in{ will-change: transform; }
+#lumi .s8-carry-lumi .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s8-dash{   /* the phone in its dashboard holder, showing the ticket */
+  position: absolute;
+  z-index: 7;
+  left: calc(50% + var(--cw) * 0.52);
+  bottom: calc(var(--road) + var(--cw) * 0.4);
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.7rem 0.6rem;
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--brown), transparent 50%);
+  --pw: calc(var(--cw) * 0.2);
+}
+#lumi .s8-dash-time{ padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); background: var(--lime); font: 700 clamp(0.8rem, 1.6cqw, 1.1rem)/1.2 var(--font-display); }
+#lumi .s8-say--car{
+  position: absolute;
+  z-index: 8;
+  left: calc(50% - var(--cw) * 0.15);
+  bottom: calc(var(--road) + var(--cw) * 0.6);
+  max-width: min(22rem, 64cqw);
+  font-size: clamp(0.95rem, 0.8rem + 0.5vw, 1.25rem);
+  transform-origin: 0 100%;
+}
+#lumi .s8-ride-copy{
+  position: absolute;
+  z-index: 9;
+  top: clamp(4rem, 9vh, 6rem);
+  left: var(--space-gutter);
+  display: grid;
+  gap: 0.6rem;
+  max-width: 26rem;
+}
+#lumi .s8-title{ font-size: var(--text-title); line-height: var(--leading-tight); }
+#lumi .s8-ride-cap{ justify-self: start; padding: 0.5rem 0.9rem; border-radius: var(--radius-pill); background: var(--paper); font: 600 0.95rem/1.2 var(--font-body); }
+
+/* ---- the drop-off desk ---- */
+#lumi .s8-beat--desk{
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: 'scene copy';
+  align-items: end;
+  column-gap: clamp(3rem, 8vw, 8rem);
+  padding: clamp(4.5rem, 10vh, 6rem) var(--space-gutter) 24svh;
+  background: color-mix(in srgb, var(--paper-warm), var(--lavender) 40%);
+  --tw: min(44rem, 46vw, calc((76svh - 10rem) * 4 / 3));
+}
+#lumi .s8-counter{   /* Triciclo's counter, across the room */
+  position: absolute;
+  inset: auto 0 0;
+  height: 25svh;
+  background: color-mix(in srgb, var(--burnt-orange), var(--brown) 28%);
+  box-shadow: inset 0 14px 0 color-mix(in srgb, var(--burnt-orange), var(--mint-light) 22%);
+}
+#lumi .s8-desk-scene{ grid-area: scene; position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(1rem, 2vw, 2rem); }
+#lumi .s8-box-spot{ position: relative; z-index: 7; flex: none; width: clamp(90px, 9vw, 150px); margin-bottom: -1rem; transition: filter 0.4s; }
+#lumi .s8-box-spot.is-full{ filter: drop-shadow(0 0 28px var(--glow)) brightness(1.05); }
+#lumi .s8-box-lumi .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s8-box-spot .s8-say{ position: absolute; left: 10%; bottom: 100%; width: max-content; max-width: min(18rem, 30vw); font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem); transform-origin: 0 100%; }
+#lumi .s8-ipad{ position: relative; z-index: 2; }
+#lumi .s8-ipad-stand{   /* the stand under the iPad */
+  position: absolute;
+  left: 38%;
+  right: 38%;
+  top: calc(100% - 6px);
+  height: 1.4rem;
+  border-radius: 0 0 10px 10px;
+  background: color-mix(in srgb, var(--brown), var(--dim) 30%);
+}
+#lumi .s8-worker{ position: absolute; z-index: 3; left: 82%; top: 50%; width: 24%; pointer-events: none; }
+#lumi .s8-worker svg{ display: block; width: 100%; height: auto; overflow: visible; }
+#lumi .s8-phone-in{ position: absolute; z-index: 4; left: -8%; bottom: -6%; --pw: min(8rem, 11vw); }
+#lumi .s8-line{ z-index: 5; }
+#lumi .s8-note{
+  position: absolute;
+  z-index: 6;
+  right: -4%;
+  bottom: 55%;
+  display: grid;
+  gap: 0.6rem;
+  width: min(19rem, 24vw);
+  padding: 1rem;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--brown), transparent 45%);
+  --tw: calc(min(19rem, 24vw) - 2rem);
+}
+#lumi .s8-note-q{ font: 700 1rem/1.15 var(--font-display); text-transform: uppercase; }
+#lumi .s8-note-cap{ font-size: 0.875rem; line-height: 1.35; color: var(--text-soft); }
+#lumi .s8-steps{ grid-area: copy; align-self: center; display: grid; margin: 0; padding: 0; list-style: none; }
+#lumi .s8-step{ grid-area: 1 / 1; display: grid; gap: 1rem; align-content: start; }
+#lumi .s8-cap{ margin: 0; font: 700 clamp(1.35rem, 0.9rem + 1.6vw, 2.5rem)/var(--leading-tight) var(--font-display); text-transform: uppercase; }
+#lumi .s8-answers{ margin: 0; }
+#lumi .s8-chip{
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--brown);
+  font: 600 0.875rem/1.2 var(--font-body);
+}
+
+/* ---- weeks later ---- */
+#lumi .s8-beat--later{
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'label label' 'phone home';
+  align-items: center;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(4.5rem, 10vh, 6rem) var(--space-gutter) clamp(2rem, 6vh, 4rem);
+  background: var(--evening);
+  color: var(--text-on-dark);
+  --pw: min(17rem, 30svh);
+}
+#lumi .s8-later-label{ grid-area: label; font: 700 var(--text-title)/var(--leading-tight) var(--font-display); text-transform: uppercase; }
+#lumi .s8-later-phone{ grid-area: phone; }
+#lumi .s8-home-wrap{ grid-area: home; position: relative; justify-self: start; width: min(40rem, 100%, (100svh - 13rem) * 1.2); }
+#lumi .s8-home{ position: relative; aspect-ratio: 6 / 5; }
+#lumi .s8-home-art{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* she stands on the desk where Scene 4 put her */
+#lumi .s8-home-lumi{ position: absolute; left: 36.67%; top: 32.2%; width: 36.67%; }
+#lumi .s8-home-lumi .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s8-home-lumi .lumi-pool{ display: none; }
+#lumi .s8-say--home{ position: absolute; right: 0; top: -12%; width: max-content; max-width: 17rem; color: var(--text); transform-origin: 100% 100%; }
+
+/* after the pin */
+#lumi .s8-end{ display: grid; justify-items: center; padding: clamp(3rem, 8vh, 5rem) var(--space-gutter); }
+
+/* phones and small tablets */
+@media (max-width: 899px) {
+  #lumi .s8-ride{ --cw: clamp(160px, 52cqw, 300px); }
+  #lumi .s8-layer--hills, #lumi .s8-layer--trees{ display: none; }   /* two layers: the city and the road */
+  #lumi .s8-house{ width: 50cqw; height: 34cqh; }
+  #lumi .s8-shop{ left: 307%; width: 52cqw; height: 42cqh; }
+  #lumi .s8-expected{ width: 30%; left: -6%; }
+  #lumi .s8-ride-copy{ top: 3.5rem; }
+  #lumi .s8-ride-cap{ font-size: 0.8rem; }
+  #lumi .s8-dash{ left: auto; right: var(--space-gutter); bottom: auto; top: 38%; }
+  #lumi .s8-say--car{ left: var(--space-gutter); max-width: calc(100cqw - 2 * var(--space-gutter)); font-size: 0.95rem; }
+  #lumi .s8-beat--desk{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'scene' 'copy';
+    align-items: start;
+    align-content: start;
+    row-gap: 1.2rem;
+    padding: 4rem var(--space-gutter) 22svh;
+    --tw: calc(100vw - 2 * var(--space-gutter));
+  }
+  #lumi .s8-counter{ height: 20svh; }
+  #lumi .s8-desk-scene{ position: static; }
+  #lumi .s8-box-spot{ position: absolute; left: var(--space-gutter); bottom: 3svh; width: 80px; margin: 0; }
+  #lumi .s8-box-spot .s8-say{ left: 100%; bottom: 40%; max-width: calc(100vw - 2 * var(--space-gutter) - 90px); font-size: 0.9rem; }
+  #lumi .s8-worker{ left: 80%; top: 50%; width: 34%; }
+  #lumi .s8-phone-in{ left: -2%; bottom: 4%; --pw: 4.6rem; }
+  #lumi .s8-note{ right: var(--space-gutter); top: 3.5rem; bottom: auto; width: 62vw; --tw: calc(62vw - 2rem); }
+  #lumi .s8-cap{ font-size: 1.25rem; }
+  #lumi .s8-chip{ padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+  #lumi .s8-beat--later{ grid-template-columns: minmax(0, 1fr); grid-template-areas: 'label' 'phone' 'home'; grid-template-rows: auto auto 1fr; justify-items: center; row-gap: 1rem; padding-top: 4rem; --pw: min(9.5rem, 26svh); }
+  #lumi .s8-later-label{ justify-self: start; }
+  #lumi .s8-home-wrap{ justify-self: center; width: min(100%, 42svh); }
+  #lumi .s8-say--home{ left: auto; right: -2%; top: -6%; max-width: 13rem; font-size: 0.95rem; transform-origin: 100% 100%; }
+}
+
+/* reduced motion: the ride as three stills, the desk as a list, then the last panel */
+#lumi .scene-8.is-static{ display: flex; flex-direction: column; }
+#lumi .scene-8.is-static .s8-pin{ display: contents; }
+#lumi .scene-8.is-static .s8-beat--ride{ order: 1; position: relative; inset: auto; opacity: 1 !important; visibility: visible !important; }
+#lumi .scene-8.is-static .s8-beat--ride > .s8-ride{ display: none; }
+#lumi .scene-8.is-static .s8-ride-copy{ position: static; padding: clamp(3rem, 8vh, 5rem) var(--space-gutter) 1rem; max-width: none; }
+#lumi .scene-8.is-static .s8-ride-cap{ display: none; }   /* the second still says it */
+#lumi .scene-8.is-static .s8-static{ order: 2; display: grid; gap: clamp(2rem, 5vh, 3rem); padding: 1rem var(--space-gutter) 3rem; }
+#lumi .scene-8.is-static .s8-beat--desk{ display: none; }
+#lumi .scene-8.is-static .s8-beat--later{ order: 3; position: relative; inset: auto; min-height: 80svh; opacity: 1 !important; visibility: visible !important; }
+#lumi .scene-8.is-static :is(.s8-later-label, .s8-say--home){ opacity: 1 !important; visibility: visible !important; }
+#lumi .scene-8.is-static .s8-end{ order: 4; }
+#lumi .s8-stills, #lumi .s8-desk-list{ display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+#lumi .s8-stills{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+#lumi .s8-still{ display: grid; gap: 0.4rem; align-content: start; }
+#lumi .s8-ride--still{ position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: var(--radius-tile); --cw: clamp(120px, 40cqw, 440px); }
+#lumi .s8-still-name{ font: 700 1rem/1.2 var(--font-display); text-transform: uppercase; }
+#lumi .s8-still-line{ color: var(--text-soft); }
+
+#lumi .s8-still .s8-say,
+#lumi .s8-still .s8-dash,
+#lumi .s8-still .s8-leak{ display: none; }
+#lumi .s8-still.is-road .s8-dash{ display: grid; --pw: calc(var(--cw) * 0.16); }
+#lumi .s8-still.is-road .s8-near{ transform: translateX(-130%); }
+#lumi .s8-still.is-door .s8-near{ transform: translateX(-260%); }
+#lumi .s8-still.is-door .s8-leak{ display: block; }
+#lumi .s8-still.is-door .s8-flap--top{ transform: perspective(900px) rotateX(96deg); }
+#lumi .s8-still.is-door .s8-flap--bot{ transform: perspective(900px) rotateX(-96deg); }
+#lumi .s8-desk-list{ grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); --tw: min(26rem, calc(100vw - 2 * var(--space-gutter))); }
+#lumi .s8-desk-item{ display: grid; gap: 0.7rem; align-content: start; }
+#lumi .s8-desk-item .s8-cap{ font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem); }
+#lumi .s8-desk-item--note{ padding: 1rem; border-radius: var(--radius-card); background: var(--paper); --tw: min(24rem, calc(100vw - 2 * var(--space-gutter) - 2rem)); }
+
+/* ---------- Scene 9: The loop closes ----------
+   The loop: scene9.js draws the ribbon in .s9-svg (one path per coloured segment along
+   one track), moves the camera, Lumi (.s9-rider) and the labels, and sets on .s9-sticky:
+   --head, --l1, --l2 (the words appearing, 0 → 1), --tag (her story tag) and
+   --ring-bottom (phones: where the ring ends); .is-closed once the loop has closed,
+   .is-said once her chain has been pulled. GSAP ScrollTrigger pins .s9-loop.
+   Then normal-flow blocks: the three ways and the final line (the goal now sits before the interlude). */
+#lumi .s9-sticky{
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+}
+#lumi .s9-svg{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#lumi .s9-seg{ fill: none; stroke-linecap: butt; pointer-events: none; }
+#lumi .s9-sticky.is-closed .s9-seg{ pointer-events: visibleStroke; cursor: pointer; }
+#lumi .s9-grain{ fill: none; stroke-linecap: round; pointer-events: none; opacity: 0.5; }   /* round ends: covers the end caps too */
+#lumi .s9-cap, #lumi .s9-join{ pointer-events: none; }
+
+/* Lumi riding the ribbon (scene9.js places her), with the visitor's story on her tag */
+#lumi .s9-rider{ position: absolute; left: 0; top: 0; z-index: 2; translate: -50% -58%; pointer-events: none; }
+#lumi .s9-rider-lumi > .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s9-tag{
+  position: absolute;
+  left: 82%;
+  top: 62%;
+  width: max-content;
+  max-width: 11rem;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--brown);
+  border-radius: 6px 14px 14px 6px;
+  background: var(--lime);
+  font: 700 0.95rem/1.1 var(--font-hand);
+  rotate: -7deg;
+  opacity: var(--tag, 0);
+}
+
+#lumi .s9-rider.is-flip .s9-tag{ left: auto; right: 82%; rotate: 7deg; border-radius: 14px 6px 6px 14px; }
+
+/* the stops' labels: round the ring on desktop (scene9.js places them) */
+#lumi .s9-labels{ margin: 0; padding: 0; list-style: none; opacity: 0; }
+#lumi .s9-labels li{ position: absolute; left: 0; top: 0; z-index: 3; }
+#lumi .s9-sticky:not(.is-closed) .s9-labels{ pointer-events: none; }
+#lumi .s9-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  translate: -50% -50%;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-pill);
+  background: var(--mint-light);
+  color: var(--text);
+  font: 700 1.05rem/1 var(--font-hand);
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: scale 0.25s var(--ease-bounce);
+}
+#lumi .s9-swatch{ width: 12px; height: 12px; border-radius: 50%; background: var(--c); transition: scale 0.25s; }
+#lumi .s9-label.is-hot{ scale: 1.1; }
+#lumi .s9-label.is-hot .s9-swatch{ scale: 1.5; }
+#lumi .s9-label:focus-visible{ outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* the words: on the left on desktop */
+#lumi .s9-copy{
+  position: absolute;
+  z-index: 2;
+  left: var(--space-gutter);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 1.5rem;
+  width: min(30rem, 34vw);
+}
+#lumi .s9-head{ display: grid; gap: 0.9rem; opacity: var(--head, 0); }
+#lumi .s9-title{ font-size: clamp(2.2rem, 1.2rem + 4vw, 5rem); line-height: var(--leading-tight); }
+#lumi .s9-lines{ display: grid; gap: 0.4rem; }
+#lumi .s9-line{
+  margin: 0;
+  font: 700 var(--text-lead)/1.2 var(--font-display);
+  text-transform: uppercase;
+}
+#lumi .s9-line--1{ opacity: calc(var(--l1, 0) * (1 - var(--l2, 0) * 0.55)); }
+#lumi .s9-line--2{ opacity: var(--l2, 0); color: var(--deep-red); transform: translateY(calc((1 - var(--l2, 0)) * 0.6rem)); }
+
+/* after the loop closes: a stop's card, and Lumi's chain */
+#lumi .s9-after{ display: grid; gap: 1rem; visibility: hidden; opacity: 0; transition: opacity 0.6s, visibility 0s 0.6s; }
+#lumi .s9-sticky.is-closed .s9-after{ visibility: visible; opacity: 1; transition: opacity 0.6s 0.3s; }
+#lumi .s9-card{
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: 7rem;
+  padding: 1rem 1.2rem 1.1rem;
+  border-left: 10px solid var(--c, var(--lavender));
+  border-radius: var(--radius-tile);
+  background: var(--lavender);
+}
+#lumi .s9-card p{ margin: 0; max-width: 36ch; }
+#lumi .s9-card-title{ font-size: var(--text-lead); line-height: var(--leading-snug); }
+#lumi .s9-card-hint{ color: var(--text-soft); font-style: italic; }
+#lumi .s9-end-row{ display: flex; align-items: center; gap: 1rem; }
+#lumi .s9-pull{
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 6.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  text-transform: none;
+}
+#lumi .s9-pull-lumi > .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s9-pull-hint{ font: 700 1.05rem/1 var(--font-hand); }
+#lumi .s9-pull:focus-visible{ outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 12px; }
+#lumi .s9-pull .lumi-chain{ transition: transform 0.2s var(--ease-bounce); }
+#lumi .s9-pull .lumi.is-pulled .lumi-chain{ transform: translateY(26px); }
+#lumi .s9-says{
+  max-width: 19rem;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.3rem);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.6s, transform 0.6s var(--ease-out);
+}
+#lumi .s9-sticky.is-said .s9-says{ opacity: 1; transform: none; }
+
+/* three ways the loop closes: one Life's Principles family per card (motion: scene9-ways.js) */
+#lumi .s9-ways{ padding: clamp(4rem, 10vh, 7rem) var(--space-gutter); background: var(--mint); }
+#lumi .s9-ways-title{ max-width: 20ch; margin: 0 auto 1rem; text-align: center; font-size: var(--text-title); line-height: var(--leading-tight); }
+#lumi .s9-ways-intro{ max-width: 46ch; margin: 0 auto 1rem; text-align: center; font-size: var(--text-lead); line-height: var(--leading-snug); }
+#lumi .s9-legend{
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 0.75rem;
+  margin: 0 auto clamp(2rem, 5vh, 3rem);
+  font-size: var(--text-small); color: var(--text-soft);
+}
+#lumi .s9-legend-key{ display: inline-flex; align-items: center; gap: 0.45rem; }
+#lumi .s9-legend-chip{ width: 1.6rem; height: 0.9rem; border-radius: var(--radius-pill); }
+#lumi .s9-legend-chip--strong{ background: var(--lime); }
+#lumi .s9-legend-chip--grow{ border: 2px dashed var(--brown); }
+
+#lumi .s9-ways-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+#lumi .s9-way{
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.3rem, 2.5vw, 2rem);
+  border-radius: 30px 40px 26px 36px;
+  background: var(--paper);
+}
+#lumi .s9-way:nth-child(3){ border-radius: 26px 34px 40px 30px; }
+/* 02 and 03 share their rows, so the pictures, bodies and chip dividers line up */
+#lumi .s9-way:not(.s9-way--feature){ display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0.85rem; }
+#lumi .s9-way--feature{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: 'text figure' 'chips chips';
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: var(--radius-card);
+}
+#lumi .s9-way-text{ grid-area: text; display: grid; gap: 0.85rem; align-content: start; }
+#lumi .s9-way-eyebrow{
+  display: flex; align-items: baseline; gap: 0.6rem;
+  margin: 0;
+  font: 600 var(--text-small)/1.3 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+#lumi .s9-way-num{ font: 700 1.5rem/1 var(--font-hand); letter-spacing: 0; color: var(--vermilion); }
+#lumi .s9-way-title{ margin: 0; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); line-height: var(--leading-tight); }
+#lumi .s9-way-body{ margin: 0; max-width: 52ch; }
+
+/* who's in the loop: four rows, each with a coloured dot; the dots then join into a small ring */
+#lumi .s9-who{ display: grid; gap: 0.6rem; }
+#lumi .s9-who-label{
+  display: flex; align-items: center; gap: 0.6rem;
+  margin: 0.4rem 0 0;
+  font: 600 var(--text-small)/1.3 var(--font-display);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+#lumi .s9-who-ring{ display: inline-block; width: 1.6rem; height: 1.6rem; }
+#lumi .s9-who-ring svg{ display: block; width: 100%; height: 100%; overflow: visible; }
+#lumi .s9-who-list{ display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+#lumi .s9-who-list li{ display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; align-items: baseline; }
+#lumi .s9-who-list strong{ font-weight: 700; margin-right: 0.3rem; }
+#lumi .s9-who-dot{ width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--c); translate: 0 0.08rem; }
+
+/* the pictures */
+#lumi .s9-way-figure{ grid-area: figure; position: relative; align-self: center; padding-top: 3.5rem; }
+#lumi .s9-way-art{ position: relative; width: 100%; }
+#lumi .s9-way-art > svg{ display: block; width: 100%; height: auto; overflow: hidden; }
+#lumi .s9-way-art--hands{ aspect-ratio: 600 / 340; }
+#lumi .s9-way-art--sprout, #lumi .s9-way-art--road{ width: min(100%, 17rem); justify-self: center; align-self: center; aspect-ratio: 4 / 3; }
+#lumi .s9-hands-lumi{ position: absolute; left: 50.5%; top: 14%; width: 21%; }
+#lumi .s9-hands-lumi .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s9-hands-lumi .lumi-pool{ display: none; }
+#lumi .s9-way-says{ position: absolute; left: 0; top: 0; max-width: 17rem; padding: 0.7rem 1rem; font-size: 1rem; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brown) 12%, transparent); }
+#lumi .s9-car-orbit{ transform-box: view-box; transform-origin: 200px 150px; animation: s9-orbit 9s linear infinite; }
+@keyframes s9-orbit { to { rotate: 360deg; } }
+#lumi[data-motion='reduced'] .s9-car-orbit{ animation: none; }
+
+/* the chips: the official sub-principle names, each with one line on how Handover does it */
+#lumi .s9-pcs{
+  grid-area: chips;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin: auto 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1.5px solid color-mix(in srgb, var(--brown) 18%, transparent);
+  list-style: none;
+}
+#lumi .s9-way:not(.s9-way--feature) .s9-pcs{ grid-area: auto; grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; }
+#lumi .s9-pc{ position: relative; display: grid; gap: 0.45rem; justify-items: start; align-content: start; }
+#lumi .s9-pc-chip{
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font: 600 0.8rem/1.2 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: help;
+}
+#lumi .s9-pc--strong .s9-pc-chip{ background: var(--lime); }
+/* dashed: still growing. The outline is a layer GSAP can "draw" round the chip (--draw) */
+#lumi .s9-pc--grow .s9-pc-chip::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--brown);
+  border-radius: inherit;
+  -webkit-mask: conic-gradient(from -90deg, #000 var(--draw, 360deg), transparent 0);
+  mask: conic-gradient(from -90deg, #000 var(--draw, 360deg), transparent 0);
+  pointer-events: none;
+}
+#lumi .s9-pc-how{ margin: 0; max-width: 40ch; font-size: var(--text-body); line-height: var(--leading-body); color: var(--text-soft); }
+#lumi .s9-pc-tip{
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.4rem);
+  z-index: 5;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--brown);
+  color: var(--mint-light);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  transition: opacity 0.2s, translate 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+#lumi .s9-pc-chip:is(:hover, :focus-visible) + .s9-pc-tip{ opacity: 1; visibility: visible; translate: 0 0; }
+
+@media (max-width: 899px) {
+  #lumi .s9-ways-grid{ grid-template-columns: minmax(0, 1fr); }
+  #lumi .s9-legend{ flex-direction: column; }
+  #lumi .s9-legend-sep{ display: none; }
+  #lumi .s9-way--feature{ grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'figure' 'chips'; }
+}
+
+/* our goal, full width on a vermilion field (its own section, before From concept to Handover).
+   Five parts in three groups (What / How / Why). goal.js adds .is-scrubbed when motion is on:
+   the section grows and its stage sticks while the parts reveal. Without it, all show at once. */
+#lumi .goal{
+  position: relative;
+  background: var(--vermilion);
+  color: var(--mint-light);
+}
+#lumi .goal-stage{
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.25rem, 3.5vh, 2.25rem);
+  padding: clamp(4rem, 12vh, 8rem) var(--space-gutter);
+}
+#lumi .goal .eyebrow{ margin: 0; color: var(--mint-light); }
+/* set like a heading: display font, capitals, large; parts start on new lines */
+#lumi .goal-text{
+  display: grid;
+  gap: clamp(1rem, 3.2vh, 2rem);   /* the space between groups */
+  width: min(100%, 60rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, min(0.8rem + 2.3vw, 5.4svh), 3.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+#lumi .goal-group{
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: baseline;
+}
+#lumi .goal-label{
+  font: 500 0.875rem/1.2 var(--font-display);
+  letter-spacing: 0.08em;
+}
+#lumi .goal-parts{ display: grid; gap: 0.12em; }   /* parts in a group sit close */
+#lumi .goal-part{ display: block; }
+#lumi .goal-part.ta-lines .ta-w{ display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+#lumi .goal-part.ta-lines .ta-wi{ display: inline-block; }
+/* the keyword: brown on a butter marker that sweeps in (--kw, 0 to 1) */
+#lumi .goal-kw{
+  --kw: 1;
+  padding-inline: 0.06em;
+  border-radius: 0.08em 0.05em 0.1em 0.04em;
+  /* the band covers the capitals only, so it never touches the line above */
+  background: linear-gradient(var(--butter), var(--butter)) no-repeat 0 62% / calc(var(--kw) * 100%) 82%;
+  color: color-mix(in srgb, var(--brown) calc(var(--kw) * 100%), var(--mint-light));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#lumi .goal.is-scrubbed{ min-height: 400vh; min-height: 400svh; }
+#lumi .goal.is-scrubbed .goal-stage{
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+@media (max-width: 699px) {
+  #lumi .goal-group{ grid-template-columns: minmax(0, 1fr); row-gap: 0.35rem; }   /* labels above */
+  #lumi .goal.is-scrubbed{ min-height: 350vh; min-height: 350svh; }
+}
+
+/* ---------- From concept to Handover (after the goal) ----------
+   Four steps in a row (a stack on narrow screens), joined by a line that draws with
+   scroll (process.js). Devices reuse Scene 7's frame (.s7d). The screens go from rough
+   to finished: grey and soft at step 1, crisp and in colour at step 4. */
+#lumi .process{
+  --pw: min(8.6rem, 15vw, 24svh);     /* a phone's width */
+  --tw: min(15rem, 21vw);             /* the iPad's width */
+  display: grid;
+  gap: clamp(2.5rem, 7vh, 4.5rem);
+  padding: clamp(4.5rem, 13vh, 8.5rem) var(--space-gutter);
+  background: var(--lavender);
+  color: var(--text);
+}
+#lumi .process-head{ display: grid; justify-items: center; gap: 1rem; text-align: center; }
+#lumi .process-eyebrow{ margin: 0; color: var(--deep-red); }
+#lumi .process-title{ max-width: 20ch; font-size: var(--text-title); }
+#lumi .process-intro{ max-width: 46ch; font-size: var(--text-lead); line-height: var(--leading-snug); }
+
+#lumi .process-row{ position: relative; width: min(100%, 76rem); margin-inline: auto; }
+#lumi .process-line{
+  position: absolute;
+  z-index: 0;
+  border-radius: 2px;
+  background: var(--haze-deep);
+  pointer-events: none;
+}
+#lumi .process-line[data-dir='across']{ height: 3px; margin-top: -1.5px; transform-origin: left center; transform: scaleX(var(--draw, 1)); }
+#lumi .process-line[data-dir='down']{ width: 3px; margin-left: -1.5px; transform-origin: center top; transform: scaleY(var(--draw, 1)); }
+
+#lumi .process-steps{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#lumi .process-step{ display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: 1.2rem; text-align: center; }
+#lumi .process-n{
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 2.8rem;
+  border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%;
+  background: var(--lime);
+  color: var(--brown);
+  font: 600 1.05rem/1 var(--font-display);
+}
+#lumi .process-step--4 .process-n{ background: var(--vermilion); color: var(--mint-light); }
+#lumi .process-media{
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(var(--pw) * 2.25);   /* the height of a phone, so the text lines up */
+}
+#lumi .process-text{ display: grid; align-content: start; gap: 0.5rem; max-width: 30ch; }
+#lumi .process-text h3{ font-size: clamp(1rem, 0.8rem + 0.6vw, 1.35rem); line-height: var(--leading-snug); }
+#lumi .process-text p{ font-size: var(--text-body); line-height: var(--leading-body); }
+#lumi .process-text strong{ font-weight: 700; }
+/* the [brackets] still to fill in */
+#lumi .process-todo{ padding: 0 0.2em; border-radius: 4px 3px 5px 3px; background: color-mix(in srgb, var(--lime), transparent 30%); color: inherit; }
+
+/* the screens, from rough to finished */
+#lumi .process-step .s7d{ box-shadow: none; }
+#lumi .process-step--1 .s7d-screen > img{ filter: grayscale(1) blur(1.4px); }
+#lumi .process-step--2 .s7d-screen > img{ filter: grayscale(0.6) blur(0.7px); }
+#lumi .process-step--3 .s7d-screen > img{ filter: grayscale(0.25) blur(0.25px); }
+#lumi .process-step--4 .s7d{ box-shadow: 0 24px 60px -18px color-mix(in srgb, var(--coral), transparent 40%); }
+#lumi .process-ph{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 10%;
+  background: color-mix(in srgb, var(--dim), var(--paper) 55%);
+  color: var(--text-soft);
+  font: 400 8cqi/1.25 var(--font-body);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#lumi .s7d--tablet .process-ph{ font-size: 4.5cqi; }
+#lumi .process-ph-label{ font: 600 0.85em/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+#lumi .process-ph-file{ font-weight: 600; color: var(--text); }
+#lumi .s7d-screen > img{ position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+#lumi .s7d-screen > img[hidden]{ display: none; }
+
+#lumi .process-key{
+  max-width: 30ch;
+  margin-inline: auto;
+  font: 600 var(--text-lead)/var(--leading-snug) var(--font-display);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  #lumi .process{ --pw: min(7.4rem, 30vw, 22svh); --tw: min(13rem, 52vw); }
+  #lumi .process-steps{ grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  #lumi .process-step{
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: start;
+    column-gap: 1rem;
+    row-gap: 1rem;
+    text-align: left;
+  }
+  #lumi .process-n{ grid-row: 1 / span 2; align-self: start; }
+  #lumi .process-media{ height: auto; min-height: calc(var(--pw) * 2.25); justify-items: start; }
+  #lumi .process-text{ max-width: 40ch; }
+  #lumi .process-step--3 .process-media{ min-height: 0; }
+}
+
+#lumi .process-key em{ font-style: normal; color: var(--coral); }
+
+/* reduced motion: all four steps at once, no blur */
+#lumi .process.is-static .s7d-screen > img{ filter: none; }
+#lumi .process.is-static .process-line{ transform: none; }
+
+/* ---------- Without a phone, and walk-ins (after From concept to Handover) ---------- */
+#lumi .nophone{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  min-height: 90svh;
+  padding: clamp(4rem, 12vh, 8rem) var(--space-gutter);
+  background: var(--brown);
+  color: var(--text-on-dark);
+  overflow: clip;   /* the glow reaches past the art */
+}
+#lumi .nophone-text{ display: grid; gap: clamp(1.25rem, 3vh, 2rem); max-width: 34rem; }
+#lumi .nophone-title{ font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5.5rem); }
+#lumi .nophone-body{ max-width: 36ch; font-size: var(--text-lead); line-height: 1.6; }
+#lumi .nophone-art{
+  position: relative;
+  width: min(100%, 36rem);
+  aspect-ratio: 1.25;
+  justify-self: center;
+}
+/* the lavender light the two objects sit in */
+#lumi .nophone-art::before{
+  content: "";
+  position: absolute;
+  inset: -4% -10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--haze-deep), color-mix(in srgb, var(--haze-deep) 45%, transparent) 55%, transparent);
+}
+#lumi .nophone-art .tl-object{ display: block; width: 100%; height: auto; }
+#lumi .nophone-phone{ position: absolute; left: 14%; top: 10%; width: 36%; rotate: -14deg; }
+#lumi .nophone-box{ position: absolute; right: 2%; bottom: 6%; width: 50%; rotate: 6deg; }
+
+#lumi .walkin{
+  --wire: 2px;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  padding: clamp(4.5rem, 13vh, 8.5rem) var(--space-gutter);
+  background: var(--mint);
+  color: var(--text);
+  text-align: center;
+}
+#lumi .walkin-title{ max-width: 18ch; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.4rem); }
+#lumi .walkin-body{ max-width: 46ch; font-size: var(--text-lead); line-height: 1.6; }
+#lumi .walkin-map{ width: min(100%, 48rem); margin-top: clamp(.5rem, 2vh, 1.5rem); }
+#lumi .walkin-routes{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(.75rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#lumi .walkin-route{
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: clamp(.9rem, 2.5vw, 1.4rem) .75rem clamp(1rem, 2.5vw, 1.5rem);
+  border-radius: var(--radius-card);
+}
+#lumi .walkin-route--ticket{ background: var(--lavender); }
+#lumi .walkin-route--walk{ background: var(--cyan-light); }
+/* each route's line down to the records */
+#lumi .walkin-route::after{
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: var(--wire);
+  height: clamp(1.75rem, 4vh, 2.75rem);
+  margin-left: calc(var(--wire) / -2);
+  background: var(--brown);
+}
+#lumi .walkin-object{ width: clamp(4.5rem, 14vw, 8.5rem); }
+#lumi .walkin-object .tl-object{ display: block; width: 100%; height: auto; }
+#lumi .walkin-label{ font: 600 clamp(.95rem, .7rem + 1vw, 1.6rem)/1.1 var(--font-display); text-transform: uppercase; }
+#lumi .walkin-records{
+  width: 70%;
+  margin: clamp(1.75rem, 4vh, 2.75rem) auto 0;
+  padding: .85rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--brown);
+  color: var(--text-on-dark);
+  font: 600 clamp(.95rem, .7rem + 1vw, 1.6rem)/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+
+@media (max-width: 899px) {
+  #lumi .nophone{ grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  #lumi .nophone-art{ width: min(100%, 26rem); }
+}
+@media (max-width: 480px) {
+  #lumi .walkin-route{ padding-inline: .4rem; }
+  #lumi .walkin-records{ width: 82%; }
+}
+
+/* the final line, echoing Scene 1 */
+#lumi .s9-end{
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  min-height: 90vh;
+  min-height: 90svh;
+  align-content: center;
+  padding: clamp(4rem, 10vh, 7rem) var(--space-gutter);
+  background: var(--lavender);
+  text-align: center;
+}
+#lumi .s9-end-lumi{ width: min(11rem, 36vw); }
+#lumi .s9-end-lumi > .lumi{ display: block; width: 100%; height: auto; }
+#lumi .s9-end-line{
+  max-width: 20ch;
+  margin: 0;
+  font: 700 clamp(1.8rem, 1.1rem + 3vw, 4.2rem)/1.05 var(--font-display);
+  text-transform: uppercase;
+}
+#lumi .s9-end-line span{ display: block; margin-top: 0.6em; color: var(--deep-red); }
+
+/* phones: the heading on top, the ring under it at about 80% of the width,
+   the labels in rows under the ring, and the card and chain at the bottom */
+@media (max-width: 760px) {
+  #lumi .s9-copy{ position: static; translate: none; width: auto; display: block; }
+  #lumi .s9-head{
+    position: relative;
+    z-index: 2;
+    gap: 0.4rem;
+    padding: clamp(1.5rem, 5vh, 2.5rem) var(--space-gutter) 0;
+    text-align: center;
+    justify-items: center;
+  }
+  #lumi .s9-title{ font-size: clamp(1.8rem, 1.2rem + 3vw, 2.6rem); }
+  #lumi .s9-lines{ gap: 0; }
+  #lumi .s9-lines > .s9-line{ grid-area: 1 / 1; font-size: 1rem; }
+  #lumi .s9-line--1{ opacity: calc(var(--l1, 0) * (1 - var(--l2, 0))); }
+  #lumi .s9-labels{
+    position: absolute;
+    z-index: 3;
+    left: var(--space-gutter);
+    right: var(--space-gutter);
+    top: var(--ring-bottom, 60%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+  #lumi .s9-labels li{ position: static; }
+  #lumi .s9-label{ translate: none; padding: 0.25rem 0.55rem; font-size: 0.85rem; gap: 0.3rem; }
+  #lumi .s9-swatch{ width: 9px; height: 9px; }
+  #lumi .s9-after{
+    position: absolute;
+    z-index: 2;
+    left: var(--space-gutter);
+    right: var(--space-gutter);
+    bottom: 0.9rem;
+    gap: 0.5rem;
+  }
+  #lumi .s9-card{ min-height: 0; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+  #lumi .s9-card-title{ font-size: 1rem; }
+  #lumi .s9-pull{ width: 4.2rem; }
+  #lumi .s9-pull-hint{ font-size: 0.85rem; }
+  #lumi .s9-says{ font-size: 0.95rem; padding: 0.65rem 0.9rem; }
+  #lumi .s9-tag{ max-width: 8rem; font-size: 0.8rem; }
+}
+
+/* Reduced motion: no pinning; the closed ring, still, with its labels (scene9.js sets it) */
+#lumi[data-motion='reduced'] .s9-sticky{ --head: 1; --l1: 1; --l2: 1; }
+#lumi[data-motion='reduced'] .s9-sticky .s9-after,
+#lumi[data-motion='reduced'] .s9-sticky .s9-says,
+#lumi[data-motion='reduced'] .s9-label,
+#lumi[data-motion='reduced'] .s9-swatch,
+#lumi[data-motion='reduced'] .s9-pull .lumi-chain{ transition: none; }
+#lumi[data-motion='reduced'] .s9-line--2{ transform: none; }
+
+/* ---------- Placeholder for scenes not built yet ---------- */
+#lumi .scene-placeholder{
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  margin: 2rem var(--space-gutter);
+  border: 2px dashed var(--brown);
+  border-radius: var(--radius-card);
+  font: 700 var(--text-title)/1.1 var(--font-display);
+}
+/* continues Lumi's glow from the end of Scene 2 */
+#lumi .scene-placeholder--glow{ margin: 0; border: 0; border-radius: 0; background: var(--glow); }
+
+/* ---------- Footer ---------- */
+#lumi .site-footer{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem var(--space-gutter) 2.5rem;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+#lumi .site-footer p{ margin: 0; }
+#lumi .site-footer-thanks{ flex-basis: 100%; }
+
+/* ---------- Research labels in Lumi's scenes (components in info.css) ----------
+   Inside the pinned scenes the text keeps its layout; only the label and outline say
+   what kind of finding it is. */
+#lumi .quote-card > .info-tag{ justify-self: start; margin-bottom: 0.25rem; }
+#lumi .s3-ev-text .info-tag{ margin-bottom: 0.35rem; font-size: 0.68rem; padding: 0.28em 0.65em 0.24em; }
+#lumi .s3-insight .info-tag{ margin: 0 auto 0.3rem; font-size: 0.66rem; }
+#lumi .s3-closing .info-tag, #lumi .s5-insight .info-tag, #lumi .s6-close-line .info-tag{ margin-bottom: 1rem; font-size: 0.8rem; }
+#lumi .s6-ev .info-tag{ margin-bottom: 0.6rem; }
+#lumi .process-key-block{ display: grid; justify-items: center; }
+#lumi .process-key-block .process-key{ margin-inline: auto; }
+#lumi .process-text .info-tag{ margin-bottom: 0.5rem; }
+#lumi .nophone-text .info-tag{ margin-bottom: 0; }
+#lumi .nophone-note{ max-width: 30rem; margin-top: 0.5rem; }
+#lumi .ix-side p .info-tag, #lumi .ix-meet p .info-tag{ margin-bottom: 0.5rem; font-size: 0.68rem; }
+#lumi .ix-key .info-tag{ margin: 0 0 0.6rem auto; font-size: 0.7rem; }
+#lumi .s7-answers > .info-tag, #lumi .s8-answers > .info-tag{ width: auto; margin: 0; font-size: 0.66rem; }
+#lumi .s7-chip{ border: 2px dashed var(--brown); box-shadow: none; }
+#lumi .s8-answers{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+#lumi .s8-chip{ border: 2px dashed var(--brown); box-shadow: none; }
+#lumi .s8-ride-cap .info-tag{ margin: 0 auto 0.5rem; font-size: 0.68rem; }
+#lumi .s9-way-body .info-tag, #lumi .s9-who-label .info-tag{ margin-bottom: 0.6rem; font-size: 0.68rem; }
+#lumi .s9-who-label .info-tag{ display: inline-flex; margin: 0 0.5rem 0 0; vertical-align: middle; }
+/* the label and its list share one block (one row of the card's subgrid), and the divider sits above both */
+#lumi .s9-pcs-block{ grid-area: chips; margin: auto 0 0; padding: 1.1rem 0 0; border-top: 1.5px solid color-mix(in srgb, var(--brown) 18%, transparent); }
+#lumi .s9-way:not(.s9-way--feature) .s9-pcs-block{ grid-area: auto; margin: 0; }
+#lumi .s9-pcs-block .s9-pcs{ margin: 0; padding: 0; border-top: 0; }
+#lumi .s9-pcs-tag{ display: flex; width: fit-content; margin: 0 0 0.9rem; font-size: 0.68rem; }
+
+/* =========================================================
+   Research blocks: what kind of finding a piece of text is
+   ---------------------------------------------------------
+   observation  "field note": what we saw or heard, with a source
+   insight      statement band: what we concluded
+   assumption   dashed "to test" card: what we still need to test
+
+   Every block carries a label with an icon (.info-tag), so the type never
+   depends on colour alone. Markup:
+     <span class="info-tag info-tag--observation">[icon]Observed<span class="info-sep">: </span></span>
+   (TL.infoTag(kind) in assets/js/info.js writes it.)
+
+   Full components, for sections in normal flow:
+     .info-card   observation, a taped paper note
+     .info-band   insight, a coral bar on the left
+     .info-test   assumption, a dashed card with "How we'd test it"
+   Tagged in place, for text that already has its own layout:
+     .info-at--insight     adds the coral bar
+     .info-at--assumption  adds the dashed outline
+   Shared by The Handover and Lumi's journey; works on both sets of tokens.
+   ========================================================= */
+#lumi{
+  --info-ink: var(--brown);
+  --info-paper: var(--paper);
+  --info-coral: color-mix(in oklch, var(--glow), var(--vermilion) 30%);
+  --info-tape: color-mix(in srgb, var(--haze-deep) 55%, transparent);
+  --info-display: var(--font-display, var(--display));
+  --info-body: var(--font-body, var(--text));
+}
+/* on a dark background the ink and the paper swap */
+#lumi .info-dark{
+  --info-ink: var(--paper);
+  --info-paper: var(--brown);
+}
+
+/* ---------- the label ---------- */
+#lumi .info-tag{
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  width: fit-content;
+  margin: 0 0 0.75rem;
+  padding: 0.38em 0.8em 0.32em;
+  border: 2px solid var(--info-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--info-ink);
+  font: 600 0.78rem/1.1 var(--info-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: left;
+}
+#lumi .info-tag svg{ flex: none; width: 1.2em; height: 1.2em; }
+#lumi .info-tag--insight{ background: var(--info-ink); color: var(--info-paper); }
+#lumi .info-tag--assumption{ border-style: dashed; }
+#lumi .info-sep{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#lumi .info-center .info-tag, #lumi .info-tag.info-center{ margin-inline: auto; }
+
+/* ---------- the legend (once, at the start of Act 1) ---------- */
+#lumi .info-legend{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
+  padding: 0;
+  list-style: none;
+  font: 400 0.95rem/1.4 var(--info-body);
+  color: var(--info-ink);
+}
+#lumi .info-legend li{ display: flex; align-items: center; gap: 0.5rem; text-align: left; }
+#lumi .info-legend .info-tag{ margin: 0; }
+
+/* ---------- observation: a field note ---------- */
+#lumi .info-card{
+  --tilt: -0.7deg;
+  position: relative;
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+  padding: 1.35rem 1.2rem 1rem;
+  border: 1.5px solid var(--info-ink);
+  border-radius: 3px 6px 4px 7px;
+  background: var(--info-paper);
+  color: var(--info-ink);
+  rotate: var(--tilt);
+  text-align: left;
+  font: 400 clamp(1rem, 0.95rem + 0.3vw, 1.12rem)/1.5 var(--info-body);
+}
+#lumi .info-card:nth-of-type(even){ --tilt: 0.8deg; }
+/* the tape */
+#lumi .info-card::before{
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 4.6rem;
+  height: 1.3rem;
+  translate: -50% 0;
+  rotate: 3deg;
+  border-radius: 2px;
+  background: var(--info-tape);
+}
+#lumi .info-card p{ margin: 0; }
+#lumi .info-source{
+  margin-top: 0.8rem !important;
+  font: 600 0.72rem/1.35 var(--info-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+#lumi .info-source a{ color: inherit; }
+
+/* ---------- insight: a statement band ---------- */
+#lumi .info-band, #lumi .info-at--insight{
+  --bar: 1;
+  position: relative;
+  padding-left: 1.3rem;
+  text-align: left;
+}
+#lumi .info-band::before, #lumi .info-at--insight::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--info-coral);
+  transform-origin: 50% 0;
+  scale: 1 var(--bar);
+}
+#lumi .info-band{ max-width: 46rem; margin: 1.75rem 0 0; }
+#lumi .info-band-text{
+  margin: 0;
+  font: 600 clamp(1.3rem, 1rem + 1.1vw, 1.8rem)/1.2 var(--info-display);
+  text-transform: uppercase;
+  color: var(--info-ink);
+}
+#lumi .info-band p:not(.info-band-text){ margin: 0.6rem 0 0; font: 400 clamp(1rem, 0.95rem + 0.3vw, 1.12rem)/1.5 var(--info-body); }
+#lumi .info-from{
+  display: inline-block;
+  margin-top: 0.6rem;
+  font: 600 0.75rem/1.3 var(--info-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--info-ink);
+}
+
+/* ---------- assumption: a dashed card to test ---------- */
+#lumi .info-test, #lumi .info-at--assumption{
+  --draw: 1;
+  position: relative;
+  padding: 1.15rem 1.25rem 1.05rem;
+  text-align: left;
+}
+#lumi .info-test::before, #lumi .info-at--assumption::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--info-ink);
+  border-radius: 16px 11px 18px 10px;
+  pointer-events: none;
+  -webkit-mask: conic-gradient(from 0deg, #000 calc(var(--draw) * 360deg), transparent 0);
+  mask: conic-gradient(from 0deg, #000 calc(var(--draw) * 360deg), transparent 0);
+}
+#lumi .info-test{
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+  color: color-mix(in srgb, var(--info-ink) 75%, transparent);
+  font: 400 clamp(1rem, 0.95rem + 0.3vw, 1.12rem)/1.5 var(--info-body);
+}
+#lumi .info-at--assumption .beat-line, #lumi .info-at--assumption > p{ color: color-mix(in srgb, var(--info-ink) 75%, transparent); }
+#lumi .info-test p{ margin: 0; }
+#lumi .info-how{ margin-top: 0.75rem !important; font-size: 0.92em; }
+#lumi .info-how strong{ font-weight: 700; color: var(--info-ink); }
+#lumi .info-todo{ padding: 0 0.2em; border-radius: 3px; background: color-mix(in srgb, var(--info-coral) 30%, transparent); color: var(--info-ink); }
+#lumi .info-status{
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 600 0.68rem/1.3 var(--info-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+#lumi .info-test .info-tag, #lumi .info-at--assumption .info-tag{ display: inline-flex; margin-bottom: 0.75rem; }
+
+
+/* =========================================================
+   Combined page: chapter frame, evidence links
+   ========================================================= */
+#lumi { position: relative; isolation: isolate; }
+/* anchors land on the scene itself */
+#lumi [id] { scroll-margin-top: 0; }
+#lumi .lumi-src {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+#lumi .s7-links .lumi-src { margin-left: 1rem; }
+#lumi .s6-ev figcaption .lumi-src { margin-left: 0.4rem; }
+/* Meet Lumi: a text card on Scene 2's lavender, just before the box opens */
+#lumi .meet-lumi {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1rem, 3vh, 1.75rem);
+  min-height: 80svh;
+  padding: clamp(4rem, 12vh, 8rem) var(--space-gutter) clamp(2rem, 6vh, 4rem);
+  background: var(--lavender);
+  color: var(--text);
+  text-align: center;
+}
+#lumi .meet-lumi .eyebrow { margin: 0; }
+#lumi .meet-lumi-title { font-size: var(--text-display); }
+#lumi .meet-lumi-text { max-width: 34ch; font-size: var(--text-lead); line-height: var(--leading-snug); }
